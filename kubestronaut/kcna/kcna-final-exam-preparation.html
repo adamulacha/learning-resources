@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>KCNA Final Exam Preparation &amp; 30-Question Rehearsal</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0043ce;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #7a5500;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow-x: clip;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings (4.7) */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .display-title {
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: 0;
+      margin-bottom: var(--space-md);
+    }
+    .display-title strong { font-weight: 600; }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+    .section-title strong { font-weight: 600; }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: var(--space-sm);
+    }
+
+    .h4-title {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: var(--space-xs);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      line-height: 1.45;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .helper-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    code {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background: var(--surface-container-low);
+      padding: 0.1em 0.35em;
+      border-radius: 0;
+    }
+
+    pre {
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      margin: 0;
+      overflow-x: auto;
+      border-left: 3px solid var(--primary);
+    }
+
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li { margin-bottom: var(--space-xs); }
+
+    /* Carbon Layers & Rules */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+
+    .section-block {
+      padding-bottom: var(--space-2xl);
+      margin-bottom: var(--space-2xl);
+      border-bottom: var(--rule);
+    }
+    .section-block:last-child {
+      border-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .key-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--indicator);
+    }
+
+    .stat-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .tag--neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag--positive {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .tag--error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Header & Sidebar Navigation */
+    .hero-header {
+      border-bottom: var(--rule);
+      padding: var(--space-xl) var(--space-lg) var(--space-xl);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .side-rail {
+      position: sticky;
+      top: var(--space-lg);
+    }
+    .side-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: var(--rule);
+    }
+    .side-nav li {
+      margin: 0;
+      border-bottom: var(--rule);
+    }
+    .side-nav a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      border-left: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .side-nav a:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .side-nav a.is-active {
+      border-left: var(--indicator);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .side-nav .nav-weight {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .rail-progress {
+      margin-top: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      margin: var(--space-sm) 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Buttons (Carbon) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn--secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn--secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn--ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn--danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Tables (Carbon) */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: var(--space-lg);
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      white-space: nowrap;
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Notifications */
+    .callout {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .callout--trap {
+      border-left-color: var(--error);
+    }
+    .callout--tip {
+      border-left-color: var(--tertiary);
+    }
+    .callout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* Curriculum stacked bar */
+    .weight-bar {
+      display: flex;
+      width: 100%;
+      height: 28px;
+      gap: 2px;
+      margin: var(--space-md) 0;
+    }
+    .weight-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-primary);
+      overflow: hidden;
+      white-space: nowrap;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .seg-1 { background: var(--data-1); }
+    .seg-2 { background: var(--data-2); }
+    .seg-3 { background: var(--data-3); }
+    .seg-4 { background: var(--data-4); }
+    .seg-5 { background: var(--data-context); color: var(--on-surface); }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+    }
+
+    /* Interactive Architecture SVG */
+    .arch-svg-wrap {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border: var(--rule);
+    }
+    .arch-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .arch-node rect {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .arch-node.is-selected rect {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .arch-node:hover rect {
+      stroke: var(--primary);
+    }
+    .arch-node text {
+      font-family: var(--font-label);
+      fill: var(--on-surface);
+      pointer-events: none;
+    }
+    .arch-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-top: var(--indicator);
+      min-height: 290px;
+    }
+
+    /* Details / Collapsible */
+    details.carbon-accordion {
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-md);
+    }
+    details.carbon-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    details.carbon-accordion summary::-webkit-details-marker { display: none; }
+    details.carbon-accordion[open] summary {
+      background: var(--surface-container-high);
+      border-bottom: var(--rule);
+    }
+    .accordion-body {
+      padding: var(--space-md);
+      background: var(--background);
+    }
+
+    /* Checklist */
+    .checklist-list {
+      border-top: var(--rule);
+      margin-bottom: var(--space-lg);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      cursor: pointer;
+      min-height: 48px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-row:hover {
+      background: var(--surface-container-low);
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-row.is-checked .check-title {
+      color: var(--on-surface-variant);
+    }
+
+    /* 30-Question Exam Quiz */
+    .quiz-shell {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-top: 3px solid var(--primary);
+    }
+    .quiz-controls-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .carbon-select {
+      height: 44px;
+      padding: 0 var(--space-xl) 0 var(--space-md);
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      border-radius: 0;
+    }
+
+    .quiz-palette {
+      display: grid;
+      grid-template-columns: repeat(15, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .q-pill {
+      min-height: 40px;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      position: relative;
+    }
+    .q-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .q-pill.is-current {
+      border: 2px solid var(--primary);
+      font-weight: 600;
+    }
+    .q-pill.is-answered {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .q-pill.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .q-pill.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .q-pill.is-flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      background: var(--warning);
+    }
+
+    .question-stage {
+      background: var(--background);
+      padding: var(--space-lg);
+      border: var(--rule);
+      margin-bottom: var(--space-lg);
+    }
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.96875rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .option-btn.is-incorrect {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      min-width: 24px;
+    }
+
+    .rationale-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--positive);
+    }
+    .rationale-box.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    .score-report {
+      background: var(--background);
+      border: var(--rule);
+      border-top: 3px solid var(--primary);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      aside.side-rail {
+        position: static;
+        display: none;
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-palette {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .hero-header {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .quiz-shell, .question-stage {
+        padding: var(--space-md);
+      }
+      .quiz-palette {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-meta-row">
+      <span class="tag">CNCF Certification Rehearsal</span>
+      <span class="tag tag--neutral">KCNA (often searched as CKNA)</span>
+      <span class="tag tag--neutral">Multiple-Choice Conceptual Exam</span>
+    </div>
+    <h1 class="display-title">Kubernetes &amp; Cloud Native Associate <strong>Final Exam Dossier</strong></h1>
+    <p class="lede">
+      A complete, end-to-end scope synthesis and final rehearsal workspace for the CNCF KCNA exam. Every domain, architectural component, command pattern, and comparison pair—culminating in a 30-question exam simulator modeled on live KCNA question style.
+    </p>
+
+    <div class="hero-stats-grid">
+      <div class="key-tile">
+        <span class="label">Exam Format</span>
+        <div class="key-value">60 MCQs</div>
+        <div class="helper-text">90 minutes; conceptual multiple-choice (no live CLI lab)</div>
+      </div>
+      <div class="stat-tile">
+        <span class="label">Passing Benchmark</span>
+        <div class="key-value">75%</div>
+        <div class="helper-text">Target 23+ of 30 in the final rehearsal quiz below</div>
+      </div>
+      <div class="stat-tile">
+        <span class="label">Primary Domain</span>
+        <div class="key-value">44–46%</div>
+        <div class="helper-text">Kubernetes Fundamentals &amp; Core Architecture</div>
+      </div>
+      <div class="stat-tile">
+        <span class="label">Rehearsal Status</span>
+        <div class="key-value" id="hero-quiz-stat">0 / 30</div>
+        <div class="helper-text" id="hero-checklist-stat">0 / 12 readiness checks complete</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-grid">
+    <aside class="side-rail" aria-label="Study Guide Navigation">
+      <span class="label" style="margin-bottom: var(--space-sm);">Exam Syllabus</span>
+      <ul class="side-nav" id="side-nav">
+        <li><a href="#sec-blueprint" class="is-active"><span>01. Exam Blueprint</span><span class="nav-weight">100%</span></a></li>
+        <li><a href="#sec-k8s-arch"><span>02. K8s Architecture &amp; Runtimes</span><span class="nav-weight">44%</span></a></li>
+        <li><a href="#sec-k8s-workloads"><span>03. Workloads, YAML &amp; Scheduling</span><span class="nav-weight">44%</span></a></li>
+        <li><a href="#sec-orchestration"><span>04. Networking, Mesh, Storage, Security</span><span class="nav-weight">28%</span></a></li>
+        <li><a href="#sec-architecture"><span>05. Cloud Native Arch &amp; Observability</span><span class="nav-weight">12–24%</span></a></li>
+        <li><a href="#sec-delivery"><span>06. Application Delivery &amp; GitOps</span><span class="nav-weight">8–16%</span></a></li>
+        <li><a href="#sec-readiness"><span>07. Pre-Exam Readiness Check</span><span class="nav-weight">12 items</span></a></li>
+        <li><a href="#sec-quiz"><span>08. 30-Question Mock Exam</span><span class="nav-weight">Rehearsal</span></a></li>
+      </ul>
+
+      <div class="rail-progress">
+        <span class="label">Mock Exam Progress</span>
+        <div class="progress-track"><div class="progress-fill" id="rail-progress-fill"></div></div>
+        <div class="helper-text" id="rail-progress-text">0 of 30 answered</div>
+        <div style="margin-top: var(--space-sm);">
+          <a href="#sec-quiz" class="btn btn--primary" style="width: 100%;">Jump to 30-Q Quiz</a>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <!-- SECTION 1: EXAM BLUEPRINT -->
+      <section id="sec-blueprint" class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">01. Exam Scope &amp; <strong>Curriculum Weights</strong></h2>
+          <span class="label">Format &amp; Strategy</span>
+        </div>
+
+        <p>
+          Unlike the CKA, CKAD, and CKS exams—which test hands-on administration and live troubleshooting inside a terminal—the <strong>KCNA</strong> evaluates conceptual mastery across Kubernetes and the broader Cloud Native Computing Foundation (CNCF) landscape. You will not write YAML files from scratch or fix broken clusters, yet you must recognize <code>kubectl</code> verbs, manifest root keys, architectural responsibilities, and when to choose one cloud-native tool over another.
+        </p>
+
+        <div class="layer" style="margin-bottom: var(--space-lg);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <span class="label">Interactive Weight Comparator</span>
+            <div class="tab-bar" style="margin-bottom: 0; border-bottom: 0;">
+              <button type="button" class="tab-btn is-active" id="btn-curr-4" onclick="setCurriculumView('four')">CNCF Curriculum PDF (4 Domains)</button>
+              <button type="button" class="tab-btn" id="btn-curr-5" onclick="setCurriculumView('five')">Study Rubric (5 Domains)</button>
+            </div>
+          </div>
+
+          <div class="weight-bar" id="curriculum-bar" aria-label="Domain weight breakdown"></div>
+          <div class="legend-row" id="curriculum-legend"></div>
+
+          <div class="table-wrap" style="margin-bottom: 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th class="num-col">Weight</th>
+                  <th>In-Scope Topics</th>
+                </tr>
+              </thead>
+              <tbody id="curriculum-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout callout--tip">
+          <div class="callout-title">How the Two Weightings Reconcile</div>
+          <p style="margin-bottom: 0;">
+            In the 4-domain CNCF curriculum outline, <strong>Observability</strong> sits inside Cloud Native Architecture (12%) and Debugging sits inside Application Delivery (16%), while Scheduling and Containerization sit inside Kubernetes Fundamentals (44%). In the 5-domain study rubric, Observability is broken out explicitly at 8%. Studying every topic below prepares you completely for either blueprint.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 2: KUBERNETES ARCHITECTURE & RUNTIMES -->
+      <section id="sec-k8s-arch" class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">02. Containers, Runtimes &amp; <strong>Cluster Architecture</strong></h2>
+          <span class="label">Domain 1 · 44–46% of Exam</span>
+        </div>
+
+        <h3 class="subhead">Cloud Native Computing &amp; Containers vs. Virtual Machines</h3>
+        <p>
+          Cloud native computing uses an open-source software stack to deploy applications as <strong>microservices</strong>, package each service with its dependencies into an isolated <strong>container</strong>, and dynamically orchestrate those containers across nodes to maximize resource utilization.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Containers</th>
+                <th>Virtual Machines (VMs)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Base Architecture</strong></td>
+                <td>Host OS + Container Runtime / Daemon (shares host OS kernel)</td>
+                <td>Host OS + Hypervisor + Full Guest OS per VM</td>
+              </tr>
+              <tr>
+                <td><strong>Footprint &amp; Boot Time</strong></td>
+                <td>Lightweight (megabytes); boots in seconds</td>
+                <td>Heavy (gigabytes); boots in minutes</td>
+              </tr>
+              <tr>
+                <td><strong>Isolation Level</strong></td>
+                <td>Process-level isolation; lower isolation because host kernel is shared</td>
+                <td>Full hardware &amp; OS kernel isolation</td>
+              </tr>
+              <tr>
+                <td><strong>OS Kernel Rule</strong></td>
+                <td>Linux containers (Ubuntu, Debian, Fedora, CentOS) share a Linux kernel; Windows containers require a Windows Server host kernel</td>
+                <td>Can run mixed Guest OS kernels (e.g., Windows VM on Linux host)</td>
+              </tr>
+              <tr>
+                <td><strong>Image vs. Instance</strong></td>
+                <td><strong>Image</strong> = immutable template built from <code>Dockerfile</code>; <strong>Container</strong> = live running instance</td>
+                <td>VM template / snapshot vs. running VM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subhead">Container Runtime Interface (CRI), OCI &amp; Runtime CLIs</h3>
+        <p>
+          Originally, Kubernetes hardcoded support for Docker. As alternative runtimes emerged, Kubernetes introduced the <strong>Container Runtime Interface (CRI)</strong>—a plugin interface and <strong>gRPC API</strong> used by <code>kubelet</code> to manage images, containers, and pod networking with any runtime implementing <strong>Open Container Initiative (OCI)</strong> image and runtime specifications.
+        </p>
+
+        <div class="callout callout--trap">
+          <div class="callout-title">Exam Trap: Dockershim Removal in Kubernetes 1.24</div>
+          <p style="margin-bottom: 0;">
+            Docker predated CRI and did not implement it natively, so Kubernetes maintained a temporary adapter called <code>dockershim</code>. In <strong>Kubernetes v1.24</strong>, <code>dockershim</code> was officially removed. However, <strong>Docker-built images still work</strong> on <code>containerd</code> and <code>CRI-O</code> because Docker images conform to the OCI image standard.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="layer">
+            <span class="label">Full Suite vs. Daemon</span>
+            <h4 class="h4-title" style="margin-top: var(--space-xs);">Docker vs. containerd</h4>
+            <p class="helper-text" style="margin-bottom: 0;">
+              Docker is a complete developer suite (CLI, API, build engine, volume &amp; auth tooling). <code>containerd</code> is the CNCF-graduated daemon that executes containers via <code>runc</code> and speaks CRI natively.
+            </p>
+          </div>
+          <div class="layer">
+            <span class="label">containerd CLIs</span>
+            <h4 class="h4-title" style="margin-top: var(--space-xs);">ctr vs. nerdctl</h4>
+            <p class="helper-text" style="margin-bottom: 0;">
+              <code>ctr</code> is bundled with containerd for low-level debugging only. <code>nerdctl</code> provides a Docker-compatible CLI for containerd with lazy pulling, encrypted images, image signing, P2P distribution, and Kubernetes namespaces.
+            </p>
+          </div>
+          <div class="layer">
+            <span class="label">Kubernetes CRI CLI</span>
+            <h4 class="h4-title" style="margin-top: var(--space-xs);">crictl</h4>
+            <p class="helper-text" style="margin-bottom: 0;">
+              Maintained by Kubernetes to inspect and debug <em>any</em> CRI-compliant runtime (<code>containerd</code>, <code>CRI-O</code>). Never use <code>crictl</code> to create production pods because kubelet deletes containers it does not manage.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="subhead">Interactive Kubernetes Architecture Explorer</h3>
+        <p>
+          Select any Control Plane or Worker Node component below to inspect its exact role, communication pattern, and exam-relevant distinctions.
+        </p>
+
+        <div class="split-grid">
+          <div class="arch-svg-wrap">
+            <span class="label" style="margin-bottom: var(--space-sm);">Click a component to inspect</span>
+            <svg viewBox="0 0 640 370" width="100%" role="img" aria-label="Kubernetes Cluster Architecture Diagram">
+              <!-- Control Plane Frame -->
+              <rect x="10" y="10" width="300" height="350" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="22" y="32" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">CONTROL PLANE (MASTER NODE)</text>
+
+              <!-- Worker Node Frame -->
+              <rect x="330" y="10" width="300" height="350" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="342" y="32" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">WORKER NODE</text>
+
+              <!-- Connection lines -->
+              <line x1="285" y1="125" x2="355" y2="95" stroke="var(--primary)" stroke-width="1.5"/>
+              <line x1="160" y1="150" x2="160" y2="185" stroke="var(--outline)" stroke-width="1.2"/>
+              <line x1="115" y1="150" x2="90" y2="250" stroke="var(--outline)" stroke-width="1.2"/>
+              <line x1="205" y1="150" x2="230" y2="250" stroke="var(--outline)" stroke-width="1.2"/>
+              <line x1="480" y1="130" x2="480" y2="170" stroke="var(--outline)" stroke-width="1.2"/>
+              <line x1="480" y1="220" x2="480" y2="255" stroke="var(--outline)" stroke-width="1.2"/>
+
+              <!-- API Server -->
+              <g class="arch-node is-selected" data-comp="apiserver" onclick="selectArchComp('apiserver')" tabindex="0" role="button" aria-label="kube-apiserver">
+                <rect x="35" y="55" width="250" height="95"/>
+                <text x="50" y="82" font-size="13" font-weight="600">kube-apiserver</text>
+                <text x="50" y="102" font-size="10" fill="var(--on-surface-variant)">Cluster REST front end &amp; gateway</text>
+                <text x="50" y="120" font-size="10" fill="var(--on-surface-variant)">Authenticates kubectl &amp; components</text>
+              </g>
+
+              <!-- etcd -->
+              <g class="arch-node" data-comp="etcd" onclick="selectArchComp('etcd')" tabindex="0" role="button" aria-label="etcd">
+                <rect x="95" y="185" width="130" height="52"/>
+                <text x="112" y="208" font-size="13" font-weight="600">etcd</text>
+                <text x="112" y="224" font-size="10" fill="var(--on-surface-variant)">KV cluster state</text>
+              </g>
+
+              <!-- Scheduler -->
+              <g class="arch-node" data-comp="scheduler" onclick="selectArchComp('scheduler')" tabindex="0" role="button" aria-label="kube-scheduler">
+                <rect x="25" y="260" width="125" height="75"/>
+                <text x="36" y="285" font-size="12" font-weight="600">kube-scheduler</text>
+                <text x="36" y="303" font-size="10" fill="var(--on-surface-variant)">Assigns Pods to</text>
+                <text x="36" y="317" font-size="10" fill="var(--on-surface-variant)">worker nodes</text>
+              </g>
+
+              <!-- Controller Manager -->
+              <g class="arch-node" data-comp="controller" onclick="selectArchComp('controller')" tabindex="0" role="button" aria-label="kube-controller-manager">
+                <rect x="165" y="260" width="130" height="75"/>
+                <text x="175" y="285" font-size="11" font-weight="600">controller-mgr</text>
+                <text x="175" y="303" font-size="10" fill="var(--on-surface-variant)">Reconciles state</text>
+                <text x="175" y="317" font-size="10" fill="var(--on-surface-variant)">&amp; node health</text>
+              </g>
+
+              <!-- kubelet -->
+              <g class="arch-node" data-comp="kubelet" onclick="selectArchComp('kubelet')" tabindex="0" role="button" aria-label="kubelet">
+                <rect x="355" y="55" width="250" height="75"/>
+                <text x="370" y="82" font-size="13" font-weight="600">kubelet</text>
+                <text x="370" y="100" font-size="10" fill="var(--on-surface-variant)">Node agent; ensures Pod containers run</text>
+                <text x="370" y="115" font-size="10" fill="var(--on-surface-variant)">Also watches /etc/kubernetes/manifests</text>
+              </g>
+
+              <!-- Container Runtime -->
+              <g class="arch-node" data-comp="runtime" onclick="selectArchComp('runtime')" tabindex="0" role="button" aria-label="Container Runtime">
+                <rect x="355" y="170" width="120" height="55"/>
+                <text x="366" y="194" font-size="11" font-weight="600">CRI Runtime</text>
+                <text x="366" y="210" font-size="10" fill="var(--on-surface-variant)">containerd/CRI-O</text>
+              </g>
+
+              <!-- kube-proxy -->
+              <g class="arch-node" data-comp="kubeproxy" onclick="selectArchComp('kubeproxy')" tabindex="0" role="button" aria-label="kube-proxy">
+                <rect x="490" y="170" width="115" height="55"/>
+                <text x="502" y="194" font-size="11" font-weight="600">kube-proxy</text>
+                <text x="502" y="210" font-size="10" fill="var(--on-surface-variant)">Service routing</text>
+              </g>
+
+              <!-- Pods -->
+              <g class="arch-node" data-comp="pods" onclick="selectArchComp('pods')" tabindex="0" role="button" aria-label="Pods">
+                <rect x="355" y="255" width="250" height="80"/>
+                <text x="370" y="282" font-size="13" font-weight="600">Pods (Smallest Deployable Unit)</text>
+                <text x="370" y="300" font-size="10" fill="var(--on-surface-variant)">Shared IP, network namespace &amp; volumes</text>
+                <text x="370" y="316" font-size="10" fill="var(--on-surface-variant)">App Container + optional Sidecar Helper</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="arch-panel" id="arch-detail-panel">
+            <span class="label" id="arch-comp-zone">Control Plane</span>
+            <h4 class="subhead" id="arch-comp-title" style="margin-top: var(--space-xs);">kube-apiserver</h4>
+            <p id="arch-comp-desc" style="font-size: 0.9375rem;"></p>
+            <div class="layer" style="margin-top: var(--space-md);">
+              <span class="label">KCNA Exam Focus</span>
+              <p id="arch-comp-trap" class="helper-text" style="margin: var(--space-xs) 0 0 0;"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: WORKLOADS, YAML & SCHEDULING -->
+      <section id="sec-k8s-workloads" class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">03. Workloads, YAML Anatomy &amp; <strong>Scheduling</strong></h2>
+          <span class="label">Domain 1 Continued</span>
+        </div>
+
+        <h3 class="subhead">Pods, ReplicaSets, Deployments &amp; Static Pods</h3>
+        <ul>
+          <li><strong>Pods:</strong> The smallest deployable unit in Kubernetes. Scaling an application means creating additional <em>Pods</em> (1-to-1 per instance), not stuffing duplicate app containers into one Pod. Multi-container Pods exist for tightly coupled <strong>helper/sidecar containers</strong> that share <code>localhost</code> networking, volumes, and simultaneous creation/termination lifecycle.</li>
+          <li><strong>ReplicationController vs. ReplicaSet:</strong> ReplicationController (<code>apiVersion: v1</code>) is the legacy mechanism. <strong>ReplicaSet</strong> (<code>apiVersion: apps/v1</code>) requires an explicit <code>selector.matchLabels</code> field, automatically replaces deleted/failed Pods, terminates extra Pods matching its selector, and can adopt pre-existing Pods with matching labels.</li>
+          <li><strong>Deployments:</strong> Manage ReplicaSets declaratively to provide <strong>Rolling Updates</strong> (default—gradually spins up a new ReplicaSet while scaling down the old one for zero downtime), <strong>Recreate</strong> strategy (terminates all old Pods first—causes downtime), revision tracking (<code>--record</code>), and instant rollbacks (<code>kubectl rollout undo</code>).</li>
+          <li><strong>DaemonSets vs. Static Pods:</strong> DaemonSets ensure a Pod runs on every node via the API server and DaemonSet controller (ideal for <code>node-exporter</code> or log agents). <strong>Static Pods</strong> are created directly by <code>kubelet</code> from manifests in <code>/etc/kubernetes/manifests</code> without the API server or scheduler—commonly used to bootstrap Control Plane components themselves.</li>
+        </ul>
+
+        <h3 class="subhead">Interactive Manifest &amp; API Group Explorer</h3>
+        <p>Every Kubernetes YAML manifest shares four top-level fields: <code>apiVersion</code>, <code>kind</code>, <code>metadata</code>, and <code>spec</code>. Switch resources below to review exact API versions and structures expected on the exam.</p>
+
+        <div class="layer" style="margin-bottom: var(--space-lg);">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn is-active" onclick="showManifest('pod', this)">Pod (v1)</button>
+            <button type="button" class="tab-btn" onclick="showManifest('rs', this)">ReplicaSet (apps/v1)</button>
+            <button type="button" class="tab-btn" onclick="showManifest('deploy', this)">Deployment (apps/v1)</button>
+            <button type="button" class="tab-btn" onclick="showManifest('quota', this)">ResourceQuota (v1)</button>
+            <button type="button" class="tab-btn" onclick="showManifest('rbac', this)">RBAC Role</button>
+          </div>
+          <div class="split-grid" style="margin-bottom: 0;">
+            <pre id="manifest-code"></pre>
+            <div style="background: var(--background); padding: var(--space-md); border: var(--rule);">
+              <span class="label">Key Exam Takeaways</span>
+              <h4 class="h4-title" id="manifest-title" style="margin-top: var(--space-xs);"></h4>
+              <p id="manifest-notes" class="helper-text" style="margin-bottom: var(--space-md);"></p>
+              <span class="label">Related Commands</span>
+              <pre id="manifest-cmds" style="margin-top: var(--space-xs);"></pre>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead">Imperative vs. Declarative &amp; How <code>kubectl apply</code> Works</h3>
+        <div class="two-col-grid">
+          <div class="layer">
+            <span class="label">Imperative Approach</span>
+            <h4 class="h4-title" style="margin-top: var(--space-xs);">Direct Commands &amp; Live Edits</h4>
+            <p class="helper-text">
+              Commands like <code>kubectl run</code>, <code>kubectl create deployment</code>, <code>kubectl expose</code>, <code>kubectl scale</code>, and <code>kubectl set image</code> execute steps directly. <code>kubectl edit</code> modifies live cluster objects immediately but creates drift from local YAML files and leaves no versioned Git trail.
+            </p>
+          </div>
+          <div class="layer">
+            <span class="label">Declarative Approach</span>
+            <h4 class="h4-title" style="margin-top: var(--space-xs);">3-Way Merge with <code>kubectl apply</code></h4>
+            <p class="helper-text">
+              <code>kubectl apply -f</code> compares <strong>three sources</strong>: (1) local YAML file, (2) live object in etcd, and (3) the <code>kubectl.kubernetes.io/last-applied-configuration</code> JSON annotation saved on the live object. Only <code>apply</code> writes this annotation—allowing removed fields in local files to be cleanly deleted in the cluster.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="subhead">Namespaces, Labels, Selectors, Annotations &amp; API Groups</h3>
+        <ul>
+          <li><strong>Namespaces:</strong> Logically isolate teams/environments (<code>default</code>, <code>kube-system</code> for control plane/DNS/CNI, <code>kube-public</code> for cluster-wide readable objects). Services in the same namespace resolve by short name; cross-namespace calls use FQDN: <code>&lt;service&gt;.&lt;namespace&gt;.svc.cluster.local</code>.</li>
+          <li><strong>Labels vs. Annotations:</strong> Labels are indexed key-value pairs used by Selectors (<code>kubectl get pods --selector app=App1</code>, ReplicaSet <code>matchLabels</code>, Service selectors). Annotations store non-identifying metadata (build versions, tool state, contact info) and are never used for selection.</li>
+          <li><strong>API Groups &amp; Schema Inspection:</strong> Core resources (<code>pods</code>, <code>nodes</code>, <code>namespaces</code>, <code>services</code>, <code>configmaps</code>) belong to the core <code>/api/v1</code> group (<code>apiGroups: [""]</code>). Named groups live under <code>/apis/</code> (e.g., <code>apps/v1</code>, <code>networking.k8s.io/v1</code>, <code>rbac.authorization.k8s.io/v1</code>). Use <code>kubectl api-resources</code> to list resources/shortnames and <code>kubectl explain pods.spec --recursive</code> to read the API server OpenAPI schema.</li>
+        </ul>
+
+        <h3 class="subhead">Scheduling Controls &amp; Resource Governance</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mechanism</th>
+                <th>How It Controls Placement / Capacity</th>
+                <th>Key Exam Distinction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Manual Scheduling</strong></td>
+                <td>Set <code>spec.nodeName</code> at Pod creation, or POST a <code>Binding</code> JSON object to <code>/pods/$POD/binding/</code> for an existing Pending Pod</td>
+                <td>Without an active scheduler and without <code>nodeName</code>, Pods stay in <code>Pending</code></td>
+              </tr>
+              <tr>
+                <td><strong>Taints &amp; Tolerations</strong></td>
+                <td>Nodes carry <em>Taints</em> (repel); Pods carry <em>Tolerations</em> (permission to land)</td>
+                <td>Scheduling restriction, NOT security; a Pod with a toleration can still land on untainted nodes</td>
+              </tr>
+              <tr>
+                <td><strong>Node Affinity</strong></td>
+                <td>Pod rules (e.g., <code>requiredDuringSchedulingIgnoredDuringExecution</code>) attract Pods to nodes with matching labels</td>
+                <td>Combine Taints/Tolerations (repel others) + Node Affinity (attract target Pods) for dedicated nodes</td>
+              </tr>
+              <tr>
+                <td><strong>Multiple Schedulers</strong></td>
+                <td>Custom <code>KubeSchedulerConfiguration</code> with unique <code>schedulerName</code></td>
+                <td>Pods select it via <code>spec.schedulerName</code> instead of <code>default-scheduler</code></td>
+              </tr>
+              <tr>
+                <td><strong>Requests vs. Limits</strong></td>
+                <td><code>requests</code> = guaranteed minimum used by scheduler; <code>limits</code> = hard ceiling enforced by runtime</td>
+                <td>Exceeding CPU limit throttles; exceeding Memory limit triggers OOMKill. <code>LimitRange</code> sets namespace defaults for new Pods</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4: CONTAINER ORCHESTRATION -->
+      <section id="sec-orchestration" class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">04. Networking, Service Mesh, <strong>Storage &amp; Security</strong></h2>
+          <span class="label">Domain 2 · 22–28% of Exam</span>
+        </div>
+
+        <h3 class="subhead">Orchestration Tradeoffs &amp; Alternatives</h3>
+        <p>
+          Container orchestration provides <strong>High Availability</strong>, <strong>Load Balancing</strong>, <strong>Scalability</strong>, <strong>Flexibility</strong>, and <strong>Declarative Simplicity</strong> across multi-node clusters. Compared with <strong>Docker Swarm</strong> (simpler initial setup, fewer advanced capabilities for complex architectures) and <strong>Apache Mesos</strong> (robust, steeper initial configuration), Kubernetes demands more initial setup but offers unmatched extensibility and native integration across AWS, GCP, and Azure.
+        </p>
+
+        <h3 class="subhead">Networking &amp; Container Network Interface (CNI)</h3>
+        <ul>
+          <li><strong>Pod Networking Model:</strong> Every Pod receives its own cluster-internal IP address; containers inside a Pod share the same network namespace and reach each other over <code>localhost</code>.</li>
+          <li><strong>CNI Standard:</strong> <code>kubelet</code> delegates Pod network setup and teardown to CNI plugins (executables in <code>/opt/cni/bin</code>, config files in <code>/etc/cni/net.d</code>, e.g., Flannel, bridge, Calico). On Pod creation, the plugin assigns an IP, attaches a <code>veth</code> pair into the container's network namespace, and configures routes; on deletion, it frees the IP and removes interfaces.</li>
+          <li><strong>Service Discovery:</strong> CoreDNS resolves Service names inside the cluster. <code>ClusterIP</code> exposes internally; <code>NodePort</code> opens a static port on every node; <code>LoadBalancer</code> provisions a cloud load balancer.</li>
+        </ul>
+
+        <h3 class="subhead">Service Mesh (Envoy, Istio, Linkerd)</h3>
+        <p>
+          A service mesh externalizes microservice-to-microservice networking, security, and telemetry out of application code into transparent infrastructure:
+        </p>
+        <div class="two-col-grid">
+          <div class="layer">
+            <span class="label">Data Plane</span>
+            <h4 class="h4-title" style="margin-top: var(--space-xs);">Sidecar Proxies (Envoy)</h4>
+            <p class="helper-text" style="margin-bottom: 0;">
+              <strong>Envoy</strong> (CNCF graduated) runs alongside each application instance as a sidecar proxy. It intercepts traffic to enforce L7 routing (HTTP/2, gRPC), retries, timeouts, circuit breakers, canary/A-B traffic splits, and emits request-level telemetry.
+            </p>
+          </div>
+          <div class="layer">
+            <span class="label">Control Plane</span>
+            <h4 class="h4-title" style="margin-top: var(--space-xs);">Policy, Certs &amp; xDS (Istio / Linkerd)</h4>
+            <p class="helper-text" style="margin-bottom: 0;">
+              Translates high-level intents (VirtualServices, PeerAuthentication, RBAC) into dynamic proxy configs pushed via <strong>xDS</strong>. Automates workload-to-workload <strong>mutual TLS (mTLS)</strong> encryption, identity verification, and certificate rotation.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="subhead">Storage &amp; Container Storage Interface (CSI)</h3>
+        <p>
+          Containers are ephemeral by default. To persist stateful data across Pod restarts and rescheduling, Kubernetes separates storage provisioning from consumption using the <strong>Container Storage Interface (CSI)</strong>—an out-of-tree plugin standard supporting local disks, NFS/SMB, cloud block volumes (AWS EBS, GCP Persistent Disk), and object stores.
+        </p>
+        <div class="card-grid">
+          <div class="layer">
+            <span class="label">Cluster Resource</span>
+            <h4 class="h4-title">PersistentVolume (PV)</h4>
+            <p class="helper-text" style="margin-bottom: 0;">Cluster-scoped storage resource provisioned manually by an admin or dynamically by a StorageClass, with capacity, access modes, and reclaim policy (Retain/Delete).</p>
+          </div>
+          <div class="layer">
+            <span class="label">Namespace Request</span>
+            <h4 class="h4-title">PersistentVolumeClaim (PVC)</h4>
+            <p class="helper-text" style="margin-bottom: 0;">A Pod's request for durable storage of a given size and access mode (<code>ReadWriteOnce</code>, <code>ReadOnlyMany</code>, <code>ReadWriteMany</code>) bound 1-to-1 to a matching PV.</p>
+          </div>
+          <div class="layer">
+            <span class="label">Automation</span>
+            <h4 class="h4-title">StorageClass</h4>
+            <p class="helper-text" style="margin-bottom: 0;">Defines storage tiers/provisioners (via CSI drivers) to dynamically provision PVs on demand when a PVC is created.</p>
+          </div>
+        </div>
+
+        <h3 class="subhead">Cluster Security: KubeConfig, RBAC &amp; Security Contexts</h3>
+        <ul>
+          <li><strong>KubeConfig:</strong> Stores <em>Clusters</em> (API server URLs + CA certs), <em>Users</em> (client certs/tokens), and <em>Contexts</em> (pairing a cluster + user + default namespace, switched via <code>kubectl config set-context</code>).</li>
+          <li><strong>RBAC (Role-Based Access Control):</strong> Grants least-privilege permissions using <em>Rules</em> (<code>apiGroups</code>, <code>resources</code>, <code>verbs</code>, optional <code>resourceNames</code> to restrict to specific Pod names).
+            <strong>Role / RoleBinding</strong> are namespace-scoped (Pods, Deployments, ConfigMaps); <strong>ClusterRole / ClusterRoleBinding</strong> govern cluster-scoped resources (Nodes, PersistentVolumes, Namespaces) or grant permissions across all namespaces.</li>
+          <li><strong>Security Contexts:</strong> Enforce Linux privilege boundaries at the <strong>Pod level</strong> or <strong>Container level</strong> (container settings override Pod defaults)—for example, setting non-root UID (<code>runAsUser: 1001</code>) or dropping/adding Linux capabilities (analogous to Docker <code>--user</code> and <code>--cap-add</code>).</li>
+        </ul>
+
+        <h3 class="subhead">Troubleshooting Quick Reference</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symptom / Status</th>
+                <th>Likely Root Cause</th>
+                <th>Diagnostic Command</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Pending</code></td>
+                <td>Insufficient node CPU/memory, unsatisfied node affinity/taints, or missing scheduler</td>
+                <td><code>kubectl describe pod &lt;name&gt;</code> (Events)</td>
+              </tr>
+              <tr>
+                <td><code>ErrImagePull</code> / <code>ImagePullBackOff</code></td>
+                <td>Invalid image tag/name, unreachable registry, or missing imagePullSecret</td>
+                <td><code>kubectl describe pod &lt;name&gt;</code></td>
+              </tr>
+              <tr>
+                <td><code>CrashLoopBackOff</code></td>
+                <td>Container process starts and immediately exits with error</td>
+                <td><code>kubectl logs &lt;pod&gt; --previous</code></td>
+              </tr>
+              <tr>
+                <td>Node-level runtime issue</td>
+                <td>CRI socket mismatch (post-1.24 dockershim removal) or runtime failure</td>
+                <td><code>crictl ps -a</code> / <code>--runtime-endpoint</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5: CLOUD NATIVE ARCHITECTURE & OBSERVABILITY -->
+      <section id="sec-architecture" class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">05. Cloud Native Architecture, <strong>Autoscaling &amp; Observability</strong></h2>
+          <span class="label">Domains 3 &amp; 4 · 12–24% Combined</span>
+        </div>
+
+        <h3 class="subhead">CNCF Ecosystem, Maturity &amp; Interoperability</h3>
+        <p>
+          The <strong>Cloud Native Computing Foundation (CNCF)</strong> is a nonprofit organization under The Linux Foundation serving as a neutral home for vendor-neutral collaboration across developers and end users. Projects progress through <strong>Sandbox</strong> (early experimental), <strong>Incubating</strong> (production-validated adoption), and <strong>Graduated</strong> (mature, wide adoption, independent security/governance). Key CNCF projects in scope include <strong>Kubernetes</strong>, <strong>containerd</strong>, <strong>Prometheus</strong>, <strong>Fluentd</strong>, <strong>Envoy</strong>, <strong>Linkerd</strong>, <strong>Flux</strong>, <strong>Argo CD</strong>, <strong>OpenTracing</strong>, <strong>Helm</strong>, and <strong>gRPC</strong>.
+        </p>
+
+        <h3 class="subhead">Three Pillars of Kubernetes Autoscaling</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Autoscaler</th>
+                <th>Scaling Direction</th>
+                <th>What It Modifies</th>
+                <th>Primary Trigger</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Horizontal Pod Autoscaler (HPA)</strong></td>
+                <td>Horizontal (scale out / in)</td>
+                <td>Replica count of Deployment / ReplicaSet</td>
+                <td>CPU, memory, or custom/external metrics</td>
+              </tr>
+              <tr>
+                <td><strong>Vertical Pod Autoscaler (VPA)</strong></td>
+                <td>Vertical (scale up / down)</td>
+                <td>Container CPU &amp; memory <code>requests</code>/<code>limits</code></td>
+                <td>Historical &amp; live resource usage (bounded by node capacity)</td>
+              </tr>
+              <tr>
+                <td><strong>Cluster Autoscaler (CA)</strong></td>
+                <td>Infrastructure (nodes)</td>
+                <td>Number of Worker Nodes in cloud node pool</td>
+                <td>Pods stuck in <code>Pending</code> due to insufficient cluster capacity, or underutilized nodes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subhead">Observability: Telemetry, SLIs/SLOs &amp; Prometheus</h3>
+        <p>
+          Cloud-native observability rests on three telemetry signals: <strong>Metrics</strong> (time-series numeric measurements—<em>Prometheus</em>), <strong>Logs</strong> (event records—<em>Fluentd</em>), and <strong>Distributed Traces</strong> (end-to-end request paths across microservices—<em>OpenTracing / Jaeger / OpenTelemetry</em>).
+        </p>
+
+        <div class="card-grid">
+          <div class="layer">
+            <span class="label">Measurement</span>
+            <h4 class="h4-title">SLI (Indicator)</h4>
+            <p class="helper-text" style="margin-bottom: 0;">A quantitative metric reflecting <strong>user experience</strong>—such as request latency, error rate, throughput, or availability. Raw infrastructure signals like high CPU alone are poor SLIs if user latency stays healthy.</p>
+          </div>
+          <div class="layer">
+            <span class="label">Target</span>
+            <h4 class="h4-title">SLO (Objective)</h4>
+            <p class="helper-text" style="margin-bottom: 0;">The target value or acceptable range for an SLI (e.g., 99.9% availability or p99 latency &lt; 100 ms over 30 days).</p>
+          </div>
+          <div class="layer">
+            <span class="label">Contract</span>
+            <h4 class="h4-title">SLA (Agreement)</h4>
+            <p class="helper-text" style="margin-bottom: 0;">A business/legal contract specifying consequences (credits/penalties) if agreed SLO thresholds are breached.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Prometheus Architecture &amp; Kubernetes Monitoring Stack</div>
+          <p style="margin-bottom: var(--space-sm);">
+            Prometheus uses a <strong>pull-based</strong> scraping model over HTTP (unlike push-based systems such as Graphite, Logstash, or OpenTSDB). Short-lived batch jobs use the <strong>Pushgateway</strong>, and firing alerts route through <strong>Alertmanager</strong>.
+          </p>
+          <p style="margin-bottom: 0;">
+            Monitoring a Kubernetes cluster requires four metric sources: (1) <strong>Applications</strong>, (2) <strong>Control Plane</strong> (API server, scheduler, CoreDNS), (3) <strong>kubelet / cAdvisor</strong> (container resource usage), plus two deployed add-ons: <strong>kube-state-metrics</strong> (exposes Kubernetes object states like Deployment replicas and Pod phases) and <strong>node-exporter</strong> deployed as a <strong>DaemonSet</strong> (exposes Linux host CPU, memory, disk, and network stats on every node)—commonly installed together via the Prometheus Operator <strong>Helm</strong> chart.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 6: APPLICATION DELIVERY & GITOPS -->
+      <section id="sec-delivery" class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">06. Cloud Native Application Delivery &amp; <strong>GitOps</strong></h2>
+          <span class="label">Domain 4 · 8–16% of Exam</span>
+        </div>
+
+        <p>
+          Cloud native delivery pairs <strong>CI pipelines</strong> (code commit, unit tests, artifact build, container image creation, push to registry) with declarative packaging (<strong>Helm</strong> charts bundling Kubernetes YAML templates + values) and <strong>GitOps</strong> continuous delivery. GitOps treats a Git repository as the <strong>single source of truth</strong> for desired cluster state, preventing configuration drift from manual <code>kubectl edit</code> changes and simplifying auditable rollbacks.
+        </p>
+
+        <h3 class="subhead">Push-Based CD vs. Pull-Based GitOps</h3>
+        <div class="two-col-grid">
+          <div class="layer">
+            <span class="label">Traditional CI/CD</span>
+            <h4 class="h4-title" style="margin-top: var(--space-xs);">Push-Based Deployment</h4>
+            <p class="helper-text" style="margin-bottom: 0;">
+              An external CI server holds read-write cluster administrative credentials and pushes manifests into the cluster after a build. Increases external credential exposure and attack surface, and does not automatically detect manual drift inside the cluster.
+            </p>
+          </div>
+          <div class="layer">
+            <span class="label">GitOps Operator</span>
+            <h4 class="h4-title" style="margin-top: var(--space-xs);">Pull-Based Reconciliation</h4>
+            <p class="helper-text" style="margin-bottom: 0;">
+              An operator running <em>inside</em> the Kubernetes cluster watches the manifests Git repository and pulls updates into the cluster. No external client holds cluster admin credentials, and reconciliation loops continuously detect and correct live drift.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="subhead">GitOps Tool Comparison: Flux vs. Argo CD vs. Jenkins X</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Flux (Flux CD)</th>
+                <th>Argo CD</th>
+                <th>Jenkins X</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Origin &amp; CNCF</strong></td>
+                <td>Originally Weaveworks; CNCF Graduated</td>
+                <td>Originally Intuit; CNCF Graduated</td>
+                <td>Jenkins ecosystem; OSS Kubernetes CI/CD suite</td>
+              </tr>
+              <tr>
+                <td><strong>Primary Scope</strong></td>
+                <td>Continuous Deployment (pull-based Git-to-cluster sync)</td>
+                <td>Declarative Continuous Deployment (pull-based operator)</td>
+                <td>End-to-end <strong>complete CI + CD</strong> workflow combining multiple OSS tools</td>
+              </tr>
+              <tr>
+                <td><strong>Repo / Target Flexibility</strong></td>
+                <td>Single-repo / single-namespace-cluster synchronization focus in standard course scope</td>
+                <td>Single installation watches <strong>multiple Git repositories</strong> and deploys across <strong>multiple namespaces</strong></td>
+                <td>Opinionated multi-environment CI/CD automation</td>
+              </tr>
+              <tr>
+                <td><strong>Key Features &amp; Tradeoffs</strong></td>
+                <td>Lightweight Kubernetes-native reconciliation and automated rollbacks; simpler baseline footprint</td>
+                <td>Rich Web <strong>UI</strong>, drift detection, <strong>Self-Heal</strong> auto-sync, <code>argocd app history</code> / <code>rollback</code></td>
+                <td>Automates build + deploy end-to-end, but configuration and operation are more complex than Flux or Argo CD</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 7: PRE-EXAM READINESS CHECKLIST -->
+      <section id="sec-readiness" class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">07. Final Rehearsal <strong>Readiness Checklist</strong></h2>
+          <span class="label" id="checklist-badge">0 / 12 Verified</span>
+        </div>
+        <p>
+          Before launching the 30-question mock exam, verify you can explain each high-yield KCNA distinction cleanly without looking back at your notes. Your progress saves automatically across sessions.
+        </p>
+
+        <div class="checklist-list" id="readiness-checklist"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn--ghost" id="btn-reset-checklist" onclick="resetChecklist(this)">Reset Checklist</button>
+          <a href="#sec-quiz" class="btn btn--primary">Proceed to 30-Question Mock Exam</a>
+        </div>
+      </section>
+
+      <!-- SECTION 8: 30-QUESTION KCNA MOCK EXAM -->
+      <section id="sec-quiz" class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">08. KCNA Final Rehearsal: <strong>30-Question Mock Exam</strong></h2>
+          <span class="label">Pass Target: 75% (23 / 30)</span>
+        </div>
+
+        <p>
+          These 30 scenario and conceptual questions mirror the official CNCF KCNA exam in domain weighting (13 Kubernetes Fundamentals, 8 Container Orchestration, 5 Cloud Native Architecture &amp; Observability, 4 Application Delivery), distractor style, and conceptual depth.
+        </p>
+
+        <div class="quiz-shell">
+          <div class="quiz-controls-bar">
+            <div class="field-group">
+              <label for="quiz-mode-select" class="field-label">Rehearsal Mode</label>
+              <select id="quiz-mode-select" class="carbon-select" onchange="changeQuizMode(this.value)">
+                <option value="study">Study Mode (Instant Rationale)</option>
+                <option value="exam">Exam Simulation (90-Min Timer, Grade at End)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="quiz-filter-select" class="field-label">Question Filter</label>
+              <select id="quiz-filter-select" class="carbon-select" onchange="changeQuizFilter(this.value)">
+                <option value="all">All 30 Questions</option>
+                <option value="unanswered">Unanswered Only</option>
+                <option value="flagged">Flagged for Review</option>
+                <option value="missed">Missed / Incorrect</option>
+              </select>
+            </div>
+            <div class="stat-tile" style="background: var(--background); padding: var(--space-sm) var(--space-md);">
+              <span class="label" id="quiz-timer-label">Session Status</span>
+              <div class="key-value" id="quiz-timer-value" style="font-size: 1.5rem;">Study</div>
+            </div>
+            <div class="btn-row" style="justify-content: flex-end;">
+              <button type="button" class="btn btn--primary" id="btn-submit-exam" onclick="submitExam()">Finish &amp; Grade</button>
+              <button type="button" class="btn btn--ghost" id="btn-reset-exam" onclick="resetExam(this)">Reset Quiz</button>
+            </div>
+          </div>
+
+          <span class="label" style="margin-bottom: var(--space-xs);">Question Navigator (Amber dot = Flagged)</span>
+          <div class="quiz-palette" id="quiz-palette" role="navigation" aria-label="Question navigator"></div>
+
+          <div class="question-stage" id="question-stage">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: var(--rule);">
+              <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="label" id="q-number-label" style="color: var(--on-surface); font-weight: 600;">Question 1 of 30</span>
+                <span class="tag" id="q-domain-tag">Kubernetes Fundamentals</span>
+              </div>
+              <button type="button" class="btn btn--ghost" id="btn-flag-q" onclick="toggleFlagCurrent()" style="min-height: 36px; padding: var(--space-xs) var(--space-md);">Flag for Review</button>
+            </div>
+
+            <h3 class="subhead" id="q-stem" style="font-weight: 400; line-height: 1.45; max-width: 68ch;"></h3>
+
+            <div class="option-list" id="q-options"></div>
+
+            <div class="rationale-box" id="q-rationale" style="display: none;">
+              <span class="label" id="q-rationale-label" style="margin-bottom: var(--space-xs);">Explanation</span>
+              <p id="q-rationale-text" style="margin-bottom: 0; font-size: 0.9375rem;"></p>
+            </div>
+
+            <div class="btn-row" style="justify-content: space-between; margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule);">
+              <button type="button" class="btn btn--secondary" id="btn-prev-q" onclick="stepQuestion(-1)">Previous</button>
+              <span class="helper-text" id="q-status-hint">Select an answer option above</span>
+              <button type="button" class="btn btn--primary" id="btn-next-q" onclick="stepQuestion(1)">Next Question</button>
+            </div>
+          </div>
+
+          <div class="score-report" id="score-report" style="display: none;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-md); margin-bottom: var(--space-lg);">
+              <div>
+                <span class="label">Mock Exam Scorecard</span>
+                <h3 class="section-title" id="report-headline" style="margin-top: var(--space-xs);"></h3>
+                <p class="helper-text" id="report-subtext" style="margin-top: var(--space-xs); margin-bottom: 0;"></p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--secondary" onclick="exportScorecard()">Export Scorecard (.txt)</button>
+              </div>
+            </div>
+
+            <div class="table-wrap" style="margin-bottom: 0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Exam Domain</th>
+                    <th class="num-col">Correct</th>
+                    <th class="num-col">Total</th>
+                    <th class="num-col">Accuracy</th>
+                  </tr>
+                </thead>
+                <tbody id="report-domain-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer style="padding-top: var(--space-lg); border-top: var(--rule); color: var(--on-surface-variant); font-size: 0.875rem;">
+        <p style="margin-bottom: var(--space-xs);">
+          <strong>Sources Grounding:</strong> Synthesized from the CNCF KCNA Exam Curriculum outline (cncf.io), KodeKloud KCNA Course Notes (notes.kodekloud.com), and official Kubernetes documentation concepts (kubernetes.io/docs).
+        </p>
+        <p style="margin-bottom: 0;">
+          All readiness checklist selections and 30-question quiz responses persist automatically in your Gemini Notebook workspace.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ======================== DATA DEFINITIONS ======================== */
+    const CURRICULUM_DATA = {
+      four: {
+        segments: [
+          { name: `Kubernetes Fundamentals`, pct: 44, cls: `seg-1`, topics: `Kubernetes Core Concepts, Administration, Scheduling, Containerization (CRI, Docker vs. containerd, Pods, ReplicaSets, Deployments, Namespaces, RBAC basics)` },
+          { name: `Container Orchestration`, pct: 28, cls: `seg-2`, topics: `Networking (CNI, Services, Service Mesh / Envoy), Security (RBAC, SecurityContext), Storage (PV, PVC, StorageClass, CSI), Observability & Troubleshooting` },
+          { name: `Cloud Native Application Delivery`, pct: 16, cls: `seg-3`, topics: `Application Delivery (CI/CD, Helm, GitOps, Push vs. Pull, Flux vs. Argo CD vs. Jenkins X) & Debugging` },
+          { name: `Cloud Native Architecture`, pct: 12, cls: `seg-4`, topics: `Observability (Prometheus, SLI/SLO/SLA, OpenTelemetry/Tracing), Autoscaling (HPA, VPA, CA), Cloud Native Ecosystem, CNCF Community & Collaboration` }
+        ]
+      },
+      five: {
+        segments: [
+          { name: `Kubernetes Fundamentals`, pct: 46, cls: `seg-1`, topics: `Core Kubernetes Objects, Control Plane & Worker Architecture, Container Runtimes (CRI, OCI), Scheduling, YAML & kubectl` },
+          { name: `Container Orchestration`, pct: 22, cls: `seg-2`, topics: `Orchestration Benefits, CNI Networking, Service Mesh (Envoy, Istio, Linkerd), CSI Persistent Storage, RBAC & Security Contexts` },
+          { name: `Cloud Native Architecture`, pct: 16, cls: `seg-3`, topics: `CNCF Projects & Maturity, Microservices, Autoscaling (HPA, VPA, Cluster Autoscaler), Open Standards & Governance` },
+          { name: `Cloud Native Observability`, pct: 8, cls: `seg-4`, topics: `Metrics (Prometheus pull model, kube-state-metrics, node-exporter), Logs (Fluentd), Traces (OpenTracing), SLI / SLO / SLA` },
+          { name: `Cloud Native Application Delivery`, pct: 8, cls: `seg-5`, topics: `CI/CD Pipelines, Helm Charts, GitOps Principles, Push vs. Pull Deployments, Flux vs. Argo CD vs. Jenkins X` }
+        ]
+      }
+    };
+
+    const ARCH_COMPONENTS = {
+      apiserver: {
+        zone: `Control Plane`,
+        title: `kube-apiserver`,
+        desc: `Serves as the cluster's single REST front end. Every request from kubectl, external tools, controllers, scheduler, and kubelets passes through the API server for authentication, authorization (RBAC), admission control, and validation before reading or writing etcd.`,
+        trap: `Only kube-apiserver communicates directly with etcd. Components never read or write etcd directly.`
+      },
+      etcd: {
+        zone: `Control Plane`,
+        title: `etcd`,
+        desc: `A distributed, consistent key-value store holding all Kubernetes cluster configuration, state, Secrets, and object definitions. In multi-master high-availability topologies, etcd replicates state and uses leader locks to maintain consistency.`,
+        trap: `etcd stores cluster state—not application logs or container images. Loss of etcd without backup means losing cluster state.`
+      },
+      scheduler: {
+        zone: `Control Plane`,
+        title: `kube-scheduler`,
+        desc: `Continuously watches for newly created Pods whose spec.nodeName is empty, evaluates resource requests, taints/tolerations, and node affinity rules, and binds each Pod to the best-fitting Worker Node.`,
+        trap: `If kube-scheduler is down and spec.nodeName is unset, new Pods stay stuck in Pending. Static Pods and DaemonSets bypass default scheduling constraints differently (kubelet launches Static Pods directly).`
+      },
+      controller: {
+        zone: `Control Plane`,
+        title: `kube-controller-manager`,
+        desc: `Runs control loops (Node Controller, Replication/ReplicaSet Controller, Deployment Controller) that continuously compare desired state in etcd against actual cluster state and issue API calls to reconcile failures or replica drift.`,
+        trap: `Deployment Rollout updates create a new ReplicaSet and scale the old one down; the controller manager drives that reconciliation.`
+      },
+      kubelet: {
+        zone: `Worker Node`,
+        title: `kubelet`,
+        desc: `The primary node agent running on every Worker Node. It registers the node, receives PodSpecs from the API server, instructs the Container Runtime via CRI gRPC to pull images and start containers, and reports node/Pod health back to the Control Plane.`,
+        trap: `kubelet also watches a local directory (commonly /etc/kubernetes/manifests) to run Static Pods independently of the API server—how control plane pods themselves are bootstrapped.`
+      },
+      runtime: {
+        zone: `Worker Node`,
+        title: `Container Runtime (CRI)`,
+        desc: `Low-level OCI-compliant execution software such as containerd or CRI-O that pulls container images and runs isolated containers on the host OS kernel via runc. Communicates with kubelet over the CRI gRPC API.`,
+        trap: `Dockershim was removed in Kubernetes v1.24. Docker images still run fine on containerd/CRI-O because they follow OCI image specifications.`
+      },
+      kubeproxy: {
+        zone: `Worker Node`,
+        title: `kube-proxy`,
+        desc: `A network agent running on each node that maintains host iptables/IPVS rules so traffic sent to a Kubernetes Service virtual IP (ClusterIP or NodePort) routes reliably to healthy backing Pod IPs.`,
+        trap: `kube-proxy handles Service-to-Pod load balancing rules, whereas the CNI plugin (Flannel, Calico, etc.) assigns Pod IPs and connects Pod network namespaces across nodes.`
+      },
+      pods: {
+        zone: `Worker Node`,
+        title: `Pods`,
+        desc: `The smallest deployable object in Kubernetes. Wraps one main application container (or tightly coupled sidecar helper containers) with a shared IP address, shared network namespace (localhost), shared volumes, and synchronized lifecycle.`,
+        trap: `To scale an app, add more Pods (via ReplicaSet/Deployment)—never add duplicate app containers inside a single Pod.`
+      }
+    };
+
+    const MANIFESTS = {
+      pod: {
+        title: `Pod (Core v1 API)`,
+        code: `apiVersion: v1\nkind: Pod\nmetadata:\n  name: myapp-pod\n  labels:\n    app: myapp\n    tier: front-end\nspec:\n  containers:\n    - name: nginx-container\n      image: nginx:1.25\n      resources:\n        requests:\n          memory: "64Mi"\n          cpu: "250m"\n        limits:\n          memory: "128Mi"\n          cpu: "500m"`,
+        notes: `Pods belong to the core v1 API group. Notice the 4 mandatory root keys: apiVersion, kind, metadata, spec. Resource requests control scheduling; limits cap runtime usage (CPU throttles, memory OOMKills).`,
+        cmds: `kubectl apply -f pod.yaml\nkubectl get pods -o wide\nkubectl describe pod myapp-pod`
+      },
+      rs: {
+        title: `ReplicaSet (apps/v1 API)`,
+        code: `apiVersion: apps/v1\nkind: ReplicaSet\nmetadata:\n  name: myapp-replicaset\n  labels:\n    app: myapp\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      tier: front-end\n  template:\n    metadata:\n      labels:\n        tier: front-end\n    spec:\n      containers:\n        - name: nginx-container\n          image: nginx`,
+        notes: `Unlike the legacy ReplicationController (v1), ReplicaSet uses apps/v1 and requires spec.selector.matchLabels. The selector matches template.metadata.labels—not the ReplicaSet's own metadata labels.`,
+        cmds: `kubectl get replicaset\nkubectl scale replicaset myapp-replicaset --replicas=6`
+      },
+      deploy: {
+        title: `Deployment (apps/v1 API)`,
+        code: `apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: myapp-deployment\nspec:\n  replicas: 3\n  strategy:\n    type: RollingUpdate\n  selector:\n    matchLabels:\n      app: myapp\n  template:\n    metadata:\n      labels:\n        app: myapp\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.18`,
+        notes: `Deployments manage ReplicaSets to enable zero-downtime RollingUpdates (default) or Recreate updates, revision history tracking, and instant rollbacks.`,
+        cmds: `kubectl rollout status deployment/myapp-deployment\nkubectl rollout history deployment/myapp-deployment\nkubectl rollout undo deployment/myapp-deployment`
+      },
+      quota: {
+        title: `ResourceQuota (Core v1 API)`,
+        code: `apiVersion: v1\nkind: ResourceQuota\nmetadata:\n  name: compute-quota\n  namespace: dev\nspec:\n  hard:\n    pods: "10"\n    requests.cpu: "4"\n    requests.memory: 5Gi\n    limits.cpu: "10"\n    limits.memory: 10Gi`,
+        notes: `ResourceQuotas cap aggregate compute and object counts per Namespace, preventing a single team or environment (dev vs. prod) from starving the rest of the shared cluster.`,
+        cmds: `kubectl create namespace dev\nkubectl apply -f compute-quota.yaml\nkubectl get resourcequota -n dev`
+      },
+      rbac: {
+        title: `RBAC Role (rbac.authorization.k8s.io/v1)`,
+        code: `apiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: developer\n  namespace: default\nrules:\n  - apiGroups: [""]\n    resources: ["pods"]\n    verbs: ["get", "list", "create", "update"]\n    resourceNames: ["blue", "orange"]`,
+        notes: `A Role is namespaced (bind with RoleBinding). ClusterRole is cluster-scoped for Nodes/PVs or cross-namespace access (bind with ClusterRoleBinding). resourceNames restricts access to named object instances.`,
+        cmds: `kubectl auth can-i get pods --as=dev-user\nkubectl get roles,rolebindings`
+      }
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: `chk_vm`, domain: `Fundamentals`, title: `Distinguish containers from VMs`, detail: `Kernel sharing, overhead (MB vs GB), boot speed, and why Linux hosts cannot natively run Windows containers.` },
+      { id: `chk_cri`, domain: `Fundamentals`, title: `Explain CRI, OCI & Dockershim removal (v1.24)`, detail: `How kubelet talks gRPC CRI to containerd/CRI-O, and why Docker images remain OCI-compatible.` },
+      { id: `chk_clis`, domain: `Fundamentals`, title: `Contrast ctr, nerdctl, and crictl`, detail: `ctr (containerd debug), nerdctl (full Docker-like containerd CLI), crictl (cross-runtime Kubernetes CRI debugging).` },
+      { id: `chk_cp`, domain: `Fundamentals`, title: `Map all Control Plane & Worker components`, detail: `API Server, etcd, Scheduler, Controller Manager vs. kubelet, kube-proxy, Container Runtime, and Static Pods.` },
+      { id: `chk_workloads`, domain: `Fundamentals`, title: `Contrast Pod, ReplicaSet, Deployment & DaemonSet`, detail: `RollingUpdate vs. Recreate, 3-way merge of kubectl apply, and why Deployments manage ReplicaSets.` },
+      { id: `chk_sched`, domain: `Fundamentals`, title: `Differentiate Taints/Tolerations vs. Node Affinity`, detail: `Taints repel pods without tolerations; Node Affinity attracts pods; requests vs. limits & OOMKill.` },
+      { id: `chk_net`, domain: `Orchestration`, title: `Describe CNI & Service Mesh architecture`, detail: `CNI (/opt/cni/bin, /etc/cni/net.d) vs. kube-proxy vs. Envoy data plane + Istio/Linkerd control plane (mTLS, xDS).` },
+      { id: `chk_csi`, domain: `Orchestration`, title: `Connect PV, PVC, StorageClass & CSI`, detail: `How dynamic provisioning via CSI drivers binds PVC requests to durable cluster PVs.` },
+      { id: `chk_sec`, domain: `Orchestration`, title: `Distinguish Role vs. ClusterRole & SecurityContext`, detail: `Namespaced vs. cluster-scoped RBAC bindings and Pod-level vs. container-level SecurityContext overrides.` },
+      { id: `chk_scale`, domain: `Architecture`, title: `Compare HPA, VPA, and Cluster Autoscaler`, detail: `Pod replicas (HPA) vs. Pod CPU/RAM requests (VPA) vs. cluster node count (CA).` },
+      { id: `chk_obs`, domain: `Observability`, title: `Explain Prometheus pull model & SLI/SLO/SLA`, detail: `Pull scraping + Pushgateway, kube-state-metrics + DaemonSet node-exporter, and user-facing SLIs vs. SLO targets.` },
+      { id: `chk_gitops`, domain: `App Delivery`, title: `Compare Push vs. Pull CD and Flux vs. Argo CD`, detail: `Why pull-based GitOps shrinks credential attack surface, and Argo CD multi-repo/UI/Self-Heal vs. Flux vs. Jenkins X.` }
+    ];
+
+    /* ======================== 30 REALISTIC KCNA QUESTIONS ======================== */
+    const QUIZ_BANK = [
+      // --- Domain 1: Kubernetes Fundamentals (13 Questions) ---
+      {
+        id: 1,
+        domain: `Kubernetes Fundamentals`,
+        stem: `A development team wants to package microservices with their exact library dependencies so they behave identically across developer laptops and production Linux servers, while booting in seconds with minimal memory overhead. Why do containers achieve lower overhead than virtual machines?`,
+        options: [
+          `Containers bundle an independent hypervisor inside each application image`,
+          `Containers share the host operating system kernel instead of booting a full guest OS`,
+          `Containers compile application binaries directly into BIOS firmware`,
+          `Containers enforce stronger hardware-level isolation than hypervisor VMs`
+        ],
+        correct: 1,
+        rationale: `Containers share the host OS kernel rather than running a full guest OS atop a hypervisor, giving them megabyte-scale footprints and second-level boot times (with lower isolation than full VMs).`
+      },
+      {
+        id: 2,
+        domain: `Kubernetes Fundamentals`,
+        stem: `Following the removal of dockershim in Kubernetes 1.24, a cluster migrates its worker node container runtime from Docker Engine to containerd. What happens to the organization's existing container images built with Dockerfiles and stored in Docker Hub?`,
+        options: [
+          `They must all be rebuilt from scratch using a containerd-specific builder`,
+          `They remain compatible because Docker images adhere to the Open Container Initiative (OCI) specification`,
+          `They only run if dockershim is manually recompiled into kube-apiserver`,
+          `They can run only when converted into virtual machine OVA templates`
+        ],
+        correct: 1,
+        rationale: `Even though Dockershim was removed in Kubernetes v1.24, Docker-built images follow OCI image standards and run seamlessly on CRI-compliant runtimes like containerd and CRI-O.`
+      },
+      {
+        id: 3,
+        domain: `Kubernetes Fundamentals`,
+        stem: `A platform engineer is SSH'd into a Kubernetes worker node running CRI-O and wants to inspect running pods and container logs across the CRI runtime socket for debugging. Which CLI utility is maintained by the Kubernetes community specifically for this purpose?`,
+        options: [
+          `ctr`,
+          `nerdctl`,
+          `crictl`,
+          `helm`
+        ],
+        correct: 2,
+        rationale: `crictl is maintained by the Kubernetes community to inspect and debug any CRI-compatible runtime (containerd, CRI-O, etc.). ctr and nerdctl are containerd-specific CLIs.`
+      },
+      {
+        id: 4,
+        domain: `Kubernetes Fundamentals`,
+        stem: `Which Kubernetes Control Plane component is the only component that communicates directly with the etcd distributed key-value store to persist and retrieve cluster state?`,
+        options: [
+          `kube-scheduler`,
+          `kube-controller-manager`,
+          `kube-apiserver`,
+          `kubelet`
+        ],
+        correct: 2,
+        rationale: `kube-apiserver acts as the central REST front end and mediates all cluster state reads and writes with etcd; the scheduler, controllers, and kubelets all talk to the API server.`
+      },
+      {
+        id: 5,
+        domain: `Kubernetes Fundamentals`,
+        stem: `A user executes kubectl apply -f deployment.yaml to update an application. How does Kubernetes determine which fields were removed from the local manifest so it can delete them from the live object?`,
+        options: [
+          `It compares the local file against the kubectl.kubernetes.io/last-applied-configuration annotation and the live cluster object`,
+          `It queries git log inside the cluster's kube-system namespace`,
+          `It deletes the entire Deployment and recreates it from scratch on every apply`,
+          `It asks kube-proxy to inspect active TCP connections before modifying YAML`
+        ],
+        correct: 0,
+        rationale: `kubectl apply performs a three-way merge using the local YAML file, the live object state, and the JSON stored in the kubectl.kubernetes.io/last-applied-configuration annotation.`
+      },
+      {
+        id: 6,
+        domain: `Kubernetes Fundamentals`,
+        stem: `An architect is designing a Pod for a web server that experiences sudden traffic spikes. Why should the team scale by increasing Pod replicas rather than adding extra web-server containers inside a single Pod?`,
+        options: [
+          `Kubernetes Pods cannot expose TCP ports if more than one container is defined`,
+          `Pods are the smallest deployable unit representing one app instance; multi-container Pods are meant for tightly coupled helper/sidecar containers sharing IP and lifecycle`,
+          `Additional containers in a Pod automatically bypass kube-apiserver`,
+          `Multiple containers in the same Pod are forced onto different worker nodes`
+        ],
+        correct: 1,
+        rationale: `In Kubernetes, Pods map 1-to-1 to application instances for scaling across nodes. Multi-container Pods share localhost networking, volumes, and lifecycle—making them suited for helper/sidecar containers, not horizontal app scaling.`
+      },
+      {
+        id: 7,
+        domain: `Kubernetes Fundamentals`,
+        stem: `Which four top-level root properties are required in every standard Kubernetes YAML object definition file?`,
+        options: [
+          `version, type, labels, containers`,
+          `apiVersion, kind, metadata, spec`,
+          `namespace, selector, replicas, template`,
+          `cluster, context, user, role`
+        ],
+        correct: 1,
+        rationale: `Every Kubernetes manifest requires the four top-level keys: apiVersion, kind, metadata, and spec.`
+      },
+      {
+        id: 8,
+        domain: `Kubernetes Fundamentals`,
+        stem: `A ReplicaSet is defined with selector.matchLabels set to tier: frontend and replicas: 3. An engineer manually creates a fourth standalone Pod with the label tier: frontend in the same namespace. What happens?`,
+        options: [
+          `The ReplicaSet updates its replicas count to 4 automatically`,
+          `The ReplicaSet controller detects the extra matching Pod and terminates it to enforce 3 replicas`,
+          `Both the standalone Pod and the ReplicaSet enter CrashLoopBackOff`,
+          `Kubernetes moves the fourth Pod into the kube-public namespace`
+        ],
+        correct: 1,
+        rationale: `A ReplicaSet continuously reconciles matching Pods to match its desired replica count; if an extra Pod with a matching label appears, the ReplicaSet terminates the excess Pod.`
+      },
+      {
+        id: 9,
+        domain: `Kubernetes Fundamentals`,
+        stem: `A team updates an application Deployment's container image from nginx:1.18 to nginx:1.19 while keeping the service online for active users. Which Deployment strategy is used by default, and what happens under the hood?`,
+        options: [
+          `Recreate; all existing Pods are terminated before any new Pods start`,
+          `RollingUpdate; Kubernetes creates a new ReplicaSet and incrementally scales up new Pods while scaling down the old ReplicaSet`,
+          `StaticPod; kubelet overwrites files in /etc/kubernetes/manifests`,
+          `BlueGreen; kube-scheduler deletes the entire worker node pool`
+        ],
+        correct: 1,
+        rationale: `RollingUpdate is the default Deployment strategy. Under the hood, Kubernetes spins up a new ReplicaSet for the new image and gradually terminates Pods from the old ReplicaSet without downtime.`
+      },
+      {
+        id: 10,
+        domain: `Kubernetes Fundamentals`,
+        stem: `A backend Pod running in the default namespace needs to connect to a database Service named db-service located in the dev namespace. Which DNS name should the application use?`,
+        options: [
+          `db-service.cluster.local`,
+          `dev.db-service.pod.local`,
+          `db-service.dev.svc.cluster.local`,
+          `default.dev.db-service.internal`
+        ],
+        correct: 2,
+        rationale: `Cross-namespace Kubernetes Services resolve via the FQDN format <service-name>.<namespace>.svc.cluster.local.`
+      },
+      {
+        id: 11,
+        domain: `Kubernetes Fundamentals`,
+        stem: `An administrator applies a taint dedicated=gpu:NoSchedule to Node-1 and adds a matching toleration to Pod-A. Which scheduling behavior is guaranteed?`,
+        options: [
+          `Pod-A is guaranteed to run only on Node-1 and nowhere else`,
+          `Pods without the matching toleration are repelled from Node-1, while Pod-A is allowed on Node-1 (though Pod-A could still schedule on untainted nodes)`,
+          `Node-1 becomes encrypted at the network layer for security isolation`,
+          `kube-scheduler bypasses resource request checks for Pod-A`
+        ],
+        correct: 1,
+        rationale: `Taints repel Pods lacking matching tolerations, and tolerations permit—but do not force—a Pod onto the tainted node. To attract Pod-A exclusively to Node-1, pair taints/tolerations with Node Affinity.`
+      },
+      {
+        id: 12,
+        domain: `Kubernetes Fundamentals`,
+        stem: `What happens to a container inside a Pod if it exceeds its configured memory limit vs. its configured CPU limit?`,
+        options: [
+          `Exceeding memory triggers CPU throttling; exceeding CPU deletes the namespace`,
+          `Exceeding memory can trigger an OOM (Out of Memory) kill of the container; exceeding CPU results in CPU throttling`,
+          `Both CPU and memory limits only generate warning events without enforcement`,
+          `Exceeding either limit immediately converts the Pod into a Static Pod`
+        ],
+        correct: 1,
+        rationale: `CPU is compressible (containers are throttled at their CPU limit), whereas memory is incompressible (exceeding memory limits triggers an OOMKill).`
+      },
+      {
+        id: 13,
+        domain: `Kubernetes Fundamentals`,
+        stem: `How do Static Pods differ from Pods managed by a DaemonSet?`,
+        options: [
+          `Static Pods are created and watched directly by kubelet from a local manifest directory (such as /etc/kubernetes/manifests) without the API server or scheduler`,
+          `Static Pods can only run inside the default namespace using Helm`,
+          `DaemonSets do not use kubelet and run outside the container runtime`,
+          `Static Pods automatically replicate across every new worker node added to the cluster`
+        ],
+        correct: 0,
+        rationale: `DaemonSets are managed by the DaemonSet controller via the API server to ensure a Pod runs on every cluster node. Static Pods are managed directly by the local kubelet from /etc/kubernetes/manifests without API server intervention.`
+      },
+
+      // --- Domain 2: Container Orchestration (8 Questions) ---
+      {
+        id: 14,
+        domain: `Container Orchestration`,
+        stem: `Compared with Docker Swarm, why do organizations running complex, multi-service production architectures typically adopt Kubernetes despite its steeper initial setup?`,
+        options: [
+          `Kubernetes eliminates the need for container images altogether`,
+          `Kubernetes provides extensive customization, declarative object management, complex architecture support, and deep integration across major public clouds`,
+          `Docker Swarm cannot run containers on Linux hosts`,
+          `Kubernetes uses a single global OS kernel shared across separate cloud regions`
+        ],
+        correct: 1,
+        rationale: `While Docker Swarm offers a simpler initial setup, Kubernetes excels at complex architectures through declarative configuration, extensive customization, and broad public cloud provider support.`
+      },
+      {
+        id: 15,
+        domain: `Container Orchestration`,
+        stem: `Which Kubernetes interface standard allows third-party plugins (such as Flannel or Calico, configured via /etc/cni/net.d and /opt/cni/bin) to allocate IP addresses and connect Pod network namespaces?`,
+        options: [
+          `Container Runtime Interface (CRI)`,
+          `Container Network Interface (CNI)`,
+          `Container Storage Interface (CSI)`,
+          `Service Mesh Interface (xDS)`
+        ],
+        correct: 1,
+        rationale: `The Container Network Interface (CNI) standardizes how kubelet invokes network plugins in /opt/cni/bin using configs in /etc/cni/net.d to wire Pod networking and clean up interfaces on deletion.`
+      },
+      {
+        id: 16,
+        domain: `Container Orchestration`,
+        stem: `A microservices platform adopts a service mesh (such as Istio with Envoy sidecars) so application teams do not have to write retry logic, canary routing, or mTLS certificate rotation in Python and Go code. Which architectural layer intercepts traffic and enforces these policies at runtime?`,
+        options: [
+          `The data plane composed of sidecar proxies (e.g., Envoy) deployed alongside application containers`,
+          `The etcd key-value store running on the master node`,
+          `The kube-scheduler Pod binding loop`,
+          `The Container Storage Interface (CSI) driver`
+        ],
+        correct: 0,
+        rationale: `In a service mesh, the data plane consists of transparent sidecar proxies (like Envoy) sitting beside each service instance to handle traffic routing, mTLS, retries, and telemetry, configured dynamically by the control plane via xDS.`
+      },
+      {
+        id: 17,
+        domain: `Container Orchestration`,
+        stem: `Which security benefit does mutual TLS (mTLS) provide inside a service mesh?`,
+        options: [
+          `It compresses container images before they are pushed to Docker Hub`,
+          `It encrypts service-to-service traffic in transit and provides strong bidirectional cryptographic workload identity`,
+          `It grants cluster-admin RBAC rights to all Pods in kube-system`,
+          `It replaces PersistentVolumeClaims with ephemeral node memory`
+        ],
+        correct: 1,
+        rationale: `mTLS authenticates both client and server workloads with strong identities, encrypts traffic between services, and automates certificate rotation outside application code.`
+      },
+      {
+        id: 18,
+        domain: `Container Orchestration`,
+        stem: `A stateful database Pod needs durable block storage provisioned automatically on a cloud provider whenever a developer submits a request for storage. Which combination of Kubernetes storage objects and standard enables this?`,
+        options: [
+          `A PersistentVolumeClaim (PVC) referencing a StorageClass backed by a Container Storage Interface (CSI) driver`,
+          `A ConfigMap referencing a CRI runtime socket`,
+          `A Pod Annotation referencing kube-proxy iptables rules`,
+          `A LimitRange bound to a ReplicaSet`
+        ],
+        correct: 0,
+        rationale: `A PVC requests durable storage; a StorageClass paired with a CSI driver dynamically provisions the underlying PersistentVolume (PV) on the storage backend.`
+      },
+      {
+        id: 19,
+        domain: `Container Orchestration`,
+        stem: `An engineer needs to grant a CI service account permission to list and read Nodes across the entire cluster (a non-namespaced resource). Which RBAC resource pair should be created?`,
+        options: [
+          `Role and RoleBinding`,
+          `ClusterRole and ClusterRoleBinding`,
+          `ServiceAccount and ResourceQuota`,
+          `NetworkPolicy and LimitRange`
+        ],
+        correct: 1,
+        rationale: `Roles and RoleBindings are namespace-scoped. Cluster-scoped resources such as Nodes and PersistentVolumes—or cluster-wide permissions across all namespaces—require a ClusterRole and ClusterRoleBinding.`
+      },
+      {
+        id: 20,
+        domain: `Container Orchestration`,
+        stem: `A Pod defines runAsUser: 1000 in its Pod-level securityContext, while one container inside that Pod defines runAsUser: 2000 in its container-level securityContext. Which UID will that container run as?`,
+        options: [
+          `UID 0 (root) because conflicting settings fall back to default`,
+          `UID 1000 because Pod-level settings always override containers`,
+          `UID 2000 because container-level securityContext settings override Pod-level defaults`,
+          `The Pod fails validation at kube-apiserver`
+        ],
+        correct: 2,
+        rationale: `Pod-level securityContext sets defaults for all containers in the Pod, while container-level securityContext overrides the Pod-level value for that specific field.`
+      },
+      {
+        id: 21,
+        domain: `Container Orchestration`,
+        stem: `During a rollout, kubectl get pods shows new Pods stuck in ErrImagePull while existing Pods continue serving traffic. What is the most direct command to inspect the image pull error message and scheduling events?`,
+        options: [
+          `kubectl api-resources`,
+          `kubectl describe pod <pod-name>`,
+          `kubectl config current-context`,
+          `kubectl rollout history`
+        ],
+        correct: 1,
+        rationale: `kubectl describe pod displays the Pod's conditions and Events log, revealing exact image pull failures, scheduling blocks, or volume mount errors.`
+      },
+
+      // --- Domain 3: Cloud Native Architecture & Observability (5 Questions) ---
+      {
+        id: 22,
+        domain: `Cloud Native Architecture`,
+        stem: `A sudden traffic surge causes a Deployment's Pods to hit 85% CPU, triggering new Pod replicas to be created. However, the new Pods remain Pending because existing worker nodes have zero unallocated CPU left. Which two autoscalers work together across this scenario?`,
+        options: [
+          `Vertical Pod Autoscaler (VPA) and kube-proxy`,
+          `Horizontal Pod Autoscaler (HPA) to add Pod replicas and Cluster Autoscaler (CA) to provision additional Worker Nodes`,
+          `ReplicaSet and Static Pod Controller`,
+          `Alertmanager and Fluentd`
+        ],
+        correct: 1,
+        rationale: `HPA scales Pod replica count horizontally; when Pods become Pending due to insufficient cluster node capacity, Cluster Autoscaler adds worker nodes to accommodate them.`
+      },
+      {
+        id: 23,
+        domain: `Cloud Native Architecture`,
+        stem: `What is the primary role of the Cloud Native Computing Foundation (CNCF) within the Kubernetes and cloud-native ecosystem?`,
+        options: [
+          `A commercial cloud vendor that sells proprietary Kubernetes clusters`,
+          `A nonprofit part of The Linux Foundation serving as a neutral home for open-source collaboration and hosting projects like Kubernetes, Prometheus, Envoy, and Fluentd`,
+          `A container image registry replacing Docker Hub`,
+          `A certification-only body that bans vendor participation`
+        ],
+        correct: 1,
+        rationale: `CNCF is a nonprofit organization under The Linux Foundation that provides neutral governance and collaboration across developers, end users, and vendors for key cloud-native projects.`
+      },
+      {
+        id: 24,
+        domain: `Cloud Native Observability`,
+        stem: `An SRE team is defining Service Level Indicators (SLIs) for a customer-facing checkout API. Why is "high CPU utilization on a worker node" generally considered a poor SLI compared with "request latency" or "HTTP 5xx error rate"?`,
+        options: [
+          `Prometheus cannot collect CPU utilization metrics from Linux nodes`,
+          `Effective SLIs directly reflect the end user's experience with the service, whereas high CPU alone does not necessarily degrade customer experience`,
+          `SLIs are strictly legal contracts signed with customers rather than technical metrics`,
+          `CPU utilization is classified as a distributed trace rather than a metric`
+        ],
+        correct: 1,
+        rationale: `SLIs must measure service behavior as experienced by the user (latency, error rate, throughput, availability). Technical resource saturation like high CPU is useful for debugging/alerting, not as a customer-facing SLI.`
+      },
+      {
+        id: 25,
+        domain: `Cloud Native Observability`,
+        stem: `When monitoring a Kubernetes cluster with Prometheus, which component must be deployed so Prometheus can scrape cluster-level Kubernetes object metrics (such as Deployment replica counts and Pod statuses), and how should node-exporter be deployed?`,
+        options: [
+          `Deploy kube-state-metrics for cluster object state, and deploy node-exporter as a DaemonSet so one runs on every node`,
+          `Deploy Pushgateway inside etcd and run node-exporter as a single-replica Static Pod`,
+          `Install dockershim on the master node and run Fluentd as a Deployment`,
+          `Use kube-scheduler to push metrics directly to Graphite`
+        ],
+        correct: 0,
+        rationale: `Kubernetes does not natively expose object-level state metrics in Prometheus format, requiring kube-state-metrics. node-exporter runs as a DaemonSet so every cluster node exposes CPU, memory, and network stats.`
+      },
+      {
+        id: 26,
+        domain: `Cloud Native Observability`,
+        stem: `How does Prometheus primarily collect metrics from long-running services compared with systems like Graphite or Logstash, and what is used when a short-lived batch job exits before a scrape occurs?`,
+        options: [
+          `Prometheus uses a push-based model by default and stores logs in Fluentd`,
+          `Prometheus uses a pull-based scraping model and provides the Pushgateway for short-lived jobs`,
+          `Prometheus relies exclusively on kernel eBPF probes inside kube-proxy`,
+          `Prometheus pulls metrics only when kubectl describe is executed`
+        ],
+        correct: 1,
+        rationale: `Prometheus operates on a pull-based model (scraping registered targets over HTTP) and uses the Pushgateway as an intermediary for ephemeral batch jobs.`
+      },
+
+      // --- Domain 4: Cloud Native Application Delivery (4 Questions) ---
+      {
+        id: 27,
+        domain: `Cloud Native Application Delivery`,
+        stem: `Why does a pull-based GitOps deployment model (using Flux or Argo CD inside the cluster) improve security compared with a traditional push-based CI/CD pipeline?`,
+        options: [
+          `Pull-based GitOps disables RBAC inside the cluster to simplify syncing`,
+          `No external CI client holds administrative read-write credentials to the Kubernetes cluster, reducing credential exposure and attack surface`,
+          `Pull-based GitOps encrypts YAML files into binary machine code`,
+          `Pull-based tools require manual SSH access for every Pod restart`
+        ],
+        correct: 1,
+        rationale: `With pull-based GitOps, an operator inside the cluster pulls desired state from Git, eliminating the need to store privileged cluster credentials in external CI systems.`
+      },
+      {
+        id: 28,
+        domain: `Cloud Native Application Delivery`,
+        stem: `A platform team wants a pull-based GitOps tool running inside Kubernetes where a single installation can monitor multiple Git repositories, deploy across multiple Kubernetes namespaces, provide a visual web UI, and automatically reconcile live drift using a Self-Heal setting. Which tool best matches these requirements?`,
+        options: [
+          `Flux (Flux CD)`,
+          `Argo CD`,
+          `A push-based shell script running kubectl edit`,
+          `cAdvisor`
+        ],
+        correct: 1,
+        rationale: `Course scope highlights Argo CD for allowing a single installation to watch multiple Git repos and target multiple namespaces, alongside a visual UI dashboard, rollback commands, and a Self-Heal setting.`
+      },
+      {
+        id: 29,
+        domain: `Cloud Native Application Delivery`,
+        stem: `How does Jenkins X differ in scope from Flux and Argo CD in a Kubernetes GitOps workflow?`,
+        options: [
+          `Jenkins X covers the complete CI/CD pipeline by combining multiple open-source tools, whereas Flux and Argo CD focus on Continuous Deployment`,
+          `Jenkins X is a CNI networking plugin replacing Flannel`,
+          `Jenkins X only manages single-container Docker hosts without Kubernetes`,
+          `Jenkins X removes Git from the deployment lifecycle`
+        ],
+        correct: 0,
+        rationale: `Flux and Argo CD focus on pull-based GitOps Continuous Deployment, whereas Jenkins X covers the entire CI/CD lifecycle on Kubernetes (with greater setup and operational complexity).`
+      },
+      {
+        id: 30,
+        domain: `Cloud Native Application Delivery`,
+        stem: `Which tool acts as the Kubernetes package manager, bundling templated YAML manifests and configuration values into reusable, versioned Charts (such as deploying the Prometheus Operator stack with a single command)?`,
+        options: [
+          `etcd`,
+          `Helm`,
+          `kube-controller-manager`,
+          `OpenTracing`
+        ],
+        correct: 1,
+        rationale: `Helm is the package manager for Kubernetes, packaging complex multi-manifest applications (like the Prometheus Operator stack) into reusable, versioned Helm Charts.`
+      }
+    ];
+
+    /* ======================== APPLICATION STATE ======================== */
+    const appState = {
+      curriculumView: `four`,
+      activeArch: `apiserver`,
+      activeManifest: `pod`,
+      checkedItems: {},
+      quizMode: `study`,
+      quizFilter: `all`,
+      currentQIndex: 0,
+      answers: {},
+      flagged: {},
+      examSubmitted: false,
+      timerSeconds: 5400,
+      timerRunning: false
+    };
+
+    let timerHandle = null;
+    let saveTimeout = null;
+
+    /* ======================== PERSISTENCE ======================== */
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          curriculumView: appState.curriculumView,
+          activeArch: appState.activeArch,
+          activeManifest: appState.activeManifest,
+          checkedItems: appState.checkedItems,
+          quizMode: appState.quizMode,
+          quizFilter: appState.quizFilter,
+          currentQIndex: appState.currentQIndex,
+          answers: appState.answers,
+          flagged: appState.flagged,
+          examSubmitted: appState.examSubmitted,
+          timerSeconds: appState.timerSeconds
+        });
+      } catch (err) {
+        // Silent fail if outside host
+      }
+    }
+
+    function scheduleSave() {
+      if (saveTimeout) clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(function () {
+        persistState();
+      }, 150);
+    }
+
+    /* ======================== CURRICULUM SWITCHER ======================== */
+    function setCurriculumView(mode) {
+      appState.curriculumView = mode;
+      const btn4 = document.getElementById(`btn-curr-4`);
+      const btn5 = document.getElementById(`btn-curr-5`);
+      if (btn4) btn4.classList.toggle(`is-active`, mode === `four`);
+      if (btn5) btn5.classList.toggle(`is-active`, mode === `five`);
+      renderCurriculum();
+      scheduleSave();
+    }
+
+    function renderCurriculum() {
+      const data = CURRICULUM_DATA[appState.curriculumView] || CURRICULUM_DATA.four;
+      const bar = document.getElementById(`curriculum-bar`);
+      const legend = document.getElementById(`curriculum-legend`);
+      const tbody = document.getElementById(`curriculum-table-body`);
+      if (!bar || !legend || !tbody) return;
+
+      bar.innerHTML = data.segments.map(function (s) {
+        return `<div class="weight-seg ${s.cls}" style="width: ${s.pct}%" title="${s.name}: ${s.pct}%">${s.pct}%</div>`;
+      }).join(``);
+
+      legend.innerHTML = data.segments.map(function (s, idx) {
+        const swatchColors = [`var(--data-1)`, `var(--data-2)`, `var(--data-3)`, `var(--data-4)`, `var(--data-context)`];
+        return `<span class="legend-item"><span class="swatch" style="background: ${swatchColors[idx % swatchColors.length]};"></span>${s.name} (${s.pct}%)</span>`;
+      }).join(``);
+
+      tbody.innerHTML = data.segments.map(function (s) {
+        return `<tr><td><strong>${s.name}</strong></td><td class="num-col">${s.pct}%</td><td>${s.topics}</td></tr>`;
+      }).join(``);
+    }
+
+    /* ======================== ARCHITECTURE EXPLORER ======================== */
+    function selectArchComp(compKey) {
+      const info = ARCH_COMPONENTS[compKey];
+      if (!info) return;
+      appState.activeArch = compKey;
+
+      const nodes = document.querySelectorAll(`.arch-node`);
+      nodes.forEach(function (n) {
+        n.classList.toggle(`is-selected`, n.getAttribute(`data-comp`) === compKey);
+      });
+
+      const zoneEl = document.getElementById(`arch-comp-zone`);
+      const titleEl = document.getElementById(`arch-comp-title`);
+      const descEl = document.getElementById(`arch-comp-desc`);
+      const trapEl = document.getElementById(`arch-comp-trap`);
+
+      if (zoneEl) zoneEl.textContent = info.zone;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      if (trapEl) trapEl.textContent = info.trap;
+      scheduleSave();
+    }
+
+    /* ======================== MANIFEST EXPLORER ======================== */
+    function showManifest(key, btnEl) {
+      const item = MANIFESTS[key];
+      if (!item) return;
+      appState.activeManifest = key;
+
+      if (btnEl && btnEl.parentElement) {
+        const siblings = btnEl.parentElement.querySelectorAll(`.tab-btn`);
+        siblings.forEach(function (b) { b.classList.remove(`is-active`); });
+        btnEl.classList.add(`is-active`);
+      }
+
+      const codeEl = document.getElementById(`manifest-code`);
+      const titleEl = document.getElementById(`manifest-title`);
+      const notesEl = document.getElementById(`manifest-notes`);
+      const cmdsEl = document.getElementById(`manifest-cmds`);
+
+      if (codeEl) codeEl.textContent = item.code;
+      if (titleEl) titleEl.textContent = item.title;
+      if (notesEl) notesEl.textContent = item.notes;
+      if (cmdsEl) cmdsEl.textContent = item.cmds;
+      scheduleSave();
+    }
+
+    /* ======================== CHECKLIST ======================== */
+    function renderChecklist() {
+      const container = document.getElementById(`readiness-checklist`);
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(function (item) {
+        const checked = !!appState.checkedItems[item.id];
+        return `<label class="check-row ${checked ? `is-checked` : ``}" for="${item.id}">
+          <input type="checkbox" id="${item.id}" ${checked ? `checked` : ``} onchange="toggleCheck('${item.id}', this.checked)">
+          <div style="flex: 1;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); align-items: center;">
+              <strong class="check-title">${item.title}</strong>
+              <span class="tag tag--neutral">${item.domain}</span>
+            </div>
+            <div class="helper-text" style="margin-top: var(--space-xs);">${item.detail}</div>
+          </div>
+        </label>`;
+      }).join(``);
+
+      updateSummaryStats();
+    }
+
+    function toggleCheck(id, isChecked) {
+      if (isChecked) {
+        appState.checkedItems[id] = true;
+      } else {
+        delete appState.checkedItems[id];
+      }
+      renderChecklist();
+      scheduleSave();
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Checklist`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Checklist`;
+      appState.checkedItems = {};
+      renderChecklist();
+      scheduleSave();
+    }
+
+    /* ======================== 30-QUESTION EXAM ENGINE ======================== */
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      const mStr = mins < 10 ? `0` + mins : `` + mins;
+      const sStr = rem < 10 ? `0` + rem : `` + rem;
+      return `${mStr}:${sStr}`;
+    }
+
+    function updateTimerUI() {
+      const lbl = document.getElementById(`quiz-timer-label`);
+      const val = document.getElementById(`quiz-timer-value`);
+      if (!lbl || !val) return;
+      if (appState.quizMode === `exam`) {
+        lbl.textContent = appState.examSubmitted ? `Exam Finished` : `Time Remaining`;
+        val.textContent = formatTime(appState.timerSeconds);
+      } else {
+        lbl.textContent = `Session Status`;
+        const ansCount = Object.keys(appState.answers).length;
+        val.textContent = `${ansCount} / ${QUIZ_BANK.length}`;
+      }
+    }
+
+    function startExamTimerIfNeeded() {
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+      if (appState.quizMode === `exam` && !appState.examSubmitted) {
+        timerHandle = setInterval(function () {
+          if (appState.timerSeconds > 0 && !appState.examSubmitted) {
+            appState.timerSeconds -= 1;
+            updateTimerUI();
+            if (appState.timerSeconds % 10 === 0) scheduleSave();
+            if (appState.timerSeconds === 0) {
+              submitExam();
+            }
+          }
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function changeQuizMode(mode) {
+      appState.quizMode = mode;
+      const selectEl = document.getElementById(`quiz-mode-select`);
+      if (selectEl) selectEl.value = mode;
+      startExamTimerIfNeeded();
+      renderQuiz();
+      scheduleSave();
+    }
+
+    function changeQuizFilter(filter) {
+      appState.quizFilter = filter;
+      const indices = getFilteredIndices();
+      if (indices.length > 0 && indices.indexOf(appState.currentQIndex) === -1) {
+        appState.currentQIndex = indices[0];
+      }
+      renderQuiz();
+      scheduleSave();
+    }
+
+    function getFilteredIndices() {
+      const out = [];
+      for (let i = 0; i < QUIZ_BANK.length; i++) {
+        const q = QUIZ_BANK[i];
+        const isAns = appState.answers[q.id] !== undefined;
+        const isFlag = !!appState.flagged[q.id];
+        if (appState.quizFilter === `unanswered` && isAns) continue;
+        if (appState.quizFilter === `flagged` && !isFlag) continue;
+        if (appState.quizFilter === `missed`) {
+          const canReveal = appState.examSubmitted || (appState.quizMode === `study` && isAns);
+          if (!canReveal || appState.answers[q.id] === q.correct) continue;
+        }
+        out.push(i);
+      }
+      return out;
+    }
+
+    function jumpToQuestion(idx) {
+      if (idx < 0 || idx >= QUIZ_BANK.length) return;
+      appState.currentQIndex = idx;
+      renderQuiz();
+      scheduleSave();
+    }
+
+    function stepQuestion(delta) {
+      const indices = getFilteredIndices();
+      if (indices.length === 0) return;
+      const pos = indices.indexOf(appState.currentQIndex);
+      let nextPos = pos + delta;
+      if (pos === -1) nextPos = 0;
+      if (nextPos < 0) nextPos = 0;
+      if (nextPos >= indices.length) nextPos = indices.length - 1;
+      appState.currentQIndex = indices[nextPos];
+      renderQuiz();
+      scheduleSave();
+    }
+
+    function selectOption(optIdx) {
+      if (appState.examSubmitted) return;
+      const q = QUIZ_BANK[appState.currentQIndex];
+      if (!q) return;
+      appState.answers[q.id] = optIdx;
+      renderQuiz();
+      updateSummaryStats();
+      scheduleSave();
+    }
+
+    function toggleFlagCurrent() {
+      const q = QUIZ_BANK[appState.currentQIndex];
+      if (!q) return;
+      if (appState.flagged[q.id]) {
+        delete appState.flagged[q.id];
+      } else {
+        appState.flagged[q.id] = true;
+      }
+      renderQuiz();
+      scheduleSave();
+    }
+
+    function submitExam() {
+      appState.examSubmitted = true;
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+      renderQuiz();
+      renderScoreReport();
+      updateSummaryStats();
+      scheduleSave();
+      const reportEl = document.getElementById(`score-report`);
+      if (reportEl) reportEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    function resetExam(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Quiz`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Quiz`;
+      appState.answers = {};
+      appState.flagged = {};
+      appState.examSubmitted = false;
+      appState.currentQIndex = 0;
+      appState.timerSeconds = 5400;
+      appState.quizFilter = `all`;
+      const filterEl = document.getElementById(`quiz-filter-select`);
+      if (filterEl) filterEl.value = `all`;
+      startExamTimerIfNeeded();
+      renderQuiz();
+      updateSummaryStats();
+      scheduleSave();
+    }
+
+    function renderQuiz() {
+      const paletteEl = document.getElementById(`quiz-palette`);
+      const qNumEl = document.getElementById(`q-number-label`);
+      const qDomainEl = document.getElementById(`q-domain-tag`);
+      const qStemEl = document.getElementById(`q-stem`);
+      const qOptsEl = document.getElementById(`q-options`);
+      const qRatBox = document.getElementById(`q-rationale`);
+      const qRatLabel = document.getElementById(`q-rationale-label`);
+      const qRatText = document.getElementById(`q-rationale-text`);
+      const flagBtn = document.getElementById(`btn-flag-q`);
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+      const hintEl = document.getElementById(`q-status-hint`);
+      const submitBtn = document.getElementById(`btn-submit-exam`);
+
+      if (!paletteEl || !qStemEl || !qOptsEl) return;
+
+      const filtered = getFilteredIndices();
+
+      paletteEl.innerHTML = QUIZ_BANK.map(function (q, idx) {
+        const userChoice = appState.answers[q.id];
+        const isAns = userChoice !== undefined;
+        const isFlag = !!appState.flagged[q.id];
+        const showEval = appState.examSubmitted || (appState.quizMode === `study` && isAns);
+        const classes = [`q-pill`];
+        if (idx === appState.currentQIndex) classes.push(`is-current`);
+        if (showEval && isAns) {
+          classes.push(userChoice === q.correct ? `is-correct` : `is-wrong`);
+        } else if (isAns) {
+          classes.push(`is-answered`);
+        }
+        if (isFlag) classes.push(`is-flagged`);
+        return `<button type="button" class="${classes.join(` `)}" onclick="jumpToQuestion(${idx})" aria-label="Question ${idx + 1}">${idx + 1}</button>`;
+      }).join(``);
+
+      if (filtered.length === 0) {
+        if (qNumEl) qNumEl.textContent = `Filter: 0 Matching Questions`;
+        if (qDomainEl) qDomainEl.textContent = `No Matches`;
+        qStemEl.textContent = `No questions match the current filter. Switch the Question Filter back to "All 30 Questions" to continue.`;
+        qOptsEl.innerHTML = ``;
+        if (qRatBox) qRatBox.style.display = `none`;
+        if (prevBtn) prevBtn.disabled = true;
+        if (nextBtn) nextBtn.disabled = true;
+        return;
+      }
+
+      const q = QUIZ_BANK[appState.currentQIndex] || QUIZ_BANK[0];
+      const userChoice = appState.answers[q.id];
+      const isAnswered = userChoice !== undefined;
+      const showFeedback = appState.examSubmitted || (appState.quizMode === `study` && isAnswered);
+
+      if (qNumEl) qNumEl.textContent = `Question ${appState.currentQIndex + 1} of ${QUIZ_BANK.length}`;
+      if (qDomainEl) qDomainEl.textContent = q.domain;
+      qStemEl.textContent = q.stem;
+
+      if (flagBtn) {
+        const isF = !!appState.flagged[q.id];
+        flagBtn.textContent = isF ? `Flagged (Click to Clear)` : `Flag for Review`;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      qOptsEl.innerHTML = q.options.map(function (optText, i) {
+        const classes = [`option-btn`];
+        if (showFeedback) {
+          if (i === q.correct) classes.push(`is-correct`);
+          else if (i === userChoice && userChoice !== q.correct) classes.push(`is-incorrect`);
+        } else if (i === userChoice) {
+          classes.push(`is-selected`);
+        }
+        return `<button type="button" class="${classes.join(` `)}" onclick="selectOption(${i})" ${appState.examSubmitted ? `disabled` : ``}>
+          <span class="option-letter">${letters[i]}.</span>
+          <span>${optText}</span>
+        </button>`;
+      }).join(``);
+
+      if (qRatBox && qRatLabel && qRatText) {
+        if (showFeedback) {
+          const isRight = userChoice === q.correct;
+          qRatBox.style.display = `block`;
+          qRatBox.classList.toggle(`is-wrong`, !isRight);
+          if (userChoice === undefined) {
+            qRatLabel.textContent = `Unanswered — Correct Answer: ${letters[q.correct]}`;
+          } else {
+            qRatLabel.textContent = isRight
+              ? `Correct (${letters[q.correct]})`
+              : `Incorrect — Correct Answer is ${letters[q.correct]}`;
+          }
+          qRatText.textContent = q.rationale;
+        } else {
+          qRatBox.style.display = `none`;
+        }
+      }
+
+      const posInFiltered = filtered.indexOf(appState.currentQIndex);
+      if (prevBtn) prevBtn.disabled = posInFiltered <= 0;
+      if (nextBtn) nextBtn.disabled = posInFiltered >= filtered.length - 1;
+
+      if (hintEl) {
+        const totalAns = Object.keys(appState.answers).length;
+        hintEl.textContent = appState.examSubmitted
+          ? `Exam graded (${totalAns} / ${QUIZ_BANK.length} answered)`
+          : `${totalAns} of ${QUIZ_BANK.length} answered`;
+      }
+
+      if (submitBtn) {
+        submitBtn.textContent = appState.examSubmitted ? `Graded` : `Finish & Grade`;
+        submitBtn.disabled = appState.examSubmitted;
+      }
+
+      if (appState.examSubmitted) {
+        renderScoreReport();
+      } else {
+        const rep = document.getElementById(`score-report`);
+        if (rep) rep.style.display = `none`;
+      }
+
+      updateTimerUI();
+    }
+
+    function computeScoreSummary() {
+      let totalCorrect = 0;
+      const byDomain = {};
+      QUIZ_BANK.forEach(function (q) {
+        if (!byDomain[q.domain]) byDomain[q.domain] = { correct: 0, total: 0 };
+        byDomain[q.domain].total += 1;
+        if (appState.answers[q.id] === q.correct) {
+          totalCorrect += 1;
+          byDomain[q.domain].correct += 1;
+        }
+      });
+      const pct = Math.round((totalCorrect / QUIZ_BANK.length) * 100);
+      return { totalCorrect, total: QUIZ_BANK.length, pct, byDomain };
+    }
+
+    function renderScoreReport() {
+      const reportEl = document.getElementById(`score-report`);
+      const headlineEl = document.getElementById(`report-headline`);
+      const subEl = document.getElementById(`report-subtext`);
+      const tbodyEl = document.getElementById(`report-domain-tbody`);
+      if (!reportEl || !headlineEl || !subEl || !tbodyEl) return;
+
+      const summary = computeScoreSummary();
+      const passed = summary.pct >= 75;
+
+      reportEl.style.display = `block`;
+      headlineEl.innerHTML = `${summary.totalCorrect} / ${summary.total} (${summary.pct}%) — <strong>${passed ? `Pass Ready` : `Needs Targeted Review`}</strong>`;
+      subEl.textContent = passed
+        ? `You cleared the 75% KCNA passing benchmark. Review any flagged or missed questions above before exam day.`
+        : `Target at least 75% (23/30). Focus your final review on the domains below with accuracy under 75%.`;
+
+      tbodyEl.innerHTML = Object.keys(summary.byDomain).map(function (dom) {
+        const d = summary.byDomain[dom];
+        const dPct = Math.round((d.correct / d.total) * 100);
+        return `<tr>
+          <td><strong>${dom}</strong></td>
+          <td class="num-col">${d.correct}</td>
+          <td class="num-col">${d.total}</td>
+          <td class="num-col">${dPct}%</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function exportScorecard() {
+      const summary = computeScoreSummary();
+      const lines = [
+        `CNCF KCNA FINAL REHEARSAL SCORECARD`,
+        `=====================================`,
+        `Score: ${summary.totalCorrect} / ${summary.total} (${summary.pct}%)`,
+        `Benchmark: 75% (23 / 30) — ${summary.pct >= 75 ? `PASS READY` : `REVIEW NEEDED`}`,
+        ``,
+        `DOMAIN BREAKDOWN:`,
+      ];
+      Object.keys(summary.byDomain).forEach(function (dom) {
+        const d = summary.byDomain[dom];
+        const dPct = Math.round((d.correct / d.total) * 100);
+        lines.push(`- ${dom}: ${d.correct}/${d.total} (${dPct}%)`);
+      });
+      lines.push(``);
+      lines.push(`MISSED OR UNANSWERED QUESTIONS:`);
+      QUIZ_BANK.forEach(function (q, idx) {
+        const ans = appState.answers[q.id];
+        if (ans !== q.correct) {
+          const letters = [`A`, `B`, `C`, `D`];
+          const chosenStr = ans !== undefined ? letters[ans] : `Unanswered`;
+          lines.push(`Q${idx + 1} [${q.domain}]: Selected ${chosenStr}, Correct ${letters[q.correct]} — ${q.stem}`);
+        }
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `kcna-mock-scorecard.txt`
+        });
+      }
+    }
+
+    function updateSummaryStats() {
+      const ansCount = Object.keys(appState.answers).length;
+      const chkCount = Object.keys(appState.checkedItems).length;
+      const heroQuiz = document.getElementById(`hero-quiz-stat`);
+      const heroChk = document.getElementById(`hero-checklist-stat`);
+      const chkBadge = document.getElementById(`checklist-badge`);
+      const railFill = document.getElementById(`rail-progress-fill`);
+      const railText = document.getElementById(`rail-progress-text`);
+
+      if (heroQuiz) heroQuiz.textContent = `${ansCount} / ${QUIZ_BANK.length}`;
+      if (heroChk) heroChk.textContent = `${chkCount} / ${CHECKLIST_ITEMS.length} readiness checks complete`;
+      if (chkBadge) chkBadge.textContent = `${chkCount} / ${CHECKLIST_ITEMS.length} Verified`;
+      if (railFill) railFill.style.width = `${Math.round((ansCount / QUIZ_BANK.length) * 100)}%`;
+      if (railText) railText.textContent = `${ansCount} of ${QUIZ_BANK.length} answered`;
+    }
+
+    /* ======================== SCROLL SPY ======================== */
+    function initScrollSpy() {
+      const links = document.querySelectorAll(`#side-nav a`);
+      const sections = document.querySelectorAll(`main section.section-block`);
+      if (!links.length || !sections.length || typeof IntersectionObserver === `undefined`) return;
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute(`id`);
+            links.forEach(function (lnk) {
+              lnk.classList.toggle(`is-active`, lnk.getAttribute(`href`) === `#` + id);
+            });
+          }
+        });
+      }, { rootMargin: `-20% 0px -65% 0px`, threshold: 0.05 });
+
+      sections.forEach(function (sec) { observer.observe(sec); });
+    }
+
+    /* ======================== INITIALIZATION ======================== */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.curriculumView) appState.curriculumView = saved.curriculumView;
+            if (saved.activeArch) appState.activeArch = saved.activeArch;
+            if (saved.activeManifest) appState.activeManifest = saved.activeManifest;
+            if (saved.checkedItems) appState.checkedItems = saved.checkedItems;
+            if (saved.quizMode) appState.quizMode = saved.quizMode;
+            if (saved.quizFilter) appState.quizFilter = saved.quizFilter;
+            if (typeof saved.currentQIndex === `number`) appState.currentQIndex = saved.currentQIndex;
+            if (saved.answers) appState.answers = saved.answers;
+            if (saved.flagged) appState.flagged = saved.flagged;
+            if (typeof saved.examSubmitted === `boolean`) appState.examSubmitted = saved.examSubmitted;
+            if (typeof saved.timerSeconds === `number`) appState.timerSeconds = saved.timerSeconds;
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      // Sync UI controls to state
+      const modeSel = document.getElementById(`quiz-mode-select`);
+      if (modeSel) modeSel.value = appState.quizMode;
+      const filterSel = document.getElementById(`quiz-filter-select`);
+      if (filterSel) filterSel.value = appState.quizFilter;
+
+      setCurriculumView(appState.curriculumView);
+      selectArchComp(appState.activeArch);
+
+      const manifestBtns = document.querySelectorAll(`#sec-k8s-workloads .tab-btn`);
+      const manifestOrder = [`pod`, `rs`, `deploy`, `quota`, `rbac`];
+      const mIdx = manifestOrder.indexOf(appState.activeManifest);
+      showManifest(appState.activeManifest, mIdx >= 0 ? manifestBtns[mIdx] : manifestBtns[0]);
+
+      renderChecklist();
+      startExamTimerIfNeeded();
+      renderQuiz();
+      updateSummaryStats();
+      initScrollSpy();
+
+      // Keyboard access for SVG architecture nodes
+      const archNodes = document.querySelectorAll(`.arch-node`);
+      archNodes.forEach(function (node) {
+        node.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            selectArchComp(node.getAttribute(`data-comp`));
+          }
+        });
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>KCNA Practice Exam Simulator — 60 Questions · 90 Minutes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Carbon surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Carbon effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Shared semantic tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --positive-ink: #0e6027;
+      --warning: #8e6a00;
+      --warning-container: #fcf4d6;
+      --warning-ink: #6e5000;
+      --error-container: #fff1f1;
+      --error-ink: #a2191f;
+      --focus: #0f62fe;
+
+      /* Tool type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      letter-spacing: 0;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 600; }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Carbon flat layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+
+    /* Control bar */
+    .control-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      border-bottom: var(--rule);
+      padding: var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid var(--outline-variant);
+      border-radius: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .mode-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+      border-bottom: var(--indicator);
+    }
+    .mode-btn-title {
+      font-size: var(--body-size);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mode-btn-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.3;
+    }
+    .mode-btn.is-active .mode-btn-desc {
+      color: var(--on-primary-container);
+    }
+
+    /* Timer tile */
+    .timer-tile {
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--indicator);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 64px;
+    }
+    .timer-tile.is-warning {
+      border-bottom-color: var(--warning);
+      background: var(--warning-container);
+    }
+    .timer-tile.is-danger {
+      border-bottom-color: var(--error);
+      background: var(--error-container);
+    }
+    .timer-readout-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .timer-value {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: 1.625rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .timer-tile.is-warning .timer-value { color: var(--warning-ink); }
+    .timer-tile.is-danger .timer-value { color: var(--error-ink); }
+    .timer-actions {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Progress tile */
+    .metrics-tile {
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 64px;
+    }
+    .metric-pair {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-num {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: 1.25rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Buttons (Carbon style) */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-size: var(--body-size);
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 25%);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-right: var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--error), var(--on-surface) 25%);
+    }
+    .btn-flag.is-flagged {
+      background: var(--warning-container);
+      color: var(--warning-ink);
+      border-color: var(--warning);
+    }
+
+    /* Inline notification strip */
+    .notice-strip {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .notice-strip.is-warning { border-left-color: var(--warning); background: var(--warning-container); color: var(--warning-ink); }
+    .notice-strip.is-positive { border-left-color: var(--positive); background: var(--positive-container); color: var(--positive-ink); }
+    .notice-strip.is-error { border-left-color: var(--error); background: var(--error-container); color: var(--error-ink); }
+    .notice-text {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--body-size);
+    }
+    .notice-actions {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .hidden { display: none !important; }
+
+    /* Main Workspace 2-column grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 364px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Question Panel */
+    .question-panel {
+      background: var(--background);
+      border: var(--rule);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .question-header {
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .domain-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .question-body {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .question-stem {
+      font-size: var(--subhead-size);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 68ch;
+    }
+    .question-stem code,
+    .explanation-body code,
+    .review-item code {
+      font-family: var(--font-label);
+      font-size: 0.88em;
+      background: var(--surface-container);
+      padding: 0.1em 0.35em;
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+    .code-snippet {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      background: var(--surface-container);
+      border-left: 2px solid var(--outline);
+      padding: var(--space-md);
+      margin: 0;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--on-surface);
+    }
+
+    /* Options list */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid transparent;
+      border-radius: 0;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+    }
+    .option-text {
+      font-size: var(--body-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .option-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    /* Option states */
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-left: 3px solid var(--primary);
+    }
+    .option-btn.is-selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-selected .option-text {
+      color: var(--on-primary-container);
+      font-weight: 500;
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      border-left: 3px solid var(--positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct .option-text,
+    .option-btn.is-correct .option-status {
+      color: var(--positive-ink);
+      font-weight: 600;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+    .option-btn.is-wrong .option-text,
+    .option-btn.is-wrong .option-status {
+      color: var(--error-ink);
+      font-weight: 600;
+    }
+
+    /* Feedback / Explanation box */
+    .feedback-box {
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-box.is-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .feedback-box.is-wrong {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .feedback-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .feedback-box.is-correct .feedback-head { color: var(--positive-ink); }
+    .feedback-box.is-wrong .feedback-head { color: var(--error-ink); }
+    .explanation-body {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Question Footer */
+    .question-footer {
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--rule);
+      background: var(--surface-container);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .nav-btn-group {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .shortcut-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Navigator Sidebar */
+    .navigator-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .nav-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .nav-card-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .filter-chip:hover {
+      background: var(--surface-container-high);
+    }
+    .filter-chip.is-active {
+      border-bottom: var(--indicator);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .q-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .q-node {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .q-node:hover {
+      background: var(--surface-container-high);
+    }
+    .q-node.is-answered {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .q-node.is-correct {
+      background: var(--positive-container);
+      color: var(--positive-ink);
+      border-color: var(--positive);
+    }
+    .q-node.is-wrong {
+      background: var(--error-container);
+      color: var(--error-ink);
+      border-color: var(--error);
+    }
+    .q-node.is-current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      font-weight: 700;
+    }
+    .q-node.is-flagged::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 10px 10px 0;
+      border-color: transparent var(--warning) transparent transparent;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      border: 1px solid var(--outline-variant);
+      flex-shrink: 0;
+    }
+    .swatch-unanswered { background: var(--background); }
+    .swatch-answered { background: var(--primary-container); border-color: var(--primary); }
+    .swatch-correct { background: var(--positive-container); border-color: var(--positive); }
+    .swatch-wrong { background: var(--error-container); border-color: var(--error); }
+    .swatch-flagged { background: var(--warning-container); border-color: var(--warning); }
+
+    /* Curriculum weights mini-table */
+    .domain-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+    }
+    .domain-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .domain-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-top: var(--rule);
+      color: var(--on-surface);
+    }
+    .domain-table tr:nth-child(even) td {
+      background: var(--background);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Final Score Report View */
+    .report-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .report-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-pass {
+      background: var(--positive-container);
+      border-bottom: 2px solid var(--positive);
+    }
+    .kpi-tile.is-fail {
+      background: var(--error-container);
+      border-bottom: 2px solid var(--error);
+    }
+    .kpi-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .kpi-helper {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .kpi-tile.is-pass .key-value,
+    .kpi-tile.is-pass .kpi-helper { color: var(--positive-ink); }
+    .kpi-tile.is-fail .key-value,
+    .kpi-tile.is-fail .kpi-helper { color: var(--error-ink); }
+
+    /* Domain Performance Chart/Table */
+    .domain-breakdown-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .domain-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .domain-bar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 110px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .domain-bar-track {
+      height: 18px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      position: relative;
+    }
+    .domain-bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .domain-bar-fill.is-pass { background: var(--positive); }
+    .domain-bar-fill.is-fail { background: var(--error); }
+    .pass-threshold-marker {
+      position: absolute;
+      left: 75%;
+      top: -4px;
+      bottom: -4px;
+      width: 2px;
+      background: var(--on-surface);
+    }
+
+    /* Full Review List */
+    .icon-sm {
+      width: var(--space-md);
+      height: var(--space-md);
+      flex-shrink: 0;
+    }
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .review-item {
+      border: var(--rule);
+      background: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .review-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .status-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+    }
+    .status-pill.is-correct { background: var(--positive-container); color: var(--positive-ink); }
+    .status-pill.is-wrong { background: var(--error-container); color: var(--error-ink); }
+    .status-pill.is-skipped { background: var(--surface-container-high); color: var(--on-surface); }
+
+    .sources-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .control-bar {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .control-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .mode-switch {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .question-header,
+      .question-body,
+      .question-footer {
+        padding: var(--space-md);
+      }
+      .domain-bar-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <span class="label">CNCF KCNA Certification Prep · 60 Multiple-Choice Questions · 90 Minutes · 75% Passing Threshold</span>
+      <h1 class="headline">Kubernetes &amp; Cloud Native Associate <strong>Exam Simulator</strong></h1>
+      <p class="subhead">
+        Aligned to official KCNA curriculum weights: 44% Kubernetes Fundamentals, 28% Container Orchestration,
+        16% Cloud Native Application Delivery, and 12% Cloud Native Architecture.
+      </p>
+    </header>
+
+    <!-- Control & Telemetry Strip -->
+    <section class="layer control-bar" aria-label="Exam configuration and live telemetry">
+      <div class="control-group">
+        <span class="label" id="mode-selector-label">Feedback Mode</span>
+        <div class="mode-switch" role="radiogroup" aria-labelledby="mode-selector-label">
+          <button
+            type="button"
+            id="btn-mode-study"
+            class="mode-btn"
+            role="radio"
+            aria-checked="false"
+            onclick="requestModeChange('study')"
+          >
+            <span class="mode-btn-title">
+              <i data-lucide="book-open" class="icon-sm" aria-hidden="true"></i>
+              Study Mode
+            </span>
+            <span class="mode-btn-desc">Show answer &amp; explanation after each question</span>
+          </button>
+          <button
+            type="button"
+            id="btn-mode-exam"
+            class="mode-btn is-active"
+            role="radio"
+            aria-checked="true"
+            onclick="requestModeChange('exam')"
+          >
+            <span class="mode-btn-title">
+              <i data-lucide="shield-check" class="icon-sm" aria-hidden="true"></i>
+              Exam Simulation
+            </span>
+            <span class="mode-btn-desc">Official format — reveal answers at the end</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="label">Exam Timer (90 Min)</span>
+        <div id="timer-tile" class="timer-tile">
+          <div class="timer-readout-wrap">
+            <span id="timer-status-label" class="label">Ready</span>
+            <span id="timer-display" class="timer-value">90:00</span>
+          </div>
+          <div class="timer-actions">
+            <button
+              type="button"
+              id="btn-timer-toggle"
+              class="btn btn-secondary btn-compact"
+              onclick="toggleTimer()"
+            >
+              Start
+            </button>
+            <button
+              type="button"
+              id="btn-reset-exam"
+              class="btn btn-ghost btn-compact"
+              onclick="handleResetClick(this)"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="label">Session Progress</span>
+        <div class="metrics-tile">
+          <div class="metric-pair">
+            <span class="label">Answered</span>
+            <span id="metric-answered" class="metric-num">0 / 60</span>
+          </div>
+          <div class="metric-pair">
+            <span class="label">Flagged</span>
+            <span id="metric-flagged" class="metric-num">0</span>
+          </div>
+          <div class="metric-pair">
+            <span id="metric-right-label" class="label">Remaining</span>
+            <span id="metric-right-value" class="metric-num">60</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="label">Evaluation</span>
+        <button
+          type="button"
+          id="btn-submit-exam"
+          class="btn btn-primary"
+          onclick="requestSubmitExam()"
+        >
+          <i data-lucide="check-square" class="icon-sm" aria-hidden="true"></i>
+          Finish &amp; Grade
+        </button>
+      </div>
+    </section>
+
+    <!-- Inline Notification / Confirmation Strip (replaces alert/confirm) -->
+    <div id="inline-notice" class="notice-strip hidden" role="status" aria-live="polite">
+      <div class="notice-text">
+        <span id="inline-notice-msg"></span>
+      </div>
+      <div id="inline-notice-actions" class="notice-actions"></div>
+    </div>
+
+    <!-- Final Score Report (Shown after submission) -->
+    <section id="report-section" class="report-section hidden" aria-label="Final Exam Score Report">
+      <div class="report-kpi-grid">
+        <div id="verdict-tile" class="kpi-tile">
+          <span class="label">Exam Result (75% Required)</span>
+          <span id="report-verdict" class="key-value">—</span>
+          <span id="report-verdict-detail" class="kpi-helper">45 of 60 required to pass</span>
+        </div>
+        <div class="kpi-tile is-primary">
+          <span class="label">Score</span>
+          <span id="report-score" class="key-value">0 / 60</span>
+          <span id="report-pct" class="kpi-helper">0.0% overall accuracy</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Time Elapsed</span>
+          <span id="report-time" class="key-value">00:00</span>
+          <span id="report-mode-label" class="kpi-helper">Exam Simulation</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Unanswered / Flagged</span>
+          <span id="report-skipped" class="key-value">0 / 0</span>
+          <span class="kpi-helper">Skipped questions count as incorrect</span>
+        </div>
+      </div>
+
+      <div class="domain-breakdown-card">
+        <div class="nav-card-head">
+          <div>
+            <h2 class="section-title">Performance by Official KCNA Domain</h2>
+            <span class="label">Dashed benchmark marks the 75% certification passing threshold</span>
+          </div>
+          <div class="nav-btn-group">
+            <button type="button" class="btn btn-secondary btn-compact" onclick="exportReportCsv()">
+              Export Results (.csv)
+            </button>
+            <button type="button" class="btn btn-primary btn-compact" onclick="returnToQuestions()">
+              Inspect in Question View
+            </button>
+            <button type="button" class="btn btn-ghost btn-compact" onclick="handleResetClick(this)">
+              Start New Attempt
+            </button>
+          </div>
+        </div>
+        <div id="domain-bar-list" class="domain-bar-list"></div>
+      </div>
+
+      <div class="layer">
+        <div class="nav-card-head">
+          <div>
+            <h2 class="section-title">Full Answer Key &amp; Rationales</h2>
+            <span class="label" id="review-count-label">Showing all 60 questions</span>
+          </div>
+          <div class="filter-row" role="group" aria-label="Filter reviewed questions">
+            <button type="button" class="filter-chip is-active" data-review-filter="all" onclick="setReviewFilter('all')">All (60)</button>
+            <button type="button" class="filter-chip" data-review-filter="wrong" onclick="setReviewFilter('wrong')">Incorrect</button>
+            <button type="button" class="filter-chip" data-review-filter="flagged" onclick="setReviewFilter('flagged')">Flagged</button>
+            <button type="button" class="filter-chip" data-review-filter="correct" onclick="setReviewFilter('correct')">Correct</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </div>
+    </section>
+
+    <!-- Active Exam Workspace -->
+    <section id="workspace-section" class="workspace-grid" aria-label="Active exam workspace">
+      <!-- Left: Current Question -->
+      <article class="question-panel" aria-live="polite">
+        <div class="question-header">
+          <div class="question-meta">
+            <span id="q-number-label" class="label">Question 01 of 60</span>
+            <span id="q-domain-tag" class="domain-tag">Kubernetes Fundamentals · 44%</span>
+          </div>
+          <button
+            type="button"
+            id="btn-flag-q"
+            class="btn btn-secondary btn-compact btn-flag"
+            aria-pressed="false"
+            onclick="toggleFlagCurrent()"
+          >
+            <i data-lucide="flag" class="icon-sm" aria-hidden="true"></i>
+            <span id="btn-flag-text">Flag for Review</span>
+          </button>
+        </div>
+
+        <div class="question-body">
+          <p id="q-stem" class="question-stem"></p>
+          <pre id="q-code" class="code-snippet hidden"></pre>
+
+          <div id="q-options" class="options-list" role="radiogroup" aria-label="Answer choices"></div>
+
+          <div id="q-feedback" class="feedback-box hidden" aria-live="polite">
+            <div id="q-feedback-head" class="feedback-head"></div>
+            <p id="q-feedback-text" class="explanation-body"></p>
+          </div>
+        </div>
+
+        <div class="question-footer">
+          <div class="nav-btn-group">
+            <button type="button" id="btn-prev-q" class="btn btn-secondary" onclick="prevQuestion()">
+              <i data-lucide="chevron-left" class="icon-sm" aria-hidden="true"></i>
+              Previous
+            </button>
+            <button type="button" id="btn-clear-q" class="btn btn-ghost" onclick="clearCurrentAnswer()">
+              Clear Answer
+            </button>
+            <button type="button" id="btn-next-q" class="btn btn-primary" onclick="nextQuestion()">
+              Next Question
+              <i data-lucide="chevron-right" class="icon-sm" aria-hidden="true"></i>
+            </button>
+          </div>
+          <span class="shortcut-hint">Keys: 1–4 select · F flag · ←/→ navigate</span>
+        </div>
+      </article>
+
+      <!-- Right: Navigator & Curriculum Map -->
+      <aside class="navigator-sidebar" aria-label="Question navigator and curriculum map">
+        <div class="nav-card">
+          <div class="nav-card-head">
+            <span class="label">Question Navigator</span>
+            <button type="button" id="btn-shuffle-order" class="btn btn-ghost btn-compact" onclick="handleShuffleClick(this)">
+              Shuffle Order
+            </button>
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Filter navigator grid">
+            <button type="button" class="filter-chip is-active" data-nav-filter="all" onclick="setNavFilter('all')">All</button>
+            <button type="button" class="filter-chip" data-nav-filter="unanswered" onclick="setNavFilter('unanswered')">Unanswered</button>
+            <button type="button" class="filter-chip" data-nav-filter="flagged" onclick="setNavFilter('flagged')">Flagged</button>
+          </div>
+
+          <div id="q-matrix" class="q-matrix" role="navigation" aria-label="Jump to question number"></div>
+
+          <div class="legend-grid">
+            <div class="legend-item"><span class="legend-swatch swatch-unanswered"></span>Unanswered</div>
+            <div class="legend-item"><span class="legend-swatch swatch-answered"></span>Selected</div>
+            <div class="legend-item"><span class="legend-swatch swatch-correct"></span>Correct</div>
+            <div class="legend-item"><span class="legend-swatch swatch-wrong"></span>Incorrect</div>
+            <div class="legend-item"><span class="legend-swatch swatch-flagged"></span>Flagged</div>
+          </div>
+        </div>
+
+        <div class="nav-card">
+          <div class="nav-card-head">
+            <span class="label">KCNA Curriculum Weights</span>
+            <span class="label">60 Questions</span>
+          </div>
+          <table class="domain-table">
+            <thead>
+              <tr>
+                <th scope="col">Domain</th>
+                <th scope="col" class="num-cell">Weight</th>
+                <th scope="col" class="num-cell">Qs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Kubernetes Fundamentals</td>
+                <td class="num-cell">44%</td>
+                <td class="num-cell">26</td>
+              </tr>
+              <tr>
+                <td>Container Orchestration</td>
+                <td class="num-cell">28%</td>
+                <td class="num-cell">17</td>
+              </tr>
+              <tr>
+                <td>Cloud Native App Delivery</td>
+                <td class="num-cell">16%</td>
+                <td class="num-cell">10</td>
+              </tr>
+              <tr>
+                <td>Cloud Native Architecture</td>
+                <td class="num-cell">12%</td>
+                <td class="num-cell">7</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="sources-footer">
+      <span>Sources: Cloud Native Computing Foundation (CNCF) KCNA Exam Curriculum &amp; KodeKloud KCNA Course Notes.</span>
+      <span>Note: Independent practice simulator structured to match the 60-question, 90-minute, 75%-pass KCNA blueprint.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const EXAM_DURATION_SECONDS = 90 * 60;
+    const PASSING_PERCENTAGE = 75;
+
+    const DOMAINS = {
+      fundamentals: { name: `Kubernetes Fundamentals`, weight: `44%`, targetCount: 26 },
+      orchestration: { name: `Container Orchestration`, weight: `28%`, targetCount: 17 },
+      delivery: { name: `Cloud Native Application Delivery`, weight: `16%`, targetCount: 10 },
+      architecture: { name: `Cloud Native Architecture`, weight: `12%`, targetCount: 7 }
+    };
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        domain: `fundamentals`,
+        stem: `Which Kubernetes control plane component acts as the cluster front end, mediating all communication between users, kubectl, and internal cluster components?`,
+        options: [
+          `kube-scheduler`,
+          `kube-apiserver`,
+          `etcd`,
+          `kubelet`
+        ],
+        answer: 1,
+        explanation: `The API Server (kube-apiserver) serves as the front end of the Kubernetes control plane, handling REST requests from users, CLI tools like kubectl, and cluster agents.`
+      },
+      {
+        id: 2,
+        domain: `orchestration`,
+        stem: `Which capability is a core responsibility of a container orchestration platform such as Kubernetes in production environments?`,
+        options: [
+          `Compiling source code into binary executables inside developer workstations`,
+          `Replacing host operating system kernels dynamically on bare-metal servers`,
+          `Managing inter-container connectivity, load balancing, high availability, and dynamic scaling across nodes`,
+          `Eliminating the need for container images by running raw tarballs directly`
+        ],
+        answer: 2,
+        explanation: `Container orchestration manages inter-container connectivity, load balancing, high availability across multiple nodes, dynamic scaling, and declarative lifecycle management.`
+      },
+      {
+        id: 3,
+        domain: `delivery`,
+        stem: `What is the foundational principle of GitOps for Kubernetes application delivery?`,
+        options: [
+          `A Git repository acts as the authoritative single source of truth, and cluster reconcilers resolve drift automatically`,
+          `Developers SSH directly into worker nodes to run docker run commands during releases`,
+          `CI servers store cluster-admin kubeconfig tokens to push imperative kubectl edit commands`,
+          `Application binaries and container images are stored exclusively inside etcd`
+        ],
+        answer: 0,
+        explanation: `GitOps treats a Git repository as the single source of truth for desired cluster state. Reconcilers continuously compare live cluster state against Git and automatically resolve discrepancies.`
+      },
+      {
+        id: 4,
+        domain: `architecture`,
+        stem: `According to the CNCF definition, how does cloud native computing structure and run applications?`,
+        options: [
+          `Deploying monolithic applications onto dedicated single-tenant virtual machines`,
+          `Using an open-source software stack to deploy microservices packaged in containers and dynamically orchestrated`,
+          `Mandating proprietary hypervisors for every service tier to isolate hardware`,
+          `Running stateful databases exclusively outside container runtimes`
+        ],
+        answer: 1,
+        explanation: `Cloud native computing uses an open-source software stack to deploy applications as microservices, packaging each component into its own container and dynamically orchestrating them to optimize resource utilization.`
+      },
+      {
+        id: 5,
+        domain: `fundamentals`,
+        stem: `Which distributed key-value store persists all configuration and state data required to manage a Kubernetes cluster?`,
+        options: [
+          `CoreDNS`,
+          `etcd`,
+          `containerd`,
+          `kube-proxy`
+        ],
+        answer: 1,
+        explanation: `etcd is the distributed key-value store that holds all cluster state and configuration data, replicating information and maintaining consistency in multi-master clusters.`
+      },
+      {
+        id: 6,
+        domain: `fundamentals`,
+        stem: `How do containers achieve faster startup times and lower memory overhead compared to traditional Virtual Machines (VMs)?`,
+        options: [
+          `Containers include a dedicated hypervisor inside every image layer`,
+          `Containers share the host operating system kernel rather than booting a full guest OS`,
+          `Containers bypass Linux namespaces and run all processes in a single shared root namespace`,
+          `Containers store their filesystem directly inside CPU L3 cache`
+        ],
+        answer: 1,
+        explanation: `Unlike VMs, which require a hypervisor and full guest OS (often gigabytes in size and minutes to boot), containers share the host's OS kernel, making them lightweight and fast to start.`
+      },
+      {
+        id: 7,
+        domain: `orchestration`,
+        stem: `A web application Pod in the default namespace needs to connect to a Service named db-service running in the dev namespace. Which DNS name should it target?`,
+        options: [
+          `db-service.default.svc.cluster.local`,
+          `dev.db-service.cluster.local`,
+          `db-service.dev.svc.cluster.local`,
+          `svc.dev.db-service.local`
+        ],
+        answer: 2,
+        explanation: `Across namespaces, Kubernetes DNS resolves services using the format <service-name>.<namespace>.svc.cluster.local — in this case, db-service.dev.svc.cluster.local.`
+      },
+      {
+        id: 8,
+        domain: `fundamentals`,
+        stem: `Every standard Kubernetes resource YAML definition requires which four top-level fields?`,
+        options: [
+          `version, resource, labels, containers`,
+          `apiVersion, kind, metadata, spec`,
+          `schema, type, selector, template`,
+          `cluster, namespace, name, status`
+        ],
+        answer: 1,
+        explanation: `Every Kubernetes YAML manifest follows a standard structure containing four root-level properties: apiVersion, kind, metadata, and spec.`
+      },
+      {
+        id: 9,
+        domain: `delivery`,
+        stem: `Why does a pull-based GitOps tool (such as Flux or Argo CD) reduce security risk compared to a push-based CI/CD pipeline?`,
+        options: [
+          `Pull-based tools encrypt every Kubernetes Pod using hardware TPM modules by default`,
+          `The GitOps agent runs inside the cluster and pulls changes from Git, avoiding external exposure of cluster-admin credentials`,
+          `Pull-based tools disable RBAC inside the kube-system namespace`,
+          `External CI pipelines cannot build OCI-compliant container images`
+        ],
+        answer: 1,
+        explanation: `Push-based pipelines require external CI runners to hold read-write cluster credentials. Pull-based GitOps reconcilers operate inside the cluster and pull from Git, shrinking the attack surface.`
+      },
+      {
+        id: 10,
+        domain: `fundamentals`,
+        stem: `What is the role of the Container Runtime Interface (CRI) in Kubernetes?`,
+        options: [
+          `It provides a gRPC plugin API allowing kubelet to work with OCI-compliant container runtimes without hardcoding a single engine`,
+          `It replaces etcd for storing container image digests on worker nodes`,
+          `It translates Helm charts directly into Linux iptables rules`,
+          `It defines ingress routing rules between external load balancers and Services`
+        ],
+        answer: 0,
+        explanation: `CRI is a plugin interface (gRPC API) used by the kubelet to manage container images, containers, and pod sandboxes across any OCI-compliant runtime such as containerd or CRI-O.`
+      },
+      {
+        id: 11,
+        domain: `orchestration`,
+        stem: `What happens in a Kubernetes cluster once a NetworkPolicy is enforced on a set of Pods via label selectors?`,
+        options: [
+          `Only Pods in the kube-system namespace are permitted to send egress traffic`,
+          `All traffic to the selected Pods that does not match the policy's allowed rules is blocked`,
+          `Kubernetes automatically disables CoreDNS resolution for those Pods`,
+          `The API server deletes any Pod that attempts a connection on an unlisted port`
+        ],
+        answer: 1,
+        explanation: `Once a NetworkPolicy applies to selected Pods, all traffic not explicitly matched by its ingress or egress allow rules is blocked for those Pods only.`
+      },
+      {
+        id: 12,
+        domain: `architecture`,
+        stem: `Which non-profit organization hosts the Cloud Native Computing Foundation (CNCF) as a neutral home for projects like Kubernetes, Prometheus, and Fluentd?`,
+        options: [
+          `Apache Software Foundation`,
+          `The Linux Foundation`,
+          `Open Container Initiative`,
+          `Internet Engineering Task Force`
+        ],
+        answer: 1,
+        explanation: `CNCF is part of The Linux Foundation, a nonprofit organization serving as a neutral collaboration home for developers, end users, and vendors.`
+      },
+      {
+        id: 13,
+        domain: `fundamentals`,
+        stem: `When scaling a stateless web application from 1 instance to 4 instances in Kubernetes, what is the recommended pattern?`,
+        options: [
+          `Add three additional copies of the web server container inside the existing Pod`,
+          `Create three additional Pods, each running a single instance of the web application container`,
+          `Convert the Pod into a Binding object manually attached to four nodes`,
+          `Replace the Pod with a single multi-threaded Node.js container running as PID 1`
+        ],
+        answer: 1,
+        explanation: `Pods maintain a one-to-one correspondence with application instances for scaling: to scale up, Kubernetes launches new Pods rather than stuffing duplicate app containers into one Pod.`
+      },
+      {
+        id: 14,
+        domain: `orchestration`,
+        stem: `In an Istio service mesh, which component runs as a sidecar in the data plane to enforce mTLS, collect telemetry, and proxy traffic?`,
+        options: [
+          `istiod`,
+          `Envoy`,
+          `kube-scheduler`,
+          `node-exporter`
+        ],
+        answer: 1,
+        explanation: `Envoy operates as the data-plane sidecar proxy handling traffic routing, telemetry, and mTLS enforcement, while istiod serves as the control plane distributing configuration via xDS APIs.`
+      },
+      {
+        id: 15,
+        domain: `fundamentals`,
+        stem: `A node is tainted with app=blue:NoExecute. What happens to an existing Pod running on that node if it does NOT have a matching toleration?`,
+        options: [
+          `It continues running undisturbed until its next scheduled Deployment rollout`,
+          `It is immediately evicted from the node, and new Pods without the toleration cannot be scheduled there`,
+          `Its container image is automatically updated to include the toleration`,
+          `It is moved into the kube-public namespace`
+        ],
+        answer: 1,
+        explanation: `Unlike NoSchedule (which only blocks new Pods), the NoExecute taint effect both prevents new non-tolerant Pods from scheduling and evicts existing Pods that lack a matching toleration.`
+      },
+      {
+        id: 16,
+        domain: `delivery`,
+        stem: `Which feature does Argo CD provide that automatically reconciles live cluster drift back to the desired state stored in Git?`,
+        options: [
+          `Self-Heal`,
+          `Docker Shim`,
+          `LimitRange`,
+          `Pushgateway`
+        ],
+        answer: 0,
+        explanation: `Argo CD offers a Self-Heal setting that detects divergence between the live Kubernetes cluster and the Git repository and automatically syncs the cluster back to the declared Git state.`
+      },
+      {
+        id: 17,
+        domain: `fundamentals`,
+        stem: `Following the removal of dockershim in Kubernetes 1.24, why do existing Docker-built images continue to run on clusters powered by containerd or CRI-O?`,
+        options: [
+          `Because kubelet still embeds a hidden Docker daemon binary for legacy compatibility`,
+          `Because Docker images adhere to the Open Container Initiative (OCI) image specification`,
+          `Because etcd automatically converts Dockerfiles into CRI-O manifests`,
+          `Because crictl recompiles Docker images at node startup`
+        ],
+        answer: 1,
+        explanation: `Even though dockershim was removed in Kubernetes 1.24, Docker images remain compatible with containerd and CRI-O because they conform to the OCI image standard.`
+      },
+      {
+        id: 18,
+        domain: `orchestration`,
+        stem: `Which open standard decouples Kubernetes core code from third-party cloud, NAS, and SAN storage plugins?`,
+        options: [
+          `CNI (Container Network Interface)`,
+          `CSI (Container Storage Interface)`,
+          `SMI (Service Mesh Interface)`,
+          `CRI (Container Runtime Interface)`
+        ],
+        answer: 1,
+        explanation: `The Container Storage Interface (CSI) enables third-party storage vendors to integrate block, file, and cloud storage with Kubernetes for dynamic volume provisioning without modifying core Kubernetes code.`
+      },
+      {
+        id: 19,
+        domain: `fundamentals`,
+        stem: `Which CLI tool is maintained by the Kubernetes community specifically for inspecting and debugging Pods and containers across any CRI-compatible runtime?`,
+        options: [
+          `ctr`,
+          `nerdctl`,
+          `crictl`,
+          `docker-compose`
+        ],
+        answer: 2,
+        explanation: `crictl works across all CRI-compatible runtimes (containerd, CRI-O, etc.) and understands Kubernetes Pod concepts, making it the standard tool for runtime inspection and debugging.`
+      },
+      {
+        id: 20,
+        domain: `architecture`,
+        stem: `A platform team monitors three indicators: request latency under 100 ms (metric), a 99.9% uptime goal (target), and a vendor contract imposing financial penalties if uptime drops below 99.9% (agreement). In order, what are these?`,
+        options: [
+          `SLO, SLA, SLI`,
+          `SLI, SLO, SLA`,
+          `SLA, SLI, SLO`,
+          `SLI, SLA, SLO`
+        ],
+        answer: 1,
+        explanation: `An SLI (Service Level Indicator) is the quantitative metric (latency), an SLO (Service Level Objective) is the target value or range (99.9% uptime goal), and an SLA (Service Level Agreement) is the binding vendor-user contract.`
+      },
+      {
+        id: 21,
+        domain: `fundamentals`,
+        stem: `Why are Taints and Tolerations alone insufficient to guarantee that a specific Pod will only be scheduled onto a dedicated node?`,
+        options: [
+          `Tolerations only permit a Pod to land on a tainted node; they do not stop the scheduler from placing that Pod on an untainted node`,
+          `Taints are ignored by the kube-scheduler unless a NetworkPolicy is also applied`,
+          `Tolerations automatically evict all control plane components from the cluster`,
+          `Taints only apply to Pods created inside the default namespace`
+        ],
+        answer: 0,
+        explanation: `Taints and tolerations repel unauthorized Pods from a node, but a Pod with a toleration can still be scheduled onto other untainted nodes. Combining them with Node Affinity enforces strict dedicated placement.`
+      },
+      {
+        id: 22,
+        domain: `orchestration`,
+        stem: `When updating a Kubernetes Deployment, how does the Recreate strategy differ from the default RollingUpdate strategy?`,
+        options: [
+          `Recreate updates Pods one by one while keeping half of the old Pods active`,
+          `Recreate terminates all existing Pods before creating new ones, causing temporary downtime`,
+          `Recreate requires manual curl POST requests to the Binding API for every Pod`,
+          `Recreate clones the etcd database before shifting traffic`
+        ],
+        answer: 1,
+        explanation: `The Recreate deployment strategy scales down and terminates all existing Pods before spinning up the new ReplicaSet, which causes a period of downtime compared to RollingUpdate.`
+      },
+      {
+        id: 23,
+        domain: `delivery`,
+        stem: `According to the KodeKloud KCNA study notes, how does Flux (Flux CD) compare to Argo CD in repository and target scope?`,
+        options: [
+          `Flux includes a built-in graphical web dashboard for multi-cluster management, whereas Argo CD is CLI-only`,
+          `Flux is described as limited to watching a single Git repo and deploying to one cluster/namespace, while a single Argo CD installation can watch multiple repos and deploy to multiple namespaces`,
+          `Argo CD uses a push-based SSH model, whereas Flux uses a pull-based model`,
+          `Flux is an Intuit project, whereas Argo CD was created by Weaveworks`
+        ],
+        answer: 1,
+        explanation: `In the KCNA notes, Flux (from Weaveworks, CNCF graduated) is noted as limited to a single Git repository, cluster, and namespace, whereas Argo CD (from Intuit) supports monitoring multiple Git repositories and deploying to multiple namespaces with a UI.`
+      },
+      {
+        id: 24,
+        domain: `fundamentals`,
+        stem: `When you run kubectl apply -f pod.yaml, where does Kubernetes store the JSON snapshot of the configuration used to compute future three-way merges?`,
+        options: [
+          `In a ConfigMap named kube-last-apply inside kube-system`,
+          `Inside the live object's metadata.annotations under kubectl.kubernetes.io/last-applied-configuration`,
+          `Inside the container image manifest stored in the container runtime`,
+          `In a local hidden file created inside /etc/kubernetes/`
+        ],
+        answer: 1,
+        explanation: `kubectl apply stores the last applied configuration as JSON inside the live object's metadata annotation (kubectl.kubernetes.io/last-applied-configuration) to perform three-way merges on subsequent applies.`
+      },
+      {
+        id: 25,
+        domain: `orchestration`,
+        stem: `Compared to Docker Swarm, what trade-off is characteristic of Kubernetes as a container orchestrator?`,
+        options: [
+          `Kubernetes cannot integrate with public cloud providers like AWS, GCP, or Azure`,
+          `Kubernetes requires more initial setup effort, but provides extensive customization and supports complex production architectures`,
+          `Kubernetes supports only single-node clusters and lacks automated load balancing`,
+          `Kubernetes does not support declarative YAML configuration files`
+        ],
+        answer: 1,
+        explanation: `Docker Swarm is simpler to set up initially but lacks advanced features for complex architectures; Kubernetes takes more initial setup effort while offering deep customization and broad cloud provider integration.`
+      },
+      {
+        id: 26,
+        domain: `fundamentals`,
+        stem: `A Pod manifest has resources.requests.cpu set to "2" and resources.limits.cpu set to "4". Which statement accurately describes how Kubernetes uses these two values?`,
+        options: [
+          `The kube-scheduler reserves at least 2 CPUs when placing the Pod, while the kubelet and kernel enforce 4 CPUs as the runtime ceiling`,
+          `The kube-scheduler requires the node to have 4 free CPUs, while the Pod is throttled at 2 CPUs`,
+          `Requests are enforced only when a Pod runs in kube-system, while limits apply cluster-wide`,
+          `Both requests and limits are purely informational annotations ignored by the scheduler`
+        ],
+        answer: 0,
+        explanation: `Requests define the guaranteed minimum used by the scheduler to find a node with sufficient capacity; limits define the runtime maximum enforced by the kubelet and Linux kernel.`
+      },
+      {
+        id: 27,
+        domain: `architecture`,
+        stem: `Which three elements are necessary to achieve true Cloud Native autoscaling?`,
+        options: [
+          `Manual ticket approvals, bare-metal provisioning, and static IP reservations`,
+          `Infrastructure/apps designed for scale, automated monitoring/provisioning, and bidirectional scaling (up and down)`,
+          `Vertical-only scaling, hypervisor snapshots, and immutable DNS records`,
+          `Single-container Pods, Recreate deployments, and NodePort services`
+        ],
+        answer: 1,
+        explanation: `Cloud Native autoscaling requires: (1) applications and infrastructure designed for scalability, (2) automated monitoring without manual intervention, and (3) bidirectional scaling up on demand surges and down during lulls.`
+      },
+      {
+        id: 28,
+        domain: `fundamentals`,
+        stem: `What is the primary distinction between a ReplicaSet and a Deployment in Kubernetes?`,
+        options: [
+          `A ReplicaSet manages Pod replicas, whereas a Deployment is a higher-level object that manages ReplicaSets to orchestrate rolling updates and rollbacks`,
+          `A ReplicaSet runs only on control plane nodes, whereas a Deployment runs on worker nodes`,
+          `A ReplicaSet requires Helm, whereas a Deployment uses native YAML`,
+          `A Deployment cannot scale Pod counts dynamically`
+        ],
+        answer: 0,
+        explanation: `A Deployment builds on top of ReplicaSets: it creates and manages ReplicaSets underneath while providing rolling updates, revision history, pause/resume, and rollbacks.`
+      },
+      {
+        id: 29,
+        domain: `orchestration`,
+        stem: `Which Kubernetes resource should you use to deploy a Prometheus node-exporter so that exactly one instance automatically runs on every node in the cluster?`,
+        options: [
+          `ReplicaSet`,
+          `DaemonSet`,
+          `Job`,
+          `ResourceQuota`
+        ],
+        answer: 1,
+        explanation: `Deploying a node exporter as a DaemonSet ensures that every host in the cluster runs an exporter instance to expose CPU, memory, and network statistics.`
+      },
+      {
+        id: 30,
+        domain: `delivery`,
+        stem: `What is the role of Helm in Kubernetes application delivery?`,
+        options: [
+          `It acts as a Kubernetes package manager, bundling related manifests into charts for repeatable deployment`,
+          `It replaces the Kubernetes API server with a Git-based webhook listener`,
+          `It functions as a Linux kernel cgroup driver for containerd`,
+          `It converts virtual machine disk images into OCI container layers`
+        ],
+        answer: 0,
+        explanation: `Helm is the package manager for Kubernetes. It bundles configuration files and templates into a single package called a Helm chart (such as the Prometheus Operator chart).`
+      },
+      {
+        id: 31,
+        domain: `fundamentals`,
+        stem: `Which component runs on every worker node and communicates with the control plane to ensure containers in Pods remain healthy and running?`,
+        options: [
+          `kube-controller-manager`,
+          `kubelet`,
+          `etcd`,
+          `kube-scheduler`
+        ],
+        answer: 1,
+        explanation: `The kubelet is the node agent on each worker node that receives Pod specifications from the control plane and works with the container runtime to keep containers operational.`
+      },
+      {
+        id: 32,
+        domain: `orchestration`,
+        stem: `What problem does the Container Network Interface (CNI) solve for Kubernetes?`,
+        options: [
+          `It provides a standard plugin interface for configuring Pod network namespaces, IP addressing, and network policy enforcement`,
+          `It stores TLS certificates inside PersistentVolumes`,
+          `It automatically schedules Pods onto nodes with the fastest NVMe disks`,
+          `It translates imperative kubectl commands into declarative JSON`
+        ],
+        answer: 0,
+        explanation: `CNI standardizes how container runtimes and Kubernetes invoke network plugins to attach Pod network namespaces, configure routing/service discovery, and enforce network policies.`
+      },
+      {
+        id: 33,
+        domain: `fundamentals`,
+        stem: `Inspecting a newly created Pod reveals its status is stuck in Pending because no scheduler is active in the cluster. Which YAML field can be set at creation time to bypass the scheduler and assign the Pod directly to node02?`,
+        options: [
+          `metadata.namespace: node02`,
+          `spec.nodeName: node02`,
+          `spec.selector.node: node02`,
+          `apiVersion: node02/v1`
+        ],
+        answer: 1,
+        explanation: `Setting spec.nodeName explicitly in a Pod's manifest assigns the Pod directly to the named node without waiting for the default scheduler. (For existing pending Pods, a Binding object POSTed to the API is used.)`
+      },
+      {
+        id: 34,
+        domain: `architecture`,
+        stem: `When monitoring Kubernetes with Prometheus, why must you deploy kube-state-metrics alongside kubelet (cAdvisor) and node-exporter?`,
+        options: [
+          `Because Kubernetes does not natively expose object-level state metrics for Pods, Deployments, and Services`,
+          `Because node-exporter only runs on Windows Server hosts`,
+          `Because kubelet cannot report container CPU or memory usage`,
+          `Because Prometheus cannot scrape HTTP endpoints without kube-state-metrics acting as a proxy`
+        ],
+        answer: 0,
+        explanation: `While node-exporter exposes Linux host metrics and kubelet exposes container metrics, Kubernetes does not natively expose cluster-object metrics (like Pod phases or Deployment replicas), which kube-state-metrics provides.`
+      },
+      {
+        id: 35,
+        domain: `fundamentals`,
+        stem: `How does Docker differ from containerd in modern container ecosystems?`,
+        options: [
+          `Docker is a complete tool suite (CLI, API, build utilities, auth, volume management), whereas containerd is a focused daemon executing containers via runc`,
+          `containerd includes a full hypervisor, whereas Docker runs directly on bare metal without a kernel`,
+          `Docker natively implements the Kubernetes CRI gRPC API, whereas containerd requires dockershim`,
+          `containerd cannot pull images from Docker Hub`
+        ],
+        answer: 0,
+        explanation: `Docker is a broader suite of developer and operations tooling; containerd (originally embedded inside Docker) is a standalone, CRI-compliant daemon focused on container execution using runc.`
+      },
+      {
+        id: 36,
+        domain: `orchestration`,
+        stem: `During a rolling update of myapp-deployment, new Pods fail with ErrImagePull. Which command reverts the Deployment back to its previous working revision?`,
+        options: [
+          `kubectl replace --force deployment/myapp-deployment`,
+          `kubectl rollout undo deployment/myapp-deployment`,
+          `kubectl explain deployment/myapp-deployment --rollback`,
+          `kubectl scale deployment/myapp-deployment --replicas=0`
+        ],
+        answer: 1,
+        explanation: `kubectl rollout undo deployment/<name> reverts a Deployment to its previous stable revision from the rollout history.`
+      },
+      {
+        id: 37,
+        domain: `fundamentals`,
+        stem: `What is the difference between Labels and Annotations in Kubernetes object metadata?`,
+        options: [
+          `Labels are key-value pairs used by selectors to group and filter objects; Annotations attach non-identifying metadata such as build versions or contact info`,
+          `Annotations are required for ReplicaSet Pod matching, whereas Labels are ignored by Services`,
+          `Labels can only store integers, whereas Annotations store YAML arrays`,
+          `Annotations are encrypted automatically in etcd, whereas Labels are plain text`
+        ],
+        answer: 0,
+        explanation: `Labels enable grouping and filtering via selectors (e.g., matching Pods to a ReplicaSet or Service). Annotations store non-identifying informational metadata (tool details, build versions, last-applied-configuration).`
+      },
+      {
+        id: 38,
+        domain: `delivery`,
+        stem: `How does Jenkins X differ from Flux and Argo CD in the GitOps ecosystem?`,
+        options: [
+          `Jenkins X covers the complete end-to-end CI/CD lifecycle by combining multiple open-source tools, resulting in greater configuration complexity`,
+          `Jenkins X is strictly a read-only UI dashboard that cannot modify Kubernetes objects`,
+          `Jenkins X is the only tool that uses Git as a source of truth`,
+          `Jenkins X replaces containerd as the worker node container runtime`
+        ],
+        answer: 0,
+        explanation: `While Flux and Argo CD focus on declarative Git-to-cluster CD synchronization, Jenkins X integrates multiple tools to provide a complete CI/CD pipeline for Kubernetes, which makes setup and operation more complex.`
+      },
+      {
+        id: 39,
+        domain: `fundamentals`,
+        stem: `Which command reads the OpenAPI schema exposed by your Kubernetes API server to inspect a resource's nested fields (such as pods.spec) directly in the terminal?`,
+        options: [
+          `kubectl cluster-info --fields`,
+          `kubectl explain pods.spec`,
+          `kubectl describe schema pod`,
+          `kubectl get api-versions -o wide`
+        ],
+        answer: 1,
+        explanation: `kubectl explain (paired with dot notation or --recursive) queries the cluster's OpenAPI schema to document resource fields, types, and descriptions.`
+      },
+      {
+        id: 40,
+        domain: `orchestration`,
+        stem: `In Kubernetes storage architecture, what is the relationship between a PersistentVolume (PV) and a PersistentVolumeClaim (PVC)?`,
+        options: [
+          `A PV is a provisioned cluster storage resource, while a PVC is a user or workload request for storage matching capacity and access modes`,
+          `A PVC provisions physical SAN hardware, while a PV mounts an emptyDir directory inside the container`,
+          `A PV exists only inside a single namespace, while a PVC is cluster-scoped`,
+          `A PVC automatically backs up etcd snapshots to Docker Hub`
+        ],
+        answer: 0,
+        explanation: `A PersistentVolume (PV) represents durable storage provisioned in the cluster; a PersistentVolumeClaim (PVC) is a request by a workload for storage of a specific size and access mode that binds to a matching PV.`
+      },
+      {
+        id: 41,
+        domain: `fundamentals`,
+        stem: `Which Kubernetes namespace is created by default to isolate core cluster infrastructure Pods such as CoreDNS, kube-apiserver, and kube-proxy from accidental user edits?`,
+        options: [
+          `default`,
+          `kube-public`,
+          `kube-system`,
+          `kube-node-lease`
+        ],
+        answer: 2,
+        explanation: `kube-system holds critical cluster services (control plane static Pods, CoreDNS, CNI plugins, kube-proxy) isolated from standard user workloads.`
+      },
+      {
+        id: 42,
+        domain: `architecture`,
+        stem: `Why are request latency and error rate typically better Service Level Indicators (SLIs) than high node CPU utilization?`,
+        options: [
+          `Because Prometheus cannot collect CPU metrics from Linux nodes`,
+          `Because effective SLIs directly measure user-facing experience, whereas high CPU usage does not always degrade customer experience`,
+          `Because SLIs are legally required to be measured in milliseconds`,
+          `Because CPU utilization is considered an SLA rather than a metric`
+        ],
+        answer: 1,
+        explanation: `Not every technical metric makes a good SLI; the best SLIs reflect the user's actual experience with the service (latency, error rates, availability, throughput).`
+      },
+      {
+        id: 43,
+        domain: `fundamentals`,
+        stem: `Consider the Node Affinity snippet below. If a Pod is scheduled on a node labeled size=Large and an administrator later removes that label while the Pod is running, what happens?`,
+        code: `affinity:\n  nodeAffinity:\n    requiredDuringSchedulingIgnoredDuringExecution:\n      nodeSelectorTerms:\n      - matchExpressions:\n        - key: size\n          operator: In\n          values:\n          - Large`,
+        options: [
+          `The Pod is immediately evicted and rescheduled onto another Large node`,
+          `The Pod continues running on that node because the rule is IgnoredDuringExecution`,
+          `The kube-apiserver deletes the node from the cluster`,
+          `The Pod's container image is downgraded to the previous revision`
+        ],
+        answer: 1,
+        explanation: `With requiredDuringSchedulingIgnoredDuringExecution, affinity rules are strictly enforced during initial scheduling, but subsequent node label changes are ignored while the Pod is already executing.`
+      },
+      {
+        id: 44,
+        domain: `orchestration`,
+        stem: `A Pod runs two containers: a main Python web server and a helper log-collector container. How do these two containers interact inside the Pod?`,
+        options: [
+          `They communicate over localhost, can share mounted storage volumes, and are created and terminated together`,
+          `They receive separate cluster IP addresses and must communicate through an external LoadBalancer Service`,
+          `They run on different worker nodes selected independently by kube-scheduler`,
+          `They cannot share volumes unless a PersistentVolumeClaim is bound`
+        ],
+        answer: 0,
+        explanation: `Containers within the same Pod share a network namespace (communicating via localhost), can easily share storage volumes, and share the same lifecycle.`
+      },
+      {
+        id: 45,
+        domain: `delivery`,
+        stem: `What is the key difference between a Docker image and a Docker container?`,
+        options: [
+          `An image is a static template containing build instructions and dependencies, while a container is a running instance of that image`,
+          `A container is stored on Docker Hub, while an image only exists in RAM`,
+          `An image includes a running Linux kernel, while a container contains only source code`,
+          `Images are used exclusively by Kubernetes, while containers are used only by VMs`
+        ],
+        answer: 0,
+        explanation: `A Docker image is a read-only template with dependencies and execution instructions; a container is a live, isolated running instance instantiated from that image.`
+      },
+      {
+        id: 46,
+        domain: `fundamentals`,
+        stem: `In a kubeconfig file used by kubectl, what does a context bind together?`,
+        options: [
+          `A container runtime socket, a CNI JSON config, and a CSI driver`,
+          `A target cluster, an authenticating user, and an optional default namespace`,
+          `A Deployment, a ReplicaSet, and a Pod template`,
+          `An API server port, an etcd snapshot, and a Helm chart version`
+        ],
+        answer: 1,
+        explanation: `A kubeconfig context pairs a cluster (API server URL & CA) with a user (client certificates/credentials) and optionally a default namespace.`
+      },
+      {
+        id: 47,
+        domain: `orchestration`,
+        stem: `In Istio's architecture, which component distributes routing configuration via xDS APIs and manages certificates for the mesh?`,
+        options: [
+          `istiod (control plane)`,
+          `Envoy (data plane)`,
+          `kube-proxy`,
+          `nerdctl`
+        ],
+        answer: 0,
+        explanation: `istiod is Istio's control plane responsible for xDS configuration distribution, certificate management, and validation, while Envoy proxies traffic in the data plane.`
+      },
+      {
+        id: 48,
+        domain: `fundamentals`,
+        stem: `How does Kubernetes primarily determine whether an authenticated user is allowed to execute a specific API verb (such as create or delete) on Pods?`,
+        options: [
+          `Network Policies`,
+          `Role-Based Access Control (RBAC)`,
+          `Container Runtime Interface (CRI)`,
+          `Taints and Tolerations`
+        ],
+        answer: 1,
+        explanation: `After authentication, Kubernetes primarily uses Role-Based Access Control (RBAC) to authorize API requests based on roles and group memberships (with ABAC and webhooks as alternatives).`
+      },
+      {
+        id: 49,
+        domain: `architecture`,
+        stem: `Which set of four open-standard interfaces decouples Kubernetes from specific container engines, network fabrics, storage arrays, and service meshes?`,
+        options: [
+          `HTTP, gRPC, REST, YAML`,
+          `CRI, CNI, CSI, SMI`,
+          `SLI, SLO, SLA, RBAC`,
+          `CPU, RAM, SSD, NIC`
+        ],
+        answer: 1,
+        explanation: `Kubernetes leverages four core open standards: CRI (Container Runtime Interface), CNI (Container Network Interface), CSI (Container Storage Interface), and SMI (Service Mesh Interface).`
+      },
+      {
+        id: 50,
+        domain: `fundamentals`,
+        stem: `A Pod manifest includes a nodeSelector of size: Large. What prerequisite must be satisfied before the scheduler can place this Pod onto node-1?`,
+        options: [
+          `node-1 must be tainted with size=Large:NoSchedule`,
+          `node-1 must have the label size=Large applied via kubectl label nodes`,
+          `node-1 must run inside a dedicated namespace called Large`,
+          `The Pod must also define a ResourceQuota named size`
+        ],
+        answer: 1,
+        explanation: `nodeSelector matches against labels attached to nodes. An administrator must label the target node (kubectl label nodes node-1 size=Large) for the scheduler to place the Pod there.`
+      },
+      {
+        id: 51,
+        domain: `orchestration`,
+        stem: `Why does Horizontal Scaling typically offer better fault tolerance and flexibility in cloud-native clusters than Vertical Scaling?`,
+        options: [
+          `Horizontal scaling adds independent Pod or node units to distribute load, whereas vertical scaling is bounded by a single machine's hardware ceiling`,
+          `Vertical scaling automatically rewrites monolithic apps into microservices`,
+          `Horizontal scaling eliminates the need for load balancers or Services`,
+          `Vertical scaling cannot increase CPU or memory on a Linux host`
+        ],
+        answer: 0,
+        explanation: `Vertical scaling increases CPU/RAM on an existing instance and hits a single host's hardware limit. Horizontal scaling adds more instances/nodes, providing greater fault tolerance and capacity.`
+      },
+      {
+        id: 52,
+        domain: `delivery`,
+        stem: `In an imperative vs. declarative workflow, what happens if you modify a running Deployment with kubectl edit deployment and later run kubectl apply -f deployment.yaml from Git?`,
+        options: [
+          `kubectl edit automatically commits the live changes back to your Git repository`,
+          `Your local YAML file does not contain the transient live edit, so applying the file reverts or overwrites the live change to match the file`,
+          `Kubernetes refuses to execute kubectl apply once a resource has been edited`,
+          `etcd permanently locks the Deployment into read-only mode`
+        ],
+        answer: 1,
+        explanation: `Imperative live commands like kubectl edit modify cluster state without updating local manifests. Re-applying local YAML reconciles the cluster back to the file's declared state.`
+      },
+      {
+        id: 53,
+        domain: `fundamentals`,
+        stem: `Which standalone ContainerD CLI tool provides a Docker-like user experience along with advanced features such as encrypted images, lazy pulling, and Kubernetes namespace support?`,
+        options: [
+          `ctr`,
+          `nerdctl`,
+          `kubeadm`,
+          `etcdctl`
+        ],
+        answer: 1,
+        explanation: `While ctr is bundled with containerd mainly for low-level debugging, nerdctl offers a full-featured Docker-compatible CLI supporting encrypted images, lazy pulling, image signing, and K8s namespaces.`
+      },
+      {
+        id: 54,
+        domain: `orchestration`,
+        stem: `In Kubernetes, how do Pods and Services inside the SAME namespace normally discover and communicate with each other?`,
+        options: [
+          `By querying the Service's short name directly via cluster DNS`,
+          `Only by hardcoding the worker node's physical MAC address`,
+          `By executing kubectl port-forward inside every application container`,
+          `Only through a Service Mesh Interface (SMI) gateway`
+        ],
+        answer: 0,
+        explanation: `Within the same namespace, a Pod can reach a Service simply by referencing its short Service name (e.g., db-service), which CoreDNS resolves inside that namespace.`
+      },
+      {
+        id: 55,
+        domain: `fundamentals`,
+        stem: `Which ReplicaSet behavior occurs if you create a ReplicaSet with replicas: 3 and selector matchLabels: { type: front-end } when two Pods with type=front-end are already running?`,
+        options: [
+          `The ReplicaSet fails with an AlreadyExists error`,
+          `The ReplicaSet adopts the two existing matching Pods and creates only one new Pod to reach 3`,
+          `The ReplicaSet deletes both existing Pods and creates three fresh ones`,
+          `The ReplicaSet ignores existing Pods and creates three more, leaving five running`
+        ],
+        answer: 1,
+        explanation: `Because a ReplicaSet monitors Pods matching its selector labels, it adopts pre-existing Pods that match and creates only the remaining count needed to reach spec.replicas.`
+      },
+      {
+        id: 56,
+        domain: `delivery`,
+        stem: `During a Deployment rollout, you inspect kubectl rollout history deployment/myapp-deployment and notice the CHANGE-CAUSE column shows <none>. What flag captures the command in revision history?`,
+        options: [
+          `--save-config=false`,
+          `--record`,
+          `--dry-run=client`,
+          `--recursive`
+        ],
+        answer: 1,
+        explanation: `Appending --record when creating or updating a Deployment records the executed command in the kubernetes.io/change-cause annotation so it appears in kubectl rollout history.`
+      },
+      {
+        id: 57,
+        domain: `fundamentals`,
+        stem: `How does a cluster administrator enforce a hard cap of 10 Pods and 4 CPU requests across an entire team's dev namespace?`,
+        options: [
+          `Apply a ResourceQuota object inside the dev namespace`,
+          `Add a PreferNoSchedule taint to the API server`,
+          `Set maxUnavailable: 10 inside a Pod manifest`,
+          `Create a Service in the kube-public namespace`
+        ],
+        answer: 0,
+        explanation: `A ResourceQuota defined in a specific namespace enforces aggregate hard limits on object counts (such as pods: "10") and compute requests/limits across that namespace.`
+      },
+      {
+        id: 58,
+        domain: `orchestration`,
+        stem: `What is the purpose of the Service Mesh Interface (SMI) specification?`,
+        options: [
+          `Standardizes APIs between service mesh control planes and data planes across different mesh implementations`,
+          `Replaces CNI plugins for assigning IPv4 addresses to worker nodes`,
+          `Enforces CPU and memory quotas across namespaces`,
+          `Acts as a package repository for Docker Hub container images`
+        ],
+        answer: 0,
+        explanation: `SMI (Service Mesh Interface) provides a standard set of APIs defining common service mesh capabilities—traffic policy, telemetry, and control/data-plane interoperability.`
+      },
+      {
+        id: 59,
+        domain: `delivery`,
+        stem: `Which two statements accurately characterize Flux (Flux CD) and Argo CD together?`,
+        options: [
+          `Both are CNCF projects that use a pull-based GitOps model inside Kubernetes`,
+          `Both require external Jenkins servers to push SSH commands into etcd`,
+          `Neither tool supports rollbacks when a Git commit introduces a broken manifest`,
+          `Both are proprietary closed-source appliances requiring Windows Server`
+        ],
+        answer: 0,
+        explanation: `Both Flux (a CNCF graduated project) and Argo CD (a CNCF project) are declarative, Kubernetes-native GitOps continuous delivery tools using a pull-based synchronization model.`
+      },
+      {
+        id: 60,
+        domain: `orchestration`,
+        stem: `What is a key risk of running a Linux container image versus a Windows container image on a Linux-based Docker or containerd host?`,
+        options: [
+          `Linux hosts cannot run Windows-based containers because containers share the host OS kernel`,
+          `Linux hosts automatically convert Windows containers into Virtual Machines`,
+          `Windows containers require etcd to be installed inside the container image`,
+          `Linux hosts can run Windows containers only if crictl is configured with --windows`
+        ],
+        answer: 0,
+        explanation: `Because containers share the underlying host OS kernel, a Linux host can run containers from various Linux distributions (Ubuntu, Fedora, CentOS) but cannot run Windows containers, which require a Windows Server kernel.`
+      }
+    ];
+
+    /* Runtime state */
+    let appState = {
+      mode: `exam`,               // 'study' | 'exam'
+      questionOrder: QUESTIONS.map(function (q) { return q.id; }),
+      currentIndex: 0,
+      answers: {},                // { [questionId]: optionIndex }
+      flagged: {},                // { [questionId]: true }
+      submitted: false,
+      timeRemaining: EXAM_DURATION_SECONDS,
+      timerRunning: false,
+      navFilter: `all`,           // 'all' | 'unanswered' | 'flagged'
+      reviewFilter: `all`,        // 'all' | 'wrong' | 'flagged' | 'correct'
+      viewingReport: false
+    };
+
+    let timerInterval = null;
+    let ticksSinceLastSave = 0;
+
+    function getOrderedQuestions() {
+      const byId = {};
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        byId[QUESTIONS[i].id] = QUESTIONS[i];
+      }
+      return appState.questionOrder.map(function (id) { return byId[id]; }).filter(Boolean);
+    }
+
+    function getCurrentQuestion() {
+      const ordered = getOrderedQuestions();
+      return ordered[appState.currentIndex] || ordered[0];
+    }
+
+    function countAnswered() {
+      return Object.keys(appState.answers).length;
+    }
+
+    function countFlagged() {
+      return Object.keys(appState.flagged).filter(function (k) { return !!appState.flagged[k]; }).length;
+    }
+
+    function formatClock(totalSeconds) {
+      const safe = Math.max(0, Math.floor(totalSeconds));
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      const mStr = mins < 10 ? `0${mins}` : `${mins}`;
+      const sStr = secs < 10 ? `0${secs}` : `${secs}`;
+      return `${mStr}:${sStr}`;
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (err) {
+        // Ignore persistence errors silently in local preview
+      }
+    }
+
+    function showNotice(message, tone, actions) {
+      const strip = document.getElementById(`inline-notice`);
+      const msgEl = document.getElementById(`inline-notice-msg`);
+      const actEl = document.getElementById(`inline-notice-actions`);
+      if (!strip || !msgEl || !actEl) return;
+
+      strip.className = `notice-strip`;
+      if (tone === `warning`) strip.classList.add(`is-warning`);
+      else if (tone === `positive`) strip.classList.add(`is-positive`);
+      else if (tone === `error`) strip.classList.add(`is-error`);
+
+      msgEl.textContent = message;
+      actEl.innerHTML = ``;
+
+      if (Array.isArray(actions)) {
+        for (let i = 0; i < actions.length; i++) {
+          const act = actions[i];
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = act.className || `btn btn-secondary btn-compact`;
+          btn.textContent = act.label;
+          btn.onclick = act.onClick;
+          actEl.appendChild(btn);
+        }
+      }
+    }
+
+    function hideNotice() {
+      const strip = document.getElementById(`inline-notice`);
+      if (strip) strip.classList.add(`hidden`);
+    }
+
+    /* Timer controls */
+    function startTimerLoop() {
+      if (timerInterval !== null || appState.submitted) return;
+      appState.timerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(function () {
+        if (appState.timeRemaining > 0) {
+          appState.timeRemaining -= 1;
+          ticksSinceLastSave += 1;
+          updateTimerUI();
+          if (ticksSinceLastSave >= 15) {
+            ticksSinceLastSave = 0;
+            persistState();
+          }
+          if (appState.timeRemaining === 0) {
+            stopTimerLoop();
+            if (!appState.submitted) {
+              finalizeExam(true);
+            }
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimerLoop() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      appState.timerRunning = false;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (appState.submitted) return;
+      if (appState.timerRunning) {
+        stopTimerLoop();
+      } else {
+        startTimerLoop();
+      }
+      persistState();
+    }
+
+    function ensureTimerAutoStarted() {
+      if (!appState.submitted && !appState.timerRunning && appState.timeRemaining === EXAM_DURATION_SECONDS) {
+        startTimerLoop();
+      }
+    }
+
+    function updateTimerUI() {
+      const tile = document.getElementById(`timer-tile`);
+      const display = document.getElementById(`timer-display`);
+      const statusLabel = document.getElementById(`timer-status-label`);
+      const toggleBtn = document.getElementById(`btn-timer-toggle`);
+      if (!tile || !display || !statusLabel || !toggleBtn) return;
+
+      display.textContent = formatClock(appState.timeRemaining);
+      tile.classList.remove(`is-warning`, `is-danger`);
+
+      if (appState.submitted) {
+        statusLabel.textContent = `Completed`;
+        toggleBtn.textContent = `Stopped`;
+        toggleBtn.disabled = true;
+      } else {
+        toggleBtn.disabled = false;
+        if (appState.timeRemaining <= 120) {
+          tile.classList.add(`is-danger`);
+          statusLabel.textContent = appState.timerRunning ? `Critical (< 2m)` : `Paused (< 2m)`;
+        } else if (appState.timeRemaining <= 600) {
+          tile.classList.add(`is-warning`);
+          statusLabel.textContent = appState.timerRunning ? `Low Time` : `Paused`;
+        } else if (appState.timerRunning) {
+          statusLabel.textContent = `Running`;
+        } else if (appState.timeRemaining < EXAM_DURATION_SECONDS) {
+          statusLabel.textContent = `Paused`;
+        } else {
+          statusLabel.textContent = `Ready`;
+        }
+        toggleBtn.textContent = appState.timerRunning ? `Pause` : (appState.timeRemaining < EXAM_DURATION_SECONDS ? `Resume` : `Start`);
+      }
+    }
+
+    /* Mode Switching */
+    function requestModeChange(targetMode) {
+      if (appState.mode === targetMode) return;
+      const answeredCount = countAnswered();
+
+      if (appState.submitted || answeredCount === 0) {
+        applyModeChange(targetMode);
+        return;
+      }
+
+      if (appState.mode === `exam` && targetMode === `study`) {
+        showNotice(
+          `Switch to Study Mode? Your ${answeredCount} answered question(s) will immediately reveal correct answers and rationales.`,
+          `warning`,
+          [
+            {
+              label: `Confirm Switch`,
+              className: `btn btn-primary btn-compact`,
+              onClick: function () {
+                hideNotice();
+                applyModeChange(`study`);
+              }
+            },
+            {
+              label: `Cancel`,
+              className: `btn btn-ghost btn-compact`,
+              onClick: function () { hideNotice(); }
+            }
+          ]
+        );
+      } else {
+        applyModeChange(targetMode);
+      }
+    }
+
+    function applyModeChange(targetMode) {
+      appState.mode = targetMode;
+      renderAll();
+      persistState();
+    }
+
+    /* Question Interaction */
+    function selectOption(optionIdx) {
+      if (appState.submitted) return;
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      // In Study Mode, lock once answered so feedback stays accurate
+      if (appState.mode === `study` && appState.answers[q.id] !== undefined) {
+        return;
+      }
+
+      ensureTimerAutoStarted();
+      appState.answers[q.id] = optionIdx;
+      renderAll();
+      persistState();
+    }
+
+    function clearCurrentAnswer() {
+      if (appState.submitted || appState.mode === `study`) return;
+      const q = getCurrentQuestion();
+      if (!q) return;
+      if (appState.answers[q.id] !== undefined) {
+        delete appState.answers[q.id];
+        renderAll();
+        persistState();
+      }
+    }
+
+    function toggleFlagCurrent() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      if (appState.flagged[q.id]) {
+        delete appState.flagged[q.id];
+      } else {
+        appState.flagged[q.id] = true;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      appState.currentIndex = idx;
+      appState.viewingReport = false;
+      renderAll();
+      persistState();
+    }
+
+    function prevQuestion() {
+      if (appState.currentIndex > 0) {
+        goToQuestion(appState.currentIndex - 1);
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.currentIndex < QUESTIONS.length - 1) {
+        goToQuestion(appState.currentIndex + 1);
+      }
+    }
+
+    function setNavFilter(filter) {
+      appState.navFilter = filter;
+      renderNavigator();
+      persistState();
+    }
+
+    function setReviewFilter(filter) {
+      appState.reviewFilter = filter;
+      renderReviewList();
+      persistState();
+    }
+
+    /* Submission & Reset */
+    function requestSubmitExam() {
+      if (appState.submitted) {
+        appState.viewingReport = true;
+        renderAll();
+        persistState();
+        return;
+      }
+
+      const answered = countAnswered();
+      const remaining = QUESTIONS.length - answered;
+      if (remaining > 0) {
+        showNotice(
+          `You have ${remaining} unanswered question(s) out of ${QUESTIONS.length}. Unanswered questions count as incorrect. Submit anyway?`,
+          `warning`,
+          [
+            {
+              label: `Submit Exam Now`,
+              className: `btn btn-primary btn-compact`,
+              onClick: function () {
+                hideNotice();
+                finalizeExam(false);
+              }
+            },
+            {
+              label: `Continue Reviewing`,
+              className: `btn btn-ghost btn-compact`,
+              onClick: function () { hideNotice(); }
+            }
+          ]
+        );
+      } else {
+        finalizeExam(false);
+      }
+    }
+
+    function finalizeExam(expiredByTimer) {
+      stopTimerLoop();
+      appState.submitted = true;
+      appState.viewingReport = true;
+      if (expiredByTimer) {
+        showNotice(`Time expired (90:00). Your KCNA exam has been submitted and graded automatically.`, `error`, [
+          { label: `Dismiss`, className: `btn btn-ghost btn-compact`, onClick: hideNotice }
+        ]);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function returnToQuestions() {
+      appState.viewingReport = false;
+      renderAll();
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.dataset.origText = btn.textContent;
+        btn.textContent = `Confirm Reset?`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = btn.dataset.origText || `Reset`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = btn.dataset.origText || `Reset`;
+      resetExamState(false);
+    }
+
+    function handleShuffleClick(btn) {
+      if (!btn) return;
+      if (countAnswered() > 0 && !appState.submitted && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Shuffle?`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Shuffle Order`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Shuffle Order`;
+      resetExamState(true);
+    }
+
+    function resetExamState(shuffle) {
+      stopTimerLoop();
+      hideNotice();
+      const ids = QUESTIONS.map(function (q) { return q.id; });
+      if (shuffle) {
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = ids[i];
+          ids[i] = ids[j];
+          ids[j] = temp;
+        }
+      }
+      appState.questionOrder = ids;
+      appState.currentIndex = 0;
+      appState.answers = {};
+      appState.flagged = {};
+      appState.submitted = false;
+      appState.timeRemaining = EXAM_DURATION_SECONDS;
+      appState.timerRunning = false;
+      appState.navFilter = `all`;
+      appState.reviewFilter = `all`;
+      appState.viewingReport = false;
+      renderAll();
+      persistState();
+    }
+
+    /* Rendering */
+    function renderAll() {
+      renderModeButtons();
+      updateTimerUI();
+      renderMetrics();
+      renderSubmitButton();
+
+      const reportEl = document.getElementById(`report-section`);
+      const workspaceEl = document.getElementById(`workspace-section`);
+
+      if (appState.submitted && appState.viewingReport) {
+        if (reportEl) reportEl.classList.remove(`hidden`);
+        if (workspaceEl) workspaceEl.classList.add(`hidden`);
+        renderReport();
+      } else {
+        if (reportEl) reportEl.classList.add(`hidden`);
+        if (workspaceEl) workspaceEl.classList.remove(`hidden`);
+        renderCurrentQuestion();
+        renderNavigator();
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderModeButtons() {
+      const studyBtn = document.getElementById(`btn-mode-study`);
+      const examBtn = document.getElementById(`btn-mode-exam`);
+      if (studyBtn) {
+        studyBtn.classList.toggle(`is-active`, appState.mode === `study`);
+        studyBtn.setAttribute(`aria-checked`, appState.mode === `study` ? `true` : `false`);
+      }
+      if (examBtn) {
+        examBtn.classList.toggle(`is-active`, appState.mode === `exam`);
+        examBtn.setAttribute(`aria-checked`, appState.mode === `exam` ? `true` : `false`);
+      }
+    }
+
+    function renderMetrics() {
+      const ansEl = document.getElementById(`metric-answered`);
+      const flagEl = document.getElementById(`metric-flagged`);
+      const rightLabelEl = document.getElementById(`metric-right-label`);
+      const rightValEl = document.getElementById(`metric-right-value`);
+
+      const answered = countAnswered();
+      const flagged = countFlagged();
+
+      if (ansEl) ansEl.textContent = `${answered} / ${QUESTIONS.length}`;
+      if (flagEl) flagEl.textContent = `${flagged}`;
+
+      if (rightLabelEl && rightValEl) {
+        if (appState.mode === `study` || appState.submitted) {
+          rightLabelEl.textContent = `Accuracy`;
+          if (answered === 0) {
+            rightValEl.textContent = `—`;
+          } else {
+            const ordered = getOrderedQuestions();
+            let correctCount = 0;
+            for (let i = 0; i < ordered.length; i++) {
+              const q = ordered[i];
+              if (appState.answers[q.id] === q.answer) correctCount += 1;
+            }
+            const pct = Math.round((correctCount / (appState.submitted ? QUESTIONS.length : answered)) * 100);
+            rightValEl.textContent = `${pct}%`;
+          }
+        } else {
+          rightLabelEl.textContent = `Remaining`;
+          rightValEl.textContent = `${QUESTIONS.length - answered}`;
+        }
+      }
+    }
+
+    function renderSubmitButton() {
+      const btn = document.getElementById(`btn-submit-exam`);
+      if (!btn) return;
+      if (appState.submitted) {
+        btn.innerHTML = `<i data-lucide="bar-chart-2" class="icon-sm" aria-hidden="true"></i> ${appState.viewingReport ? `Viewing Report` : `View Score Report`}`;
+      } else {
+        btn.innerHTML = `<i data-lucide="check-square" class="icon-sm" aria-hidden="true"></i> Finish &amp; Grade`;
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      const numLabel = document.getElementById(`q-number-label`);
+      const domTag = document.getElementById(`q-domain-tag`);
+      const flagBtn = document.getElementById(`btn-flag-q`);
+      const flagText = document.getElementById(`btn-flag-text`);
+      const stemEl = document.getElementById(`q-stem`);
+      const codeEl = document.getElementById(`q-code`);
+      const optsEl = document.getElementById(`q-options`);
+      const fbEl = document.getElementById(`q-feedback`);
+      const fbHeadEl = document.getElementById(`q-feedback-head`);
+      const fbTextEl = document.getElementById(`q-feedback-text`);
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+      const clearBtn = document.getElementById(`btn-clear-q`);
+
+      const numPadded = appState.currentIndex + 1 < 10 ? `0${appState.currentIndex + 1}` : `${appState.currentIndex + 1}`;
+      if (numLabel) numLabel.textContent = `Question ${numPadded} of ${QUESTIONS.length}`;
+
+      const domInfo = DOMAINS[q.domain];
+      if (domTag && domInfo) domTag.textContent = `${domInfo.name} · ${domInfo.weight}`;
+
+      const isFlagged = !!appState.flagged[q.id];
+      if (flagBtn) {
+        flagBtn.classList.toggle(`is-flagged`, isFlagged);
+        flagBtn.setAttribute(`aria-pressed`, isFlagged ? `true` : `false`);
+      }
+      if (flagText) flagText.textContent = isFlagged ? `Flagged` : `Flag for Review`;
+
+      if (stemEl) stemEl.textContent = q.stem;
+
+      if (codeEl) {
+        if (q.code) {
+          codeEl.textContent = q.code;
+          codeEl.classList.remove(`hidden`);
+        } else {
+          codeEl.textContent = ``;
+          codeEl.classList.add(`hidden`);
+        }
+      }
+
+      const selectedIdx = appState.answers[q.id];
+      const hasAnswered = selectedIdx !== undefined;
+      const revealAnswer = appState.submitted || (appState.mode === `study` && hasAnswered);
+
+      if (optsEl) {
+        optsEl.innerHTML = ``;
+        const letters = [`A`, `B`, `C`, `D`];
+        for (let i = 0; i < q.options.length; i++) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.setAttribute(`role`, `radio`);
+          btn.setAttribute(`aria-checked`, selectedIdx === i ? `true` : `false`);
+
+          let statusText = ``;
+          if (revealAnswer) {
+            btn.disabled = true;
+            if (i === q.answer) {
+              btn.classList.add(`is-correct`);
+              statusText = selectedIdx === i ? `Your Answer · Correct` : `Correct Answer`;
+            } else if (selectedIdx === i) {
+              btn.classList.add(`is-wrong`);
+              statusText = `Your Answer · Incorrect`;
+            }
+          } else if (selectedIdx === i) {
+            btn.classList.add(`is-selected`);
+            statusText = `Selected`;
+          }
+
+          btn.onclick = (function (idx) {
+            return function () { selectOption(idx); };
+          })(i);
+
+          const letterSpan = document.createElement(`span`);
+          letterSpan.className = `option-letter`;
+          letterSpan.textContent = letters[i];
+
+          const textSpan = document.createElement(`span`);
+          textSpan.className = `option-text`;
+          textSpan.textContent = q.options[i];
+
+          const statusSpan = document.createElement(`span`);
+          statusSpan.className = `option-status`;
+          statusSpan.textContent = statusText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          btn.appendChild(statusSpan);
+          optsEl.appendChild(btn);
+        }
+      }
+
+      if (fbEl && fbHeadEl && fbTextEl) {
+        if (revealAnswer) {
+          fbEl.classList.remove(`hidden`, `is-correct`, `is-wrong`);
+          const isCorrect = selectedIdx === q.answer;
+          if (hasAnswered && isCorrect) {
+            fbEl.classList.add(`is-correct`);
+            fbHeadEl.textContent = `Correct`;
+          } else if (hasAnswered) {
+            fbEl.classList.add(`is-wrong`);
+            fbHeadEl.textContent = `Incorrect — Correct Option: ${[`A`, `B`, `C`, `D`][q.answer]}`;
+          } else {
+            fbEl.classList.add(`is-wrong`);
+            fbHeadEl.textContent = `Unanswered — Correct Option: ${[`A`, `B`, `C`, `D`][q.answer]}`;
+          }
+          fbTextEl.textContent = q.explanation;
+        } else {
+          fbEl.classList.add(`hidden`);
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.currentIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.currentIndex >= QUESTIONS.length - 1;
+      if (clearBtn) {
+        clearBtn.disabled = appState.submitted || appState.mode === `study` || !hasAnswered;
+      }
+    }
+
+    function renderNavigator() {
+      const matrix = document.getElementById(`q-matrix`);
+      if (!matrix) return;
+      matrix.innerHTML = ``;
+
+      const filterBtns = document.querySelectorAll(`[data-nav-filter]`);
+      for (let f = 0; f < filterBtns.length; f++) {
+        const fb = filterBtns[f];
+        fb.classList.toggle(`is-active`, fb.getAttribute(`data-nav-filter`) === appState.navFilter);
+      }
+
+      const ordered = getOrderedQuestions();
+      let visibleCount = 0;
+
+      for (let i = 0; i < ordered.length; i++) {
+        const q = ordered[i];
+        const answered = appState.answers[q.id] !== undefined;
+        const flagged = !!appState.flagged[q.id];
+
+        if (appState.navFilter === `unanswered` && answered) continue;
+        if (appState.navFilter === `flagged` && !flagged) continue;
+
+        visibleCount += 1;
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `q-node`;
+        btn.textContent = `${i + 1}`;
+        btn.setAttribute(`aria-label`, `Question ${i + 1}${flagged ? `, flagged` : ``}${answered ? `, answered` : `, unanswered`}`);
+
+        if (i === appState.currentIndex) btn.classList.add(`is-current`);
+        if (flagged) btn.classList.add(`is-flagged`);
+
+        const reveal = appState.submitted || (appState.mode === `study` && answered);
+        if (reveal) {
+          if (appState.answers[q.id] === q.answer) btn.classList.add(`is-correct`);
+          else if (answered || appState.submitted) btn.classList.add(`is-wrong`);
+        } else if (answered) {
+          btn.classList.add(`is-answered`);
+        }
+
+        btn.onclick = (function (idx) {
+          return function () { goToQuestion(idx); };
+        })(i);
+        matrix.appendChild(btn);
+      }
+
+      if (visibleCount === 0) {
+        const empty = document.createElement(`p`);
+        empty.className = `label`;
+        empty.style.gridColumn = `1 / -1`;
+        empty.textContent = appState.navFilter === `flagged` ? `No flagged questions yet.` : `All 60 questions answered.`;
+        matrix.appendChild(empty);
+      }
+    }
+
+    function computeScoreSummary() {
+      const ordered = getOrderedQuestions();
+      let totalCorrect = 0;
+      let totalSkipped = 0;
+      const domainStats = {
+        fundamentals: { correct: 0, total: 0 },
+        orchestration: { correct: 0, total: 0 },
+        delivery: { correct: 0, total: 0 },
+        architecture: { correct: 0, total: 0 }
+      };
+
+      for (let i = 0; i < ordered.length; i++) {
+        const q = ordered[i];
+        const ans = appState.answers[q.id];
+        domainStats[q.domain].total += 1;
+        if (ans === undefined) {
+          totalSkipped += 1;
+        } else if (ans === q.answer) {
+          totalCorrect += 1;
+          domainStats[q.domain].correct += 1;
+        }
+      }
+
+      const pct = (totalCorrect / ordered.length) * 100;
+      const passed = pct >= PASSING_PERCENTAGE;
+      return {
+        totalCorrect: totalCorrect,
+        totalQuestions: ordered.length,
+        totalSkipped: totalSkipped,
+        pct: pct,
+        passed: passed,
+        domainStats: domainStats
+      };
+    }
+
+    function renderReport() {
+      const summary = computeScoreSummary();
+      const verdictTile = document.getElementById(`verdict-tile`);
+      const verdictEl = document.getElementById(`report-verdict`);
+      const verdictDetailEl = document.getElementById(`report-verdict-detail`);
+      const scoreEl = document.getElementById(`report-score`);
+      const pctEl = document.getElementById(`report-pct`);
+      const timeEl = document.getElementById(`report-time`);
+      const modeLabelEl = document.getElementById(`report-mode-label`);
+      const skippedEl = document.getElementById(`report-skipped`);
+
+      if (verdictTile) {
+        verdictTile.classList.remove(`is-pass`, `is-fail`);
+        verdictTile.classList.add(summary.passed ? `is-pass` : `is-fail`);
+      }
+      if (verdictEl) verdictEl.textContent = summary.passed ? `PASSED` : `NOT PASSED`;
+      if (verdictDetailEl) {
+        verdictDetailEl.textContent = summary.passed
+          ? `Meets or exceeds 75% (45 / 60) KCNA threshold`
+          : `Requires 45 / 60 (75%) to pass (${45 - summary.totalCorrect} more needed)`;
+      }
+      if (scoreEl) scoreEl.textContent = `${summary.totalCorrect} / ${summary.totalQuestions}`;
+      if (pctEl) pctEl.textContent = `${summary.pct.toFixed(1)}% overall accuracy`;
+
+      const elapsed = EXAM_DURATION_SECONDS - appState.timeRemaining;
+      if (timeEl) timeEl.textContent = formatClock(elapsed);
+      if (modeLabelEl) modeLabelEl.textContent = appState.mode === `study` ? `Study Mode` : `Exam Simulation`;
+      if (skippedEl) skippedEl.textContent = `${summary.totalSkipped} / ${countFlagged()}`;
+
+      /* Domain bars */
+      const barList = document.getElementById(`domain-bar-list`);
+      if (barList) {
+        barList.innerHTML = ``;
+        const domainKeys = [`fundamentals`, `orchestration`, `delivery`, `architecture`];
+        for (let i = 0; i < domainKeys.length; i++) {
+          const key = domainKeys[i];
+          const info = DOMAINS[key];
+          const stat = summary.domainStats[key];
+          const dPct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+
+          const row = document.createElement(`div`);
+          row.className = `domain-bar-row`;
+
+          const labelWrap = document.createElement(`div`);
+          labelWrap.innerHTML = `<strong>${info.name}</strong> <span class="label">${info.weight} weight · ${stat.total} Qs</span>`;
+
+          const track = document.createElement(`div`);
+          track.className = `domain-bar-track`;
+          const fill = document.createElement(`div`);
+          fill.className = `domain-bar-fill ${dPct >= 75 ? `is-pass` : `is-fail`}`;
+          fill.style.width = `${dPct}%`;
+          const marker = document.createElement(`div`);
+          marker.className = `pass-threshold-marker`;
+          marker.title = `75% passing benchmark`;
+          track.appendChild(fill);
+          track.appendChild(marker);
+
+          const num = document.createElement(`div`);
+          num.className = `num-cell`;
+          num.textContent = `${stat.correct}/${stat.total} (${dPct}%)`;
+
+          row.appendChild(labelWrap);
+          row.appendChild(track);
+          row.appendChild(num);
+          barList.appendChild(row);
+        }
+      }
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const list = document.getElementById(`review-list`);
+      const countLabel = document.getElementById(`review-count-label`);
+      if (!list) return;
+      list.innerHTML = ``;
+
+      const filterBtns = document.querySelectorAll(`[data-review-filter]`);
+      for (let f = 0; f < filterBtns.length; f++) {
+        const fb = filterBtns[f];
+        fb.classList.toggle(`is-active`, fb.getAttribute(`data-review-filter`) === appState.reviewFilter);
+      }
+
+      const ordered = getOrderedQuestions();
+      const letters = [`A`, `B`, `C`, `D`];
+      let shown = 0;
+
+      for (let i = 0; i < ordered.length; i++) {
+        const q = ordered[i];
+        const ans = appState.answers[q.id];
+        const isCorrect = ans === q.answer;
+        const isFlagged = !!appState.flagged[q.id];
+
+        if (appState.reviewFilter === `wrong` && isCorrect) continue;
+        if (appState.reviewFilter === `correct` && !isCorrect) continue;
+        if (appState.reviewFilter === `flagged` && !isFlagged) continue;
+
+        shown += 1;
+        const item = document.createElement(`article`);
+        item.className = `review-item`;
+
+        const head = document.createElement(`div`);
+        head.className = `review-item-head`;
+
+        const leftMeta = document.createElement(`div`);
+        leftMeta.className = `question-meta`;
+        const qNum = document.createElement(`span`);
+        qNum.className = `label`;
+        qNum.textContent = `Q${i + 1} · ${DOMAINS[q.domain].name}${isFlagged ? ` · FLAGGED` : ``}`;
+        leftMeta.appendChild(qNum);
+
+        const pill = document.createElement(`span`);
+        pill.className = `status-pill ${ans === undefined ? `is-skipped` : (isCorrect ? `is-correct` : `is-wrong`)}`;
+        pill.textContent = ans === undefined ? `Unanswered` : (isCorrect ? `Correct` : `Incorrect`);
+
+        head.appendChild(leftMeta);
+        head.appendChild(pill);
+
+        const stem = document.createElement(`p`);
+        stem.className = `explanation-body`;
+        stem.style.fontWeight = `600`;
+        stem.textContent = q.stem;
+
+        const answersLine = document.createElement(`p`);
+        answersLine.className = `explanation-body`;
+        const userAnsText = ans !== undefined ? `${letters[ans]}. ${q.options[ans]}` : `No option selected`;
+        const correctAnsText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+        answersLine.innerHTML = `<strong>Your answer:</strong> ${escapeHtml(userAnsText)}<br><strong>Correct answer:</strong> ${escapeHtml(correctAnsText)}`;
+
+        const exp = document.createElement(`p`);
+        exp.className = `explanation-body`;
+        exp.style.color = `var(--on-surface-variant)`;
+        exp.textContent = q.explanation;
+
+        item.appendChild(head);
+        item.appendChild(stem);
+        if (q.code) {
+          const pre = document.createElement(`pre`);
+          pre.className = `code-snippet`;
+          pre.textContent = q.code;
+          item.appendChild(pre);
+        }
+        item.appendChild(answersLine);
+        item.appendChild(exp);
+        list.appendChild(item);
+      }
+
+      if (countLabel) countLabel.textContent = `Showing ${shown} of ${ordered.length} questions`;
+
+      if (shown === 0) {
+        const empty = document.createElement(`p`);
+        empty.className = `explanation-body`;
+        empty.textContent = `No questions match the selected filter.`;
+        list.appendChild(empty);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function exportReportCsv() {
+      const ordered = getOrderedQuestions();
+      const letters = [`A`, `B`, `C`, `D`];
+      const rows = [`"Number","Domain","Status","Selected","Correct","Flagged","Question"`];
+      for (let i = 0; i < ordered.length; i++) {
+        const q = ordered[i];
+        const ans = appState.answers[q.id];
+        const status = ans === undefined ? `Unanswered` : (ans === q.answer ? `Correct` : `Incorrect`);
+        const sel = ans !== undefined ? `${letters[ans]}: ${q.options[ans]}` : `None`;
+        const cor = `${letters[q.answer]}: ${q.options[q.answer]}`;
+        const flg = appState.flagged[q.id] ? `Yes` : `No`;
+        rows.push([
+          i + 1,
+          `"${DOMAINS[q.domain].name}"`,
+          `"${status}"`,
+          `"${sel.replace(/"/g, `""`)}"`,
+          `"${cor.replace(/"/g, `""`)}"`,
+          `"${flg}"`,
+          `"${q.stem.replace(/"/g, `""`)}"`
+        ].join(`,`));
+      }
+
+      const csv = rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `kcna-practice-exam-results.csv`
+        });
+      } else {
+        showNotice(`CSV export ready (${ordered.length} rows). Download requires host runtime API.`, `positive`, [
+          { label: `Dismiss`, className: `btn btn-ghost btn-compact`, onClick: hideNotice }
+        ]);
+      }
+    }
+
+    /* Keyboard navigation */
+    document.addEventListener(`keydown`, function (e) {
+      if (appState.submitted && appState.viewingReport) return;
+      const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : ``;
+      if (tag === `input` || tag === `textarea` || tag === `select`) return;
+
+      if (e.key === `ArrowRight`) {
+        e.preventDefault();
+        nextQuestion();
+      } else if (e.key === `ArrowLeft`) {
+        e.preventDefault();
+        prevQuestion();
+      } else if (e.key === `f` || e.key === `F`) {
+        e.preventDefault();
+        toggleFlagCurrent();
+      } else if (e.key === `1` || e.key === `2` || e.key === `3` || e.key === `4`) {
+        e.preventDefault();
+        selectOption(Number(e.key) - 1);
+      }
+    });
+
+    /* Initialization */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.mode === `study` || saved.mode === `exam`) appState.mode = saved.mode;
+            if (Array.isArray(saved.questionOrder) && saved.questionOrder.length === QUESTIONS.length) {
+              appState.questionOrder = saved.questionOrder;
+            }
+            if (typeof saved.currentIndex === `number` && saved.currentIndex >= 0 && saved.currentIndex < QUESTIONS.length) {
+              appState.currentIndex = saved.currentIndex;
+            }
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (saved.flagged && typeof saved.flagged === `object`) appState.flagged = saved.flagged;
+            if (typeof saved.submitted === `boolean`) appState.submitted = saved.submitted;
+            if (typeof saved.timeRemaining === `number` && saved.timeRemaining >= 0) {
+              appState.timeRemaining = saved.timeRemaining;
+            }
+            if (saved.navFilter) appState.navFilter = saved.navFilter;
+            if (saved.reviewFilter) appState.reviewFilter = saved.reviewFilter;
+            if (typeof saved.viewingReport === `boolean`) appState.viewingReport = saved.viewingReport;
+            if (saved.timerRunning && !appState.submitted && appState.timeRemaining > 0) {
+              startTimerLoop();
+            }
+          }
+        } catch (err) {
+          // Proceed with fresh default state
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

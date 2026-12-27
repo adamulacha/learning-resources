@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>KCSA Exam Dossier: Complete Kubernetes &amp; Cloud Native Security Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-strong: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e4f0ea;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-5: #4c5c78;
+      --data-context: #c4bfb2;
+
+      /* Code surface */
+      --code-bg: #1e2227;
+      --code-fg: #f1efe8;
+      --code-muted: #9ea4ad;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-border-strong: 1px solid var(--border-strong);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    ul, ol {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    li + li { margin-top: var(--space-xs); }
+
+    code {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+    }
+
+    pre {
+      margin: 0;
+      padding: var(--space-md);
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: var(--rounded-lg);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      max-width: 34ch;
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.22;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 66ch;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .tag--slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag--positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag--error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover {
+      background: var(--secondary);
+    }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border-strong);
+    }
+    .btn--secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn--accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn--accent:hover {
+      background: var(--warning);
+    }
+    .btn--danger {
+      background: var(--error-soft);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Section spacing */
+    .chapter {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-md);
+    }
+    .chapter-intro {
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Hero KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin-top: var(--space-xs);
+    }
+
+    /* Asymmetric 2-Column Grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid--reversed {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Domain Navigation & Chart Panel */
+    .chart-wrap {
+      position: relative;
+      min-height: 280px;
+      width: 100%;
+    }
+    .domain-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .domain-nav-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .domain-nav-item:hover {
+      background: var(--surface-container);
+    }
+    .domain-nav-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .domain-nav-weight {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 0.75rem var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    tbody td {
+      padding: 0.75rem var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    /* Interactive Segmented Selectors & Inspectors */
+    .explorer-shell {
+      container-type: inline-size;
+    }
+    .selector-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .sel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--card-border-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .sel-btn:hover {
+      background: var(--surface-container);
+    }
+    .sel-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .sel-btn[aria-pressed="true"] .sel-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .sel-badge {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    @container (max-width: 680px) {
+      .inspector-grid { grid-template-columns: 1fr; }
+    }
+
+    .detail-block + .detail-block {
+      margin-top: var(--space-md);
+    }
+    .detail-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* 4Cs Visual Concentric Stack */
+    .four-cs-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .c-layer-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border-strong);
+      border-left: 5px solid var(--secondary);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .c-layer-btn:hover { background: var(--surface-container); }
+    .c-layer-btn[aria-pressed="true"] {
+      background: var(--secondary-soft);
+      border-left-color: var(--primary-container);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+    .c-layer-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+    }
+    .c-layer-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Breach Timeline Stepper */
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .step-dot-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 0.65rem;
+      border-radius: var(--rounded);
+      border: var(--card-border-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .step-dot-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Filterable Decoder */
+    .filter-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: 0.5rem var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--card-border-strong);
+      border-radius: var(--rounded);
+    }
+    .field-select {
+      padding-right: 2.25rem;
+    }
+
+    /* Mastery Checklist & Quiz */
+    .checklist-domain {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .checklist-domain:first-child {
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item:hover { background: var(--surface-container); }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0 0;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-card {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .quiz-card:first-child {
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not([disabled]) {
+      background: var(--surface-container);
+    }
+    .quiz-opt--correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt--wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-rationale {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      font-size: 0.9rem;
+    }
+
+    .inline-status {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    /* Collapsible details */
+    details.inline-drawer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.inline-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+    }
+    details.inline-drawer summary::-webkit-details-marker { display: none; }
+    details.inline-drawer[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-grid, .split-grid--reversed { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: var(--space-md) var(--space-md) var(--space-2xl); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .filter-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- OPENING DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">KCSA Exam Dossier</span>
+          <span class="dossier-meta">Kubernetes &amp; Cloud Native Security Associate · 6 Official Domains</span>
+        </div>
+        <span class="dossier-meta" id="header-readiness-meta">Readiness: 0% Checked</span>
+      </div>
+
+      <h1 class="title">Kubernetes &amp; Cloud Native Security Associate: Complete Exam Reference</h1>
+      <p class="standfirst">
+        Every foundational principle, control-plane flag, admission controller, threat matrix, platform engine, and compliance benchmark tested on the KCSA exam—structured by official domain weight with interactive inspectors and an exam-weighted readiness check.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="kpi-label">Exam Format</div>
+          <div class="value">90 min</div>
+          <div class="kpi-desc">Online, proctored, multiple-choice pre-professional exam; no prerequisites required.</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">Eligibility &amp; Retakes</div>
+          <div class="value">2 attempts</div>
+          <div class="kpi-desc">12 months to schedule (1 retake included); certification remains valid for 2 years.</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">Highest-Weight Core</div>
+          <div class="value">44%</div>
+          <div class="kpi-desc">Cluster Component Security (22%) and Security Fundamentals (22%) dominate scoring.</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">Core Exam Premise</div>
+          <div class="value">Opt-In</div>
+          <div class="kpi-desc">Kubernetes is not secure by default: NetworkPolicy, PSA, encryption at rest, and audit logs must be enabled.</div>
+        </div>
+      </div>
+
+      <!-- Domain Weighting Chart & Jump Index -->
+      <div class="split-grid">
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Official KCSA Domain Weightings</span>
+            <span class="dossier-meta">100% Total</span>
+          </div>
+          <p class="kpi-desc" style="margin-bottom: var(--space-md);">
+            Domains 02 and 03 account for nearly half the exam, while Domains 04 and 05 add another 32%. Study time should mirror these proportions.
+          </p>
+          <div class="chart-wrap">
+            <canvas id="domainWeightChart" aria-label="Bar chart of the six KCSA exam domain weightings"></canvas>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Syllabus Navigation</span>
+            <span class="dossier-meta">Jump to Domain</span>
+          </div>
+          <nav class="domain-nav-list" aria-label="Exam domains">
+            <a class="domain-nav-item" href="#domain-1">
+              <span class="index-num">01</span>
+              <span class="domain-nav-title">Overview of Cloud Native Security</span>
+              <span class="domain-nav-weight">14%</span>
+            </a>
+            <a class="domain-nav-item" href="#domain-2">
+              <span class="index-num">02</span>
+              <span class="domain-nav-title">Kubernetes Cluster Component Security</span>
+              <span class="domain-nav-weight">22%</span>
+            </a>
+            <a class="domain-nav-item" href="#domain-3">
+              <span class="index-num">03</span>
+              <span class="domain-nav-title">Kubernetes Security Fundamentals</span>
+              <span class="domain-nav-weight">22%</span>
+            </a>
+            <a class="domain-nav-item" href="#domain-4">
+              <span class="index-num">04</span>
+              <span class="domain-nav-title">Kubernetes Threat Model</span>
+              <span class="domain-nav-weight">16%</span>
+            </a>
+            <a class="domain-nav-item" href="#domain-5">
+              <span class="index-num">05</span>
+              <span class="domain-nav-title">Platform Security</span>
+              <span class="domain-nav-weight">16%</span>
+            </a>
+            <a class="domain-nav-item" href="#domain-6">
+              <span class="index-num">06</span>
+              <span class="domain-nav-title">Compliance &amp; Security Frameworks</span>
+              <span class="domain-nav-weight">10%</span>
+            </a>
+            <a class="domain-nav-item" href="#exam-lab">
+              <span class="index-num">LAB</span>
+              <span class="domain-nav-title">Terminology Decoder &amp; Readiness Check</span>
+              <span class="domain-nav-weight">12 Qs</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         DOMAIN 01: OVERVIEW OF CLOUD NATIVE SECURITY (14%)
+         ================================================================ -->
+    <section id="domain-1" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Domain 01 · 14%</span>
+          <span class="dossier-meta">4Cs · Shared Responsibility · Supply Chain · App Code</span>
+        </div>
+        <span class="index-num">01</span>
+      </div>
+      <div class="chapter-intro">
+        <h2 class="section-title">Defense in depth starts outside the pod: the 4Cs and shared responsibility</h2>
+        <p class="standfirst">
+          Cloud native security is concentric: a vulnerability at an outer layer undermines every hardening measure inside it. No single control suffices; teams combine layered defenses across Cloud, Cluster, Container, and Code.
+        </p>
+      </div>
+
+      <!-- Interactive 4Cs Explorer -->
+      <div class="figure-card explorer-shell" style="margin-bottom: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <span class="sub-heading">Interactive 4Cs Concentric Layer Explorer</span>
+          <span class="dossier-meta">Select a layer to inspect vectors &amp; controls</span>
+        </div>
+        <div class="split-grid">
+          <div class="four-cs-stack" role="group" aria-label="4Cs of Cloud Native Security">
+            <button type="button" class="c-layer-btn" data-c-layer="cloud" aria-pressed="true" onclick="select4CLayer('cloud')">
+              <div>
+                <div class="c-layer-name">1. Cloud Layer</div>
+                <div class="c-layer-sub">VPCs, firewalls, IAM, metadata endpoint, provider WAF &amp; SIEM</div>
+              </div>
+              <span class="tag">Outermost</span>
+            </button>
+            <button type="button" class="c-layer-btn" data-c-layer="cluster" aria-pressed="false" onclick="select4CLayer('cluster')">
+              <div>
+                <div class="c-layer-name">2. Cluster Layer</div>
+                <div class="c-layer-sub">Control plane, etcd, API server, RBAC, NetworkPolicy, quotas</div>
+              </div>
+              <span class="tag tag--slate">Orchestration</span>
+            </button>
+            <button type="button" class="c-layer-btn" data-c-layer="container" aria-pressed="false" onclick="select4CLayer('container')">
+              <div>
+                <div class="c-layer-name">3. Container Layer</div>
+                <div class="c-layer-sub">Base images, CVE scanning, signing, non-root, seccomp, PSA</div>
+              </div>
+              <span class="tag tag--slate">Workload</span>
+            </button>
+            <button type="button" class="c-layer-btn" data-c-layer="code" aria-pressed="false" onclick="select4CLayer('code')">
+              <div>
+                <div class="c-layer-name">4. Code Layer</div>
+                <div class="c-layer-sub">Secure coding, SAST/SCA, dependency lockfiles, secrets &amp; mTLS</div>
+              </div>
+              <span class="tag tag--positive">Innermost</span>
+            </button>
+          </div>
+
+          <div id="four-c-detail" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Shared Responsibility + CIA Triad -->
+      <div class="split-grid" style="margin-bottom: var(--space-lg);">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cloud Capability</th>
+                <th>AWS</th>
+                <th>Azure</th>
+                <th>GCP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Threat Detection (SIEM/SOAR)</strong></td>
+                <td>Amazon GuardDuty (ML threat detection)</td>
+                <td>Azure Sentinel (SIEM + SOAR playbooks)</td>
+                <td>Security Command Center (SCC)</td>
+              </tr>
+              <tr>
+                <td><strong>Web Application Firewall (WAF)</strong></td>
+                <td>AWS WAF (CloudFront &amp; ALB rules)</td>
+                <td>Azure WAF (App Gateway, OWASP rules)</td>
+                <td>Google Cloud Armor (DDoS &amp; geo control)</td>
+              </tr>
+              <tr>
+                <td><strong>Managed Kubernetes Hardening</strong></td>
+                <td>EKS + Bottlerocket OS, <code>kube-bench</code>, IRSA</td>
+                <td>AKS + Azure Policy &amp; image scanning</td>
+                <td>GKE Private Clusters, Anthos OPA, Binary Auth</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="aside-box">
+          <div class="detail-label">Shared Responsibility &amp; CIA Triad</div>
+          <p style="font-size: 0.9375rem;">
+            <strong>Security <em>of</em> the cloud vs <em>in</em> the cloud:</strong> Managed Kubernetes (EKS, AKS, GKE) shifts control-plane patching to the provider, but <strong>workload configuration, RBAC, NetworkPolicies, Secrets, and container images remain your responsibility</strong>. Watch for the cloud metadata IP <code>169.254.169.254</code>—a prime credential-theft target for pods with <code>hostNetwork</code> or unrestricted egress.
+          </p>
+          <ul style="font-size: 0.9rem; margin-top: var(--space-sm);">
+            <li><strong>Confidentiality:</strong> TLS in transit, etcd/PV encryption at rest, RBAC, Secrets.</li>
+            <li><strong>Integrity:</strong> Cosign image signatures, checksums, admission validation, read-only rootfs.</li>
+            <li><strong>Availability:</strong> ResourceQuotas, LimitRanges, PodDisruptionBudgets, etcd snapshots.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Artifact Repositories & Application Code Security -->
+      <div class="card-grid">
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Artifact Repositories &amp; Image Hygiene</span>
+            <span class="tag">Supply Chain</span>
+          </div>
+          <p style="font-size: 0.9375rem;">
+            Never rely on the mutable <code>:latest</code> tag in production—pin immutable digests or semantic versions on minimal official bases (Alpine, Ubuntu, distroless). Scan images in CI with <strong>Trivy</strong> or <strong>Clair</strong> and enforce cryptographic signatures.
+          </p>
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Registry</th>
+                  <th>Access Control</th>
+                  <th>Scanning &amp; Signing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Docker Hub</td>
+                  <td>Basic</td>
+                  <td>No native scanning / signing</td>
+                </tr>
+                <tr>
+                  <td>Nexus Repository</td>
+                  <td>Fine-grained</td>
+                  <td>Via add-on / limited signing</td>
+                </tr>
+                <tr>
+                  <td>GitHub Packages</td>
+                  <td>Fine-grained</td>
+                  <td>Scanning + signing supported</td>
+                </tr>
+                <tr>
+                  <td>JFrog Artifactory</td>
+                  <td>Fine-grained</td>
+                  <td>Continuous scanning + digital signatures</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Workload &amp; Application Code Hardening</span>
+            <span class="tag tag--slate">SAST · SCA · ASM</span>
+          </div>
+          <ul style="font-size: 0.9375rem;">
+            <li><strong>SQL Injection Prevention:</strong> Replace string concatenation with parameterized queries / prepared statements, input allowlisting, least-privilege DB users, and WAF rules.</li>
+            <li><strong>SAST (Static Analysis):</strong> Tools like <strong>SonarQube</strong>, Veracode, and Codacy scan source code on every PR for unsafe queries, insecure deserialization, and hardcoded secrets.</li>
+            <li><strong>SCA (Dependency Scanning):</strong> <strong>Snyk</strong>, <strong>OWASP Dependency-Check</strong>, and <strong>Dependency-Track</strong> match third-party packages and lockfiles against NVD CVEs.</li>
+            <li><strong>Runtime-Only Exploits (Log4Shell):</strong> JNDI lookup payloads (<code>${jndi:ldap://...}</code>) showed why static checks alone miss runtime exploits—pair patching with behavioral runtime tools like <strong>Sysdig</strong> and <strong>Falco</strong> to spot anomalous outbound sockets or unexpected syscalls.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         DOMAIN 02: KUBERNETES CLUSTER COMPONENT SECURITY (22%)
+         ================================================================ -->
+    <section id="domain-2" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Domain 02 · 22%</span>
+          <span class="dossier-meta">Control Plane · Worker Nodes · PKI · Storage · kubeconfig</span>
+        </div>
+        <span class="index-num">02</span>
+      </div>
+      <div class="chapter-intro">
+        <h2 class="section-title">Securing every control-plane hub, worker daemon, and certificate boundary</h2>
+        <p class="standfirst">
+          Control-plane components communicate over TLS and store cluster state in etcd. A single misconfigured port—such as kubelet read-only port 10255 or an unencrypted etcd volume—exposes the entire cluster.
+        </p>
+      </div>
+
+      <!-- Interactive Cluster Component Inspector -->
+      <div class="figure-card explorer-shell" style="margin-bottom: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="sub-heading">Interactive Cluster Component &amp; Hardening Inspector</span>
+          <span class="dossier-meta">Select any component</span>
+        </div>
+        <div class="detail-label" style="margin-top: var(--space-xs);">Control Plane</div>
+        <div class="selector-strip" role="group" aria-label="Control plane components">
+          <button type="button" class="sel-btn" data-comp="apiserver" aria-pressed="true" onclick="selectComponent('apiserver')">
+            kube-apiserver <span class="sel-badge">:6443</span>
+          </button>
+          <button type="button" class="sel-btn" data-comp="etcd" aria-pressed="false" onclick="selectComponent('etcd')">
+            etcd <span class="sel-badge">:2379</span>
+          </button>
+          <button type="button" class="sel-btn" data-comp="controller" aria-pressed="false" onclick="selectComponent('controller')">
+            controller-manager <span class="sel-badge">CA Signer</span>
+          </button>
+          <button type="button" class="sel-btn" data-comp="scheduler" aria-pressed="false" onclick="selectComponent('scheduler')">
+            kube-scheduler <span class="sel-badge">Placement</span>
+          </button>
+          <button type="button" class="sel-btn" data-comp="ccm" aria-pressed="false" onclick="selectComponent('ccm')">
+            cloud-controller <span class="sel-badge">Cloud API</span>
+          </button>
+        </div>
+
+        <div class="detail-label">Worker Node, Networking, Storage &amp; PKI</div>
+        <div class="selector-strip" role="group" aria-label="Node and infrastructure components">
+          <button type="button" class="sel-btn" data-comp="kubelet" aria-pressed="false" onclick="selectComponent('kubelet')">
+            kubelet <span class="sel-badge">:10250 / :10255</span>
+          </button>
+          <button type="button" class="sel-btn" data-comp="kubeproxy" aria-pressed="false" onclick="selectComponent('kubeproxy')">
+            kube-proxy <span class="sel-badge">iptables</span>
+          </button>
+          <button type="button" class="sel-btn" data-comp="runtime" aria-pressed="false" onclick="selectComponent('runtime')">
+            containerd / CRI-O <span class="sel-badge">OCI</span>
+          </button>
+          <button type="button" class="sel-btn" data-comp="cni" aria-pressed="false" onclick="selectComponent('cni')">
+            CNI &amp; CoreDNS <span class="sel-badge">Mesh / Calico</span>
+          </button>
+          <button type="button" class="sel-btn" data-comp="storage" aria-pressed="false" onclick="selectComponent('storage')">
+            Storage &amp; CSI <span class="sel-badge">PV / PVC</span>
+          </button>
+          <button type="button" class="sel-btn" data-comp="pki" aria-pressed="false" onclick="selectComponent('pki')">
+            PKI &amp; Static Pods <span class="sel-badge">/etc/kubernetes/pki</span>
+          </button>
+        </div>
+
+        <div id="component-detail" class="inspector-grid" aria-live="polite"></div>
+      </div>
+
+      <!-- Client Security: kubeconfig + kubectl proxy vs port-forward -->
+      <div class="split-grid">
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Client Security &amp; kubeconfig Anatomy</span>
+            <span class="dossier-meta">~/.kube/config</span>
+          </div>
+          <p style="font-size: 0.9375rem;">
+            A <code>kubeconfig</code> file holds three top-level sections—<code>clusters</code> (server URL + CA), <code>users</code> (client cert/key or token), and <code>contexts</code> (user + cluster + optional default <code>namespace</code>). Treat it like a root password: an exposed admin kubeconfig grants full cluster control, and <code>kubectl config view</code> can display embedded base64 <code>*-data</code> keys.
+          </p>
+          <pre><code>apiVersion: v1
+kind: Config
+clusters:
+- name: prod
+  cluster:
+    server: https://api.example.com:6443
+    certificate-authority: prod-ca.crt
+users:
+- name: prod-user
+  user:
+    client-certificate: prod.crt
+    client-key: prod.key
+contexts:
+- name: prod-user@prod
+  context:
+    cluster: prod
+    user: prod-user
+    namespace: finance
+current-context: prod-user@prod</code></pre>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Safe Remote Access: Proxy vs Port-Forward</span>
+            <span class="dossier-meta">Loopback Only</span>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">kubectl proxy (API Server &amp; ClusterIP Services)</div>
+            <p style="font-size: 0.9rem;">
+              Starts an authenticated local HTTP proxy on <code>127.0.0.1:8001</code> using your <code>kubeconfig</code> TLS certs. Ideal for browsing API paths or internal ClusterIP services without exposing NodePorts.
+            </p>
+            <pre><code>kubectl proxy
+# Reach internal ClusterIP service locally:
+# 127.0.0.1:8001/api/v1/namespaces/default/services/nginx/proxy/</code></pre>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">kubectl port-forward (Direct Pod / Service Tunnel)</div>
+            <p style="font-size: 0.9rem;">
+              Maps a local port directly to a Pod or Service port over the API server tunnel for debugging without public ingress exposure.
+            </p>
+            <pre><code>kubectl port-forward service/nginx 28080:80</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         DOMAIN 03: KUBERNETES SECURITY FUNDAMENTALS (22%)
+         ================================================================ -->
+    <section id="domain-3" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Domain 03 · 22%</span>
+          <span class="dossier-meta">PSS/PSA · AuthN/AuthZ · RBAC · Secrets · Isolation · Audit · NetworkPolicy</span>
+        </div>
+        <span class="index-num">03</span>
+      </div>
+      <div class="chapter-intro">
+        <h2 class="section-title">Enforcing identity, least privilege, and pod hardening at admission</h2>
+        <p class="standfirst">
+          Every API request passes through Authentication, Authorization, and Admission Control before reaching etcd. Mastering RBAC scoping, Pod Security Admission profiles, Secrets storage, and default-deny NetworkPolicies covers the largest single share of exam scenarios.
+        </p>
+      </div>
+
+      <!-- Interactive PSS / PSA Profile Explorer -->
+      <div class="figure-card explorer-shell" style="margin-bottom: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="sub-heading">Pod Security Standards (PSS) &amp; Pod Security Admission (PSA)</span>
+          <span class="dossier-meta">Replaced PSP in v1.25 (KEP 2579)</span>
+        </div>
+        <p style="font-size: 0.9375rem; margin-bottom: var(--space-md);">
+          Unlike legacy Pod Security Policies (cluster-wide, RBAC <code>use</code> overhead, mutating, removed in v1.25), <strong>PSA</strong> is a built-in namespace-scoped admission controller configured with namespace labels combining a <strong>Mode</strong> (<code>enforce</code> rejects, <code>audit</code> logs, <code>warn</code> alerts user) and a <strong>Profile</strong>:
+        </p>
+        <div class="selector-strip" role="group" aria-label="Pod Security Standard profiles">
+          <button type="button" class="sel-btn" data-pss="privileged" aria-pressed="false" onclick="selectPSS('privileged')">
+            Privileged <span class="sel-badge">Unrestricted</span>
+          </button>
+          <button type="button" class="sel-btn" data-pss="baseline" aria-pressed="true" onclick="selectPSS('baseline')">
+            Baseline <span class="sel-badge">Minimal Hardening</span>
+          </button>
+          <button type="button" class="sel-btn" data-pss="restricted" aria-pressed="false" onclick="selectPSS('restricted')">
+            Restricted <span class="sel-badge">Strictest Best Practice</span>
+          </button>
+        </div>
+        <div id="pss-detail" class="inspector-grid" aria-live="polite"></div>
+      </div>
+
+      <!-- AuthN, AuthZ & Admission Pipeline -->
+      <div class="split-grid" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Authentication &amp; Authorization Order</span>
+            <span class="dossier-meta">--authorization-mode=Node,RBAC,Webhook</span>
+          </div>
+          <p style="font-size: 0.9375rem;">
+            <strong>Authentication (Who are you?)</strong> runs first: X.509 client certificates, ServiceAccount bearer tokens (only identity managed internally by K8s), OIDC/LDAP/Webhook token auth, and deprecated static CSV files (<code>--basic-auth-file</code>, <code>--token-auth-file</code>).
+          </p>
+          <p style="font-size: 0.9375rem;">
+            <strong>Authorization (What can you do?)</strong> evaluates modules in strict left-to-right order and stops at the first allow or deny. If omitted, K8s defaults to <code>AlwaysAllow</code>!
+          </p>
+          <div class="table-wrap" style="margin-top: var(--space-sm);">
+            <table>
+              <thead>
+                <tr>
+                  <th>AuthZ Mode</th>
+                  <th>Scope &amp; Exam Fact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Node</code></td>
+                  <td>Authorizes kubelets (<code>system:node:&lt;name&gt;</code> in <code>system:nodes</code>) only for pods/secrets on their own node.</td>
+                </tr>
+                <tr>
+                  <td><code>ABAC</code></td>
+                  <td>Static JSON attribute policies; requires API server restart on change (avoid in production).</td>
+                </tr>
+                <tr>
+                  <td><code>RBAC</code></td>
+                  <td>Dynamic Roles/ClusterRoles &amp; Bindings; recommended production standard.</td>
+                </tr>
+                <tr>
+                  <td><code>Webhook</code></td>
+                  <td>Forwards SubjectAccessReview to an external HTTP engine (e.g., OPA).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">RBAC Scoping &amp; Verification Commands</span>
+            <span class="dossier-meta">Least Privilege</span>
+          </div>
+          <ul style="font-size: 0.9375rem;">
+            <li><strong><code>Role</code> + <code>RoleBinding</code>:</strong> Strictly namespaced permissions.</li>
+            <li><strong><code>ClusterRole</code> + <code>ClusterRoleBinding</code>:</strong> Cluster-wide resources (nodes, PVs) or all namespaces.</li>
+            <li><strong><code>ClusterRole</code> + <code>RoleBinding</code>:</strong> Grants a reusable cluster role inside <em>one specific namespace</em>.</li>
+            <li><strong>Aggregated ClusterRoles:</strong> Uses <code>aggregationRule</code> label selectors to compose built-in <code>admin</code>/<code>edit</code>/<code>view</code> roles.</li>
+            <li><strong>Instance Restriction:</strong> Use <code>resourceNames: ["blue", "orange"]</code> to limit verbs to named objects.</li>
+          </ul>
+          <pre style="margin-top: var(--space-md);"><code># Verify permissions without switching kubeconfig context
+kubectl auth can-i create deployments --as dev-user -n blue
+kubectl auth reconcile -f rbac.yaml</code></pre>
+        </div>
+      </div>
+
+      <!-- Admission Control, Secrets, Isolation, Audit & NetworkPolicy -->
+      <div class="card-grid">
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Secrets &amp; Admission Pipeline</span>
+            <span class="tag">Mutating → Validating</span>
+          </div>
+          <p style="font-size: 0.9rem;">
+            <strong>Admission Order:</strong> AuthN → AuthZ → <strong>Mutating</strong> (<code>ServiceAccount</code>, <code>DefaultStorageClass</code>, <code>AlwaysPullImages</code>) → <strong>Validating</strong> (<code>PodSecurity</code>, <code>NodeRestriction</code>, <code>LimitRanger</code>, <code>ResourceQuota</code>). Webhooks declare <code>failurePolicy: Fail</code> vs <code>Ignore</code>.
+          </p>
+          <p style="font-size: 0.9rem;">
+            <strong>Secrets Truths:</strong> Base64 is encoding, not encryption. Types: <code>Opaque</code>, <code>kubernetes.io/tls</code>, <code>kubernetes.io/dockerconfigjson</code>, <code>kubernetes.io/service-account-token</code>. Mount Secrets as <strong>tmpfs-backed volumes</strong> (RAM only) rather than env vars (which leak in crash dumps &amp; <code>/proc</code>). Use Vault, External Secrets Operator, or Sealed Secrets for stronger protection.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Kernel Isolation &amp; Resource Controls</span>
+            <span class="tag tag--slate">Namespaces · cgroups</span>
+          </div>
+          <ul style="font-size: 0.9rem;">
+            <li><strong>Linux Namespaces:</strong> Isolate PID, network, mount, UTS, IPC, user, and cgroup views per container.</li>
+            <li><strong>cgroups + K8s Quotas:</strong> Set <code>requests</code> (scheduler placement) and <code>limits</code> (kubelet/OOM enforcement). Use <code>LimitRange</code> for namespace defaults/min/max and <code>ResourceQuota</code> to cap total namespace CPU, memory, and object counts.</li>
+            <li><strong>Availability Control:</strong> <code>PodDisruptionBudget</code> (PDB) protects minimum pods during voluntary node drains.</li>
+            <li><strong>Security Context:</strong> <code>runAsNonRoot: true</code>, <code>allowPrivilegeEscalation: false</code>, <code>readOnlyRootFilesystem: true</code>, <code>capabilities.drop: ["ALL"]</code>, <code>seccompProfile.type: RuntimeDefault</code>.</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">NetworkPolicy &amp; Audit Logging</span>
+            <span class="tag tag--positive">Default Deny</span>
+          </div>
+          <p style="font-size: 0.9rem;">
+            Kubernetes uses a <strong>flat network</strong>: every pod can reach every other pod unless a NetworkPolicy applies (requires Calico/Cilium; Flannel ignores it). Apply a namespace <code>deny-all</code> baseline, then allow selectively via <code>podSelector</code>, <code>namespaceSelector</code>, and <code>ipBlock</code>:
+          </p>
+          <pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress: []</code></pre>
+          <p style="font-size: 0.85rem; margin-top: var(--space-sm); color: var(--on-surface-variant);">
+            <strong>Audit Policy Levels:</strong> <code>None</code>, <code>Metadata</code>, <code>Request</code>, <code>RequestResponse</code> — records who triggered every API call.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         DOMAIN 04: KUBERNETES THREAT MODEL (16%)
+         ================================================================ -->
+    <section id="domain-4" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Domain 04 · 16%</span>
+          <span class="dossier-meta">Trust Boundaries · STRIDE · MITRE ATT&amp;CK · Breach Chain</span>
+        </div>
+        <span class="index-num">04</span>
+      </div>
+      <div class="chapter-intro">
+        <h2 class="section-title">How attackers chain a single exposed port into full cluster takeover</h2>
+        <p class="standfirst">
+          Understanding Kubernetes trust boundaries—Cluster, Node, Namespace/Pod, and Container—reveals why flat networking and privileged pods let an attacker pivot from black-box reconnaissance to database tampering.
+        </p>
+      </div>
+
+      <!-- Interactive 7-Step Breach Walkthrough -->
+      <div class="figure-card explorer-shell" style="margin-bottom: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="sub-heading">Anatomy of a Breach: The 7-Step Election Cluster Compromise</span>
+          <span class="dossier-meta">Step-by-step MITRE &amp; 4Cs Trace</span>
+        </div>
+
+        <div class="step-controls">
+          <div class="step-dots" role="group" aria-label="Attack chain steps">
+            <button type="button" class="step-dot-btn" data-step="0" aria-pressed="true" onclick="selectAttackStep(0)">01 DNS</button>
+            <button type="button" class="step-dot-btn" data-step="1" aria-pressed="false" onclick="selectAttackStep(1)">02 Scan</button>
+            <button type="button" class="step-dot-btn" data-step="2" aria-pressed="false" onclick="selectAttackStep(2)">03 Enum</button>
+            <button type="button" class="step-dot-btn" data-step="3" aria-pressed="false" onclick="selectAttackStep(3)">04 Escape</button>
+            <button type="button" class="step-dot-btn" data-step="4" aria-pressed="false" onclick="selectAttackStep(4)">05 Dashboard</button>
+            <button type="button" class="step-dot-btn" data-step="5" aria-pressed="false" onclick="selectAttackStep(5)">06 Creds</button>
+            <button type="button" class="step-dot-btn" data-step="6" aria-pressed="false" onclick="selectAttackStep(6)">07 Tamper</button>
+          </div>
+          <div style="display: flex; gap: var(--space-xs);">
+            <button type="button" class="btn btn--secondary" id="prev-step-btn" onclick="stepAttack(-1)">Prev</button>
+            <button type="button" class="btn btn--primary" id="next-step-btn" onclick="stepAttack(1)">Next Step</button>
+          </div>
+        </div>
+
+        <div id="attack-step-detail" class="inspector-grid" aria-live="polite"></div>
+      </div>
+
+      <!-- STRIDE + Trust Boundaries & Risk Formula -->
+      <div class="split-grid--reversed split-grid">
+        <div class="aside-box">
+          <div class="detail-label">Risk Formula &amp; Trust Boundaries</div>
+          <p style="font-size: 0.9375rem;">
+            <strong>Risk = Likelihood × Impact</strong> of a <em>Threat</em> exploiting a <em>Vulnerability</em>.
+          </p>
+          <ul style="font-size: 0.9rem; margin-top: var(--space-sm);">
+            <li><strong>Cluster Boundary:</strong> Separate clusters for dev, staging, and prod provide the strongest isolation.</li>
+            <li><strong>Node Boundary:</strong> Harden kubelet, restrict SSH, enforce host firewalls so a node breach stays contained.</li>
+            <li><strong>Persistence Vectors:</strong> Backdoor static pods in <code>/etc/kubernetes/manifests/</code>, CronJobs, rogue RBAC bindings, or malicious mutating admission webhooks that inject sidecars into every new pod.</li>
+            <li><strong>Lateral Movement:</strong> Flat pod networking, reused ServiceAccount tokens across namespaces, pivoting between node kubelets.</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>STRIDE Category</th>
+                <th>Kubernetes Threat Example</th>
+                <th>Primary Mitigation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>S</strong>poofing</td>
+                <td>Impersonating a ServiceAccount or stolen kubeconfig identity</td>
+                <td>X.509 mTLS, short-lived projected tokens, OIDC</td>
+              </tr>
+              <tr>
+                <td><strong>T</strong>ampering</td>
+                <td>Altering container images in transit or modifying etcd records</td>
+                <td>Cosign image signing, Admission control, etcd TLS</td>
+              </tr>
+              <tr>
+                <td><strong>R</strong>epudiation</td>
+                <td>Malicious pod deletion with no record of who executed it</td>
+                <td>API server Audit Logging + centralized log shipping</td>
+              </tr>
+              <tr>
+                <td><strong>I</strong>nformation Disclosure</td>
+                <td>Reading Secrets via broad RBAC or unencrypted etcd disk</td>
+                <td>Least-privilege RBAC, <code>EncryptionConfiguration</code></td>
+              </tr>
+              <tr>
+                <td><strong>D</strong>enial of Service</td>
+                <td>Fork bomb / CPU-memory exhaustion starving co-located pods</td>
+                <td><code>ResourceQuota</code>, <code>LimitRange</code>, container limits</td>
+              </tr>
+              <tr>
+                <td><strong>E</strong>levation of Privilege</td>
+                <td>Container breakout via <code>--privileged</code> or RBAC <code>escalate</code>/<code>bind</code></td>
+                <td>PSA Restricted, non-root, seccomp, strict RBAC</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="inline-drawer">
+        <summary>
+          <span>MITRE ATT&amp;CK / Microsoft Kubernetes Threat Matrix Tactics Reference</span>
+          <span class="tag tag--slate">10 Tactics</span>
+        </summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tactic</th>
+                <th>Kubernetes Technique Examples</th>
+                <th>Key Mitigation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Initial Access</strong></td>
+                <td>Using cloud credentials, exposed API server/Dashboard, compromised container image, kubeconfig leak</td>
+                <td>MFA, API IP allowlists, private clusters, image scanning</td>
+              </tr>
+              <tr>
+                <td><strong>Execution</strong></td>
+                <td><code>kubectl exec</code> into pod, new malicious container, sidecar injection</td>
+                <td>Restrict <code>pods/exec</code> RBAC, PSA, runtime monitoring</td>
+              </tr>
+              <tr>
+                <td><strong>Persistence</strong></td>
+                <td>Static pods, CronJobs, malicious admission webhooks, backdoor DaemonSets</td>
+                <td>Monitor <code>/etc/kubernetes/manifests</code>, audit webhook creation</td>
+              </tr>
+              <tr>
+                <td><strong>Privilege Escalation</strong></td>
+                <td>Privileged container, <code>hostPath</code> mount, kernel exploit (Dirty COW), RBAC abuse</td>
+                <td>PSA Restricted, drop capabilities, seccomp, patch nodes</td>
+              </tr>
+              <tr>
+                <td><strong>Defense Evasion</strong></td>
+                <td>Clearing container logs, masquerading pod names in <code>kube-system</code></td>
+                <td>Immutable remote log shipping, Falco alerts</td>
+              </tr>
+              <tr>
+                <td><strong>Credential Access</strong></td>
+                <td>Reading pod ServiceAccount tokens, Secrets in env vars, cloud metadata <code>169.254.169.254</code></td>
+                <td><code>automountServiceAccountToken: false</code>, egress NetworkPolicy</td>
+              </tr>
+              <tr>
+                <td><strong>Discovery &amp; Lateral Movement</strong></td>
+                <td>Scanning flat pod network, querying API server, mounted <code>docker.sock</code></td>
+                <td>Default-deny NetworkPolicy, least-privilege RBAC, no host sockets</td>
+              </tr>
+              <tr>
+                <td><strong>Impact</strong></td>
+                <td>Data destruction, SQL vote tampering, cryptojacking resource DoS</td>
+                <td>ResourceQuotas, read-only rootfs, etcd &amp; PV backups</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================================================================
+         DOMAIN 05: PLATFORM SECURITY (16%)
+         ================================================================ -->
+    <section id="domain-5" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Domain 05 · 16%</span>
+          <span class="dossier-meta">Supply Chain · Policy-as-Code · Service Mesh · Falco · GitOps · Multi-Tenancy</span>
+        </div>
+        <span class="index-num">05</span>
+      </div>
+      <div class="chapter-intro">
+        <h2 class="section-title">Extending native Kubernetes with policy engines, meshes, and runtime detection</h2>
+        <p class="standfirst">
+          Platform security bridges built-in Kubernetes primitives with the CNCF ecosystem: verifying artifact provenance before admission, enforcing mTLS between microservices, and catching kernel-level anomalies at runtime.
+        </p>
+      </div>
+
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Supply Chain Trust Stack</span>
+            <span class="tag">Build → Admit</span>
+          </div>
+          <ul style="font-size: 0.9375rem;">
+            <li><strong>SBOM:</strong> Software Bill of Materials listing every package and transitive dependency inside an image.</li>
+            <li><strong>Trivy:</strong> Scans images, filesystems, and IaC manifests for CVEs and misconfigurations.</li>
+            <li><strong>Cosign / Sigstore:</strong> Signs and verifies container digests (supports keyless OIDC signing) at admission time.</li>
+            <li><strong>in-toto &amp; TUF:</strong> <em>in-toto</em> attests each CI/CD build step; <em>TUF</em> (The Update Framework) protects signing keys against compromise.</li>
+            <li><strong>SLSA:</strong> Supply-chain Levels for Software Artifacts (0–3/4) measuring build provenance integrity.</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Policy-as-Code: OPA Gatekeeper vs Kyverno</span>
+            <span class="tag tag--slate">Dynamic Admission</span>
+          </div>
+          <p style="font-size: 0.9375rem;">
+            Both enforce custom policies beyond PSA via Validating/Mutating webhooks:
+          </p>
+          <ul style="font-size: 0.9375rem;">
+            <li><strong>OPA / Gatekeeper:</strong> Uses the <strong>Rego</strong> policy language inside <code>ConstraintTemplate</code> objects paired with <code>Constraint</code> CRDs. General-purpose across Kubernetes, Terraform, and APIs.</li>
+            <li><strong>Kyverno:</strong> Kubernetes-native; policies are written directly in standard <strong>YAML</strong> (<code>ClusterPolicy</code> / <code>Policy</code>) without learning a separate query language, and can validate, mutate, and generate resources.</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Service Mesh Security (Istio &amp; Linkerd)</span>
+            <span class="tag tag--positive">mTLS &amp; L7 AuthZ</span>
+          </div>
+          <p style="font-size: 0.9375rem;">
+            Uses sidecar proxies (or sidecar-less <strong>ambient mode</strong>) to encrypt and authenticate pod-to-pod traffic without changing app code. In Istio, <code>istiod</code> acts as the mesh CA (separate from the cluster K8s CA).
+          </p>
+          <ul style="font-size: 0.9rem;">
+            <li><code>PeerAuthentication</code>: Enforces service-to-service <strong>mTLS</strong> (<code>STRICT</code> vs <code>PERMISSIVE</code>).</li>
+            <li><code>RequestAuthentication</code>: Validates end-user <strong>JWT</strong> tokens.</li>
+            <li><code>AuthorizationPolicy</code>: L7 allow/deny traffic rules (HTTP methods, paths, identities).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Observability &amp; Runtime Security (Falco)</span>
+            <span class="dossier-meta">Detective vs Preventive</span>
+          </div>
+          <p style="font-size: 0.9375rem;">
+            Observability rests on three pillars: <strong>Logs</strong> (API audit logs, Fluentd/ELK), <strong>Metrics</strong> (Prometheus &amp; Grafana for CPU/network spikes), and <strong>Traces</strong> (distributed service latency/call paths).
+          </p>
+          <p style="font-size: 0.9375rem;">
+            <strong>Falco</strong> monitors Linux kernel syscalls via <strong>eBPF</strong> or kernel modules. Crucially for the exam, Falco is <strong>detective by default</strong>—it alerts on suspicious runtime behavior (interactive shell spawned in container, reading <code>/etc/shadow</code>, unexpected outbound connections), while companion tools like Falco Talon/sidekick add automated response.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">GitOps Blast Radius &amp; Multi-Tenancy</span>
+            <span class="dossier-meta">Soft vs Hard Isolation</span>
+          </div>
+          <ul style="font-size: 0.9375rem;">
+            <li><strong>GitOps Security (Argo CD / Flux):</strong> Because GitOps controllers reconcile cluster state with broad cluster permissions, compromising the Git repository or CI pipeline effectively compromises the cluster. Enforce signed commits, branch protection, and scoped controller RBAC.</li>
+            <li><strong>Soft Multi-Tenancy:</strong> Namespaces + RBAC + NetworkPolicies + ResourceQuotas on a shared host kernel. Not a hard security boundary against a kernel exploit.</li>
+            <li><strong>Hard Multi-Tenancy:</strong> Dedicated clusters per tenant, or kernel-sandboxing runtimes like <strong>gVisor</strong> or <strong>Kata Containers</strong> (microVMs).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         DOMAIN 06: COMPLIANCE AND SECURITY FRAMEWORKS (10%)
+         ================================================================ -->
+    <section id="domain-6" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Domain 06 · 10%</span>
+          <span class="dossier-meta">CIS Benchmark · NIST SP 800-190 · SLSA · Regulatory vs Organizational</span>
+        </div>
+        <span class="index-num">06</span>
+      </div>
+      <div class="chapter-intro">
+        <h2 class="section-title">Mapping technical Kubernetes controls to compliance benchmarks and audits</h2>
+        <p class="standfirst">
+          Compliance frameworks do not replace technical controls—they structure them and demand verifiable, logged evidence that controls actually operate as designed.
+        </p>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: var(--space-lg);">
+        <table>
+          <thead>
+            <tr>
+              <th>Framework / Standard</th>
+              <th>Primary Scope</th>
+              <th>Kubernetes &amp; Tooling Alignment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CIS Kubernetes Benchmark</strong></td>
+              <td>Prescriptive hardening checks for control plane, etcd, worker nodes, and policies</td>
+              <td>Automated auditing via <strong><code>kube-bench</code></strong>; tests flags, file permissions (<code>600</code>/<code>644</code>), and TLS settings.</td>
+            </tr>
+            <tr>
+              <td><strong>NIST SP 800-190</strong></td>
+              <td>Application Container Security Guide (images, registries, orchestrator, containers, host OS)</td>
+              <td>Primary NIST reference for container security; pairs with <strong>NIST CSF</strong> (Identify, Protect, Detect, Respond, Recover).</td>
+            </tr>
+            <tr>
+              <td><strong>SLSA</strong></td>
+              <td>Supply-chain Levels for Software Artifacts (levels 0–3/4)</td>
+              <td>Verifiable build provenance, tamper-resistant CI pipelines, signed artifacts (Cosign / in-toto).</td>
+            </tr>
+            <tr>
+              <td><strong>GDPR / HIPAA / PCI DSS / SOC 2 / ISO 27001</strong></td>
+              <td>EU personal data (GDPR), healthcare PHI (HIPAA), payment cards (PCI DSS), trust/ISMS (SOC 2, ISO)</td>
+              <td>Satisfied via encryption at rest &amp; in transit, RBAC least privilege, NetworkPolicies, and API audit trails.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-grid">
+        <div class="aside-box">
+          <div class="detail-label">Regulatory Compliance vs Organizational Policy</div>
+          <p style="font-size: 0.9375rem;">
+            Expect exam questions distinguishing external mandates from internal standards: <strong>Regulatory compliance</strong> consists of externally imposed laws or industry rules (GDPR, HIPAA, PCI DSS), whereas <strong>organizational policy</strong> consists of internal engineering and security standards authored by your organization (e.g., "all images must come from our private registry" enforced via Kyverno or OPA Gatekeeper).
+          </p>
+        </div>
+        <div class="aside-box">
+          <div class="detail-label">Auditability &amp; Demonstrable Evidence</div>
+          <p style="font-size: 0.9375rem;">
+            Having RBAC or encryption is insufficient for an audit unless you can prove it. Combine <strong>API Server Audit Logs</strong> (who performed what action), periodic RBAC access reviews (<code>kubectl auth can-i</code>, <code>kubectl-who-can</code>, <code>rbac-tool</code>), and automated CIS scans (<code>kube-bench</code>) to produce continuous compliance evidence.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CROSS-CUTTING EXAM LAB: TERMINOLOGY DECODER, CHECKLIST & QUIZ
+         ================================================================ -->
+    <section id="exam-lab" class="chapter">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Exam Lab</span>
+          <span class="dossier-meta">Keyword Decoder · Persistent Mastery Checklist · 12-Question Diagnostic</span>
+        </div>
+        <span class="index-num">LAB</span>
+      </div>
+      <div class="chapter-intro">
+        <h2 class="section-title">Exam-day terminology triggers and readiness diagnostics</h2>
+        <p class="standfirst">
+          Many KCSA questions hinge on distinguishing built-in Kubernetes objects from CNCF ecosystem tools, and preventive admission controls from detective runtime monitors. Filter the decoder below, check off your mastery topics, and test yourself with the weighted mock exam.
+        </p>
+      </div>
+
+      <!-- 1. Filterable Exam Trigger Decoder -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="sub-heading">Exam Keyword &amp; Control Decoder</span>
+          <span class="dossier-meta" id="decoder-count">Showing 16 triggers</span>
+        </div>
+
+        <div class="filter-row">
+          <div class="field-group">
+            <label class="field-label" for="decoder-search">Search exam phrase, flag, or tool</label>
+            <input type="text" id="decoder-search" class="field-input" placeholder="Try: syscall, 10255, etcd, Falco, Rego, base64..." oninput="renderDecoder()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="decoder-cat">Filter by distinction</label>
+            <select id="decoder-cat" class="field-select" onchange="renderDecoder()">
+              <option value="all">All Exam Distinctions</option>
+              <option value="preventive-detective">Preventive vs Detective</option>
+              <option value="native-cncf">Built-in K8s vs CNCF Add-on</option>
+              <option value="flags-paths">Critical Flags, Ports &amp; Paths</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>If the Exam Prompt Asks About…</th>
+                <th>Correct Control / Answer</th>
+                <th>Classification</th>
+              </tr>
+            </thead>
+            <tbody id="decoder-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. Mastery Checklist + Weighted 12-Question Practice Exam -->
+      <div class="split-grid">
+        <!-- Checklist -->
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">Domain Mastery Checklist</span>
+            <span class="dossier-meta" id="checklist-score-label">0 / 18 Mastered</span>
+          </div>
+          <p class="kpi-desc" style="margin-bottom: var(--space-sm);">
+            Track your revision across all six domains. Your progress saves automatically between sessions.
+          </p>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="checklist-progress-bar"></div>
+          </div>
+          <div id="checklist-container"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); align-items: center;">
+            <button type="button" class="btn btn--secondary" onclick="exportStudyReport()">Export Readiness Report</button>
+            <button type="button" class="btn btn--secondary" id="reset-progress-btn" onclick="resetAllProgress(this)">Reset All Progress</button>
+            <span class="inline-status" id="export-status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- 12-Question Weighted Mock Exam -->
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="sub-heading">12-Question Weighted Diagnostic</span>
+            <span class="dossier-meta" id="quiz-score-label">0 / 12 Answered</span>
+          </div>
+          <p class="kpi-desc" style="margin-bottom: var(--space-md);">
+            Proportioned to the official KCSA blueprint (2 D1 · 3 D2 · 3 D3 · 2 D4 · 1 D5 · 1 D6). Select an option for immediate feedback and rationale.
+          </p>
+          <div id="quiz-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <p>
+        <strong>Source Attribution:</strong> Synthesized from the KodeKloud KCSA Course Notes (Course Introduction, The Attack, 4Cs of Cloud Native Security, Cloud Provider Security, Infrastructure Security, Kubernetes Isolation Techniques, Artifact Repository &amp; Image Security, Application Code Security, API Server, Securing Controller Manager &amp; Scheduler, Kubelet, Container Runtime, Kube-Proxy, Pod Security, Securing Etcd, Container Networking, Kubectl Proxy &amp; Port-Forward, Kubeconfig, Storage, PSS/PSA, AuthN/AuthZ, RBAC, Secrets, Namespaces, Resource Requirements, Threat Modeling, TLS, and Compliance Frameworks), the Linux Foundation KCSA Domains &amp; Competencies overview, and KCSA Study Summary notes.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================================================================
+       DATA DEFINITIONS (backtick template literals for safe strings)
+       ================================================================ */
+    const FOUR_CS_DATA = {
+      cloud: {
+        title: `1. Cloud Layer — Infrastructure & Provider Controls`,
+        badge: `Outermost Boundary`,
+        focus: `Protects the physical or virtual infrastructure hosting the cluster (public cloud VPCs, private data centers, or bare-metal servers).`,
+        vectors: [
+          `Unrestricted SSH (22), Kubernetes API (6443), or Docker API (2375) ports exposed to the public internet`,
+          `Overly permissive node IAM roles and publicly readable object storage buckets`,
+          `Shared IP hosting multiple apps (one compromised app exposes co-located workloads)`,
+          `Pod access to the cloud metadata endpoint (169.254.169.254) stealing IAM credentials`
+        ],
+        mitigations: [
+          `Enforce VPC segmentation, security groups, firewalls, and private API endpoints or VPN/bastion hosts`,
+          `Apply least-privilege IAM roles and audit permissions monthly`,
+          `Enable provider SIEM/SOAR (GuardDuty, Azure Sentinel, GCP SCC) and WAFs (AWS WAF, Azure WAF, Cloud Armor)`
+        ]
+      },
+      cluster: {
+        title: `2. Cluster Layer — Control Plane, APIs & Isolation`,
+        badge: `Orchestration Core`,
+        focus: `Secures the Kubernetes control plane, etcd datastore, worker kubelets, and multi-tenant cluster boundaries.`,
+        vectors: [
+          `Unauthenticated Docker remote API (2375) or public Kubernetes Dashboard (e.g., NodePort 30080)`,
+          `Default AlwaysAllow authorization or overly broad ClusterRoleBindings`,
+          `Unencrypted etcd data on disk or missing TLS between control-plane components`,
+          `Flat cluster networking allowing unrestricted pod-to-pod lateral movement`
+        ],
+        mitigations: [
+          `Lock down kube-apiserver with TLS, OIDC/client certs, RBAC, and Audit Logging`,
+          `Encrypt etcd at rest (EncryptionConfiguration) and in transit (mutual TLS)`,
+          `Segment workloads using Namespaces, NetworkPolicies, ResourceQuotas, and Pod Security Admission`
+        ]
+      },
+      container: {
+        title: `3. Container Layer — Images, Runtimes & Privileges`,
+        badge: `Workload Sandbox`,
+        focus: `Ensures only trusted, minimal images run with least-privilege kernel capabilities and strict runtime sandboxing.`,
+        vectors: [
+          `Pulling untrusted or mutable :latest images containing unpatched CVEs`,
+          `Running containers as root (UID 0) or with privileged: true / dangerous capabilities (CAP_SYS_BOOT)`,
+          `Mounting hostPath volumes or /var/run/docker.sock to escape to the host`,
+          `Kernel & runtime exploits such as Dirty COW (CVE-2016-5195) or runc breakouts`
+        ],
+        mitigations: [
+          `Standardize on minimal official/distroless bases; scan with Trivy/Clair and sign with Cosign`,
+          `Enforce Pod Security Admission (Baseline/Restricted) and securityContext (runAsNonRoot, readOnlyRootFilesystem)`,
+          `Drop unnecessary capabilities, attach seccomp/AppArmor/SELinux profiles, and migrate from Docker to containerd/CRI-O`
+        ]
+      },
+      code: {
+        title: `4. Code Layer — Application Logic, Dependencies & Secrets`,
+        badge: `Innermost Layer`,
+        focus: `Eliminates software flaws, vulnerable third-party libraries, and hardcoded credentials before and during execution.`,
+        vectors: [
+          `SQL injection via string concatenation and missing input sanitization`,
+          `Vulnerable open-source dependencies and runtime lookup flaws like Log4Shell (JNDI)`,
+          `Hardcoded database passwords in source code, ConfigMaps, or plaintext pod env vars`,
+          `Unencrypted service-to-service traffic inside the cluster`
+        ],
+        mitigations: [
+          `Use parameterized SQL queries, SAST (SonarQube) in CI, and SCA (Snyk, OWASP Dependency-Check) with lockfiles`,
+          `Store credentials in Kubernetes Secrets (mounted via tmpfs) or HashiCorp Vault / External Secrets Operator`,
+          `Enforce mTLS via a Service Mesh and detect runtime anomalies with Sysdig or Falco`
+        ]
+      }
+    };
+
+    const COMPONENTS_DATA = {
+      apiserver: {
+        name: `kube-apiserver`,
+        port: `Port 6443 (HTTPS) · Central Hub`,
+        role: `Single enforcement point for Authentication, Authorization, Admission Control, and Audit Logging. All kubectl, controller, and kubelet API requests pass through it.`,
+        risks: `Allowing anonymous access, defaulting to AlwaysAllow authorization, missing admission plugins, or leaving plaintext insecure ports open.`,
+        flags: `--anonymous-auth=false
+--authorization-mode=Node,RBAC
+--enable-admission-plugins=NodeRestriction,PodSecurity
+--encryption-provider-config=/etc/kubernetes/encryption-config.yaml
+--audit-policy-file=/etc/kubernetes/audit-policy.yaml
+--tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+--tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+--client-ca-file=/etc/kubernetes/pki/ca.crt`,
+        note: `Never omit --authorization-mode (defaults to AlwaysAllow). Keep --insecure-port disabled/removed.`
+      },
+      etcd: {
+        name: `etcd`,
+        port: `Port 2379 (Client) · Port 2380 (Peer)`,
+        role: `Cluster's single source of truth storing all API objects, configuration state, and Secrets. By default, Secrets are written unencrypted (base64 only) to disk.`,
+        risks: `Direct unauthenticated etcd reads expose every Secret in the cluster. Never back up etcd with raw file copies—always use etcdctl snapshot.`,
+        flags: `# Encrypt Secrets at rest in EncryptionConfiguration:
+# resources: [secrets] -> providers: [{aescbc: keys}, {identity: {}}]
+# Generate 32-byte key: openssl rand -base64 32
+
+--cert-file=/etc/etcd/tls/etcd-server.crt
+--key-file=/etc/etcd/tls/etcd-server.key
+--client-cert-auth
+--trusted-ca-file=/etc/etcd/tls/ca.crt
+--peer-cert-file=/etc/etcd/tls/etcd-peer.crt
+--peer-client-cert-auth
+ETCDCTL_API=3 etcdctl snapshot save /backups/etcd-snapshot.db`,
+        note: `Place aescbc (or kms/aesgcm) BEFORE identity: {} so new writes are encrypted while old unencrypted values remain readable.`
+      },
+      controller: {
+        name: `kube-controller-manager`,
+        port: `Control Plane · Dedicated Tainted Node`,
+        role: `Runs built-in control loops (Node, Replication, Endpoint, Namespace, ServiceAccount, CSR approving/signing, Garbage Collection).`,
+        risks: `Holds the cluster CA signing key (--cluster-signing-key-file), making it an extremely sensitive target. Over-broad RBAC or unencrypted traffic enables privilege escalation.`,
+        flags: `--cluster-signing-cert-file=/etc/kubernetes/pki/ca.crt
+--cluster-signing-key-file=/etc/kubernetes/pki/ca.key
+--use-service-account-credentials=true
+--service-account-private-key-file=/etc/kubernetes/pki/sa.key
+--root-ca-file=/etc/kubernetes/pki/ca.crt`,
+        note: `Isolate on dedicated tainted master nodes, enable mTLS, apply least-privilege RBAC, and monitor audit logs.`
+      },
+      scheduler: {
+        name: `kube-scheduler`,
+        port: `Control Plane · Dedicated Tainted Node`,
+        role: `Watches unscheduled Pods and assigns them to worker nodes based on resource requests, taints/tolerations, and affinity rules.`,
+        risks: `Compromise or misconfiguration can starve workloads (stuck Pending) or schedule sensitive pods onto attacker-controlled nodes.`,
+        flags: `--kubeconfig=/etc/kubernetes/scheduler.conf
+--authentication-kubeconfig=/etc/kubernetes/scheduler.conf
+--authorization-kubeconfig=/etc/kubernetes/scheduler.conf`,
+        note: `Should only list/watch pods, nodes, and bindings—deny access to creating Roles or directly touching etcd.`
+      },
+      ccm: {
+        name: `cloud-controller-manager`,
+        port: `Control Plane · Cloud Integration`,
+        role: `Executes cloud-specific controllers (LoadBalancer provisioning, cloud routes, node lifecycle) independently from the core Kubernetes controller manager.`,
+        risks: `Overly broad cloud IAM permissions on the cloud-controller-manager leak cloud-provider control if compromised.`,
+        flags: `--cloud-provider=<provider>
+--use-service-account-credentials=true`,
+        note: `Separates cloud API credentials from the rest of the control plane so core controllers do not hold cloud credentials.`
+      },
+      kubelet: {
+        name: `kubelet`,
+        port: `Port 10250 (Secure API) · Disable 10255`,
+        role: `Node agent ("captain on each worker node") that registers the node, runs pods via CRI, and reports container health to the API server.`,
+        risks: `Default AlwaysAllow or anonymous auth lets anyone execute commands in pods via port 10250. Unauthenticated HTTP port 10255 exposes node/pod metrics.`,
+        flags: `# /var/lib/kubelet/config.yaml
+authentication:
+  anonymous:
+    enabled: false
+  x509:
+    clientCAFile: /etc/kubernetes/pki/ca.crt
+authorization:
+  mode: Webhook
+readOnlyPort: 0
+rotateCertificates: true
+staticPodPath: /etc/kubernetes/manifests`,
+        note: `Always disable port 10255 (readOnlyPort: 0) and delegate authorization to the API server via Webhook mode.`
+      },
+      kubeproxy: {
+        name: `kube-proxy`,
+        port: `Node Networking · iptables / IPVS / nftables`,
+        role: `Maintains host network rules enabling Kubernetes Service virtual IPs (ClusterIP, NodePort) to route to backend Pod IPs.`,
+        risks: `Exposed kubeconfig.conf permissions allow attackers to hijack node credentials. Crucially, kube-proxy is NOT a security boundary and does NOT enforce NetworkPolicies.`,
+        flags: `# Verify strict file permissions & ownership:
+stat -c %a /var/lib/kube-proxy/kubeconfig.conf  # 600 (or 644)
+stat -c %a /var/lib/kube-proxy/config.conf      # 644
+stat -c %U:%G /var/lib/kube-proxy/kubeconfig.conf # root:root`,
+        note: `Enforce TLS + ServiceAccount tokenFile inside kubeconfig.conf and audit system:kube-proxy API calls.`
+      },
+      runtime: {
+        name: `containerd / CRI-O`,
+        port: `CRI Socket · /run/containerd/containerd.sock`,
+        role: `Executes OCI containers via low-level runtimes (runc / crun). Kubernetes deprecated Docker shim in favor of native CRI runtimes (containerd, CRI-O).`,
+        risks: `Shared host kernel means root containers, runc CVEs, or mounted Docker sockets can cause container breakouts.`,
+        flags: `# Enforce in Pod securityContext:
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+# Plus SELinux / AppArmor & resource limits (CPU/memory)`,
+        note: `Keep containerd/CRI-O and host kernels patched; never expose docker.sock or port 2375.`
+      },
+      cni: {
+        name: `CNI Plugins & CoreDNS`,
+        port: `Flat Pod Network · Cluster DNS`,
+        role: `CNI assigns pod IPs and routes traffic across nodes; CoreDNS resolves internal service names (<svc>.<ns>.svc.cluster.local).`,
+        risks: `Basic CNIs (e.g., Flannel) do NOT enforce NetworkPolicies. Unencrypted inter-node traffic risks sniffing; misconfigured DNS upstream resolvers leak internal queries.`,
+        flags: `# Use policy-enforcing CNIs: Calico or Cilium
+# Enable inter-node encryption: Calico + IPsec or WireGuard
+# Enforce L7/mTLS with Service Mesh: Istio or Linkerd`,
+        note: `Always verify your chosen CNI supports NetworkPolicy enforcement before assuming policies block traffic.`
+      },
+      storage: {
+        name: `Storage, CSI Drivers & Backups`,
+        port: `PV · PVC · StorageClass`,
+        role: `Provisions persistent block/file volumes dynamically via modern CSI drivers (e.g., ebs.csi.aws.com) rather than deprecated in-tree provisioners.`,
+        risks: `Unencrypted cloud disks, overly broad PVC/PV RBAC allowing cross-namespace mounts, or missing backups against ransomware. Privileged CSI pods are a node-level risk.`,
+        flags: `apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: secure-storage
+provisioner: ebs.csi.aws.com
+parameters:
+  type: gp3
+  encrypted: "true"`,
+        note: `Restrict PVC access with namespaced RBAC, monitor PV growth in Prometheus, and test restores with Velero, Kasten, Portworx, or OpenEBS.`
+      },
+      pki: {
+        name: `PKI Layout & Static Pods`,
+        port: `/etc/kubernetes/pki · /etc/kubernetes/manifests`,
+        role: `Kubeadm clusters use distinct trust roots: main Kubernetes CA (ca.crt/ca.key), etcd CA, front-proxy CA, and ServiceAccount keypair (sa.key/sa.pub).`,
+        risks: `Static pod manifests in /etc/kubernetes/manifests are managed directly by kubelet (bypassing scheduler)—a classic persistence target if an attacker gains node root.`,
+        flags: `# TLS Bootstrapping flow:
+# Bootstrap Token -> CSR -> csrapproving / csrsigning -> kubelet cert
+# Key files in /etc/kubernetes/pki/:
+# ca.crt, ca.key | etcd/ca.crt | front-proxy-ca.crt | sa.key, sa.pub`,
+        note: `Monitor certificate expiration continuously; expired control-plane certs silently break cluster communication.`
+      }
+    };
+
+    const PSS_DATA = {
+      privileged: {
+        title: `Privileged Profile`,
+        tag: `Unrestricted`,
+        summary: `Applies zero restrictions—allows privileged containers, host namespaces, hostPath mounts, and all Linux capabilities. Intended strictly for trusted system-level infrastructure (CNI, CSI, storage agents) and emergency debugging.`,
+        rules: [
+          `privileged: true allowed`,
+          `hostNetwork, hostPID, hostIPC allowed`,
+          `Any Linux capability and any volume type (including hostPath) allowed`,
+          `Containers may run as root (UID 0)`
+        ],
+        yaml: `kubectl label namespace kube-system \\
+  pod-security.kubernetes.io/enforce=privileged`
+      },
+      baseline: {
+        title: `Baseline Profile`,
+        tag: `Minimal Hardening (Default Target for Standard Apps)`,
+        summary: `Minimally restrictive policy that blocks known privilege-escalation vectors while maintaining broad compatibility for existing containerized apps without requiring image rebuilds.`,
+        rules: [
+          `Disallows privileged: true and host namespaces (hostNetwork, hostPID, hostIPC)`,
+          `Blocks hostPath volumes and restricts hostPorts`,
+          `Restricts capabilities to a safe default set (blocks CAP_SYS_ADMIN, CAP_SYS_BOOT)`,
+          `Restricts custom AppArmor/SELinux/seccomp overrides to safe values`
+        ],
+        yaml: `kubectl label namespace hr \\
+  pod-security.kubernetes.io/enforce=baseline \\
+  pod-security.kubernetes.io/warn=restricted`
+      },
+      restricted: {
+        title: `Restricted Profile`,
+        tag: `Strictest Pod Hardening (Compliance & High Security)`,
+        summary: `Enforces current pod-hardening best practices. May require modifying container images (to run non-root) and explicit securityContext fields on every container.`,
+        rules: [
+          `Requires runAsNonRoot: true (UID must not be 0)`,
+          `Requires allowPrivilegeEscalation: false`,
+          `Requires capabilities.drop: ["ALL"] (may only add back NET_BIND_SERVICE)`,
+          `Requires seccompProfile.type: RuntimeDefault or Localhost; limits volumes to safe types (ConfigMap, EmptyDir, PVC, Secret, Projected)`
+        ],
+        yaml: `kubectl label namespace payroll \\
+  pod-security.kubernetes.io/enforce=restricted \\
+  pod-security.kubernetes.io/audit=restricted`
+      }
+    };
+
+    const ATTACK_STEPS = [
+      {
+        step: `01 · DNS Resolution & Discovery`,
+        mitre: `Reconnaissance / Discovery`,
+        layer: `Cloud Layer`,
+        summary: `The attacker only knows two public domains: vote.com and result.com. Pinging both reveals the exact same public IP (104.21.63.124)—exposing shared hosting with no network segmentation.`,
+        cmd: `ping www.vote.com   # -> 104.21.63.124
+ping www.result.com # -> 104.21.63.124`,
+        mitigation: `Isolate workloads across separate VPCs, subnets, or hosts; restrict public exposure of internal services.`
+      },
+      {
+        step: `02 · Port Scanning & Docker Daemon Exposure`,
+        mitre: `Initial Access`,
+        layer: `Cloud / Cluster Layer`,
+        summary: `Scanning the shared IP reveals FTP (21), SSH (22), and MySQL (3306) are closed, but Docker Remote API port 2375 is wide open without TLS or authentication.`,
+        cmd: `zsh port-scan.sh 104.21.63.124
+# 2375 for docker... Success (Open, Unauthenticated)`,
+        mitigation: `Apply cloud security groups and host firewalls (iptables/ufw) to block port 2375; never expose unauthenticated Docker APIs.`
+      },
+      {
+        step: `03 · Remote Docker API Enumeration`,
+        mitre: `Discovery`,
+        layer: `Cluster Layer`,
+        summary: `Pointing the Docker CLI at tcp://104.21.63.124:2375 lists running containers prefixed with k8s_*, confirming the host is a Kubernetes node running Docker Engine 19.03.6.`,
+        cmd: `docker -H tcp://104.21.63.124:2375 ps
+docker -H tcp://104.21.63.124:2375 version`,
+        mitigation: `Bind Docker to local Unix socket (--host=unix:///var/run/docker.sock) or enforce mutual TLS (--tlsverify), or migrate to containerd/CRI-O.`
+      },
+      {
+        step: `04 · Container Escape via Dirty COW`,
+        mitre: `Execution & Privilege Escalation`,
+        layer: `Container Layer`,
+        summary: `The attacker launches an arbitrary Ubuntu container with --privileged, downloads an exploit script for Dirty COW (CVE-2016-5195), and escalates to root on the underlying host node.`,
+        cmd: `docker -H tcp://104.21.63.124:2375 run --privileged -it ubuntu bash
+./dirty-cow.sh  # Grants root shell on the host`,
+        mitigation: `Patch Linux kernels promptly, block --privileged containers via Pod Security Admission (Restricted), drop capabilities, and enforce seccomp.`
+      },
+      {
+        step: `05 · Cluster Enumeration & Unsecured Dashboard`,
+        mitre: `Discovery`,
+        layer: `Cluster Layer`,
+        summary: `With host root, inspecting iptables NAT rules exposes NodePort 30080 forwarding to an unauthenticated Kubernetes Dashboard showing all Deployments (db, redis, vote, result, worker) and Pods.`,
+        cmd: `df -h && uname -a
+iptables -t nat -L -n | grep 30080
+# Dashboard accessible without login on port 30080`,
+        mitigation: `Require RBAC and token/OIDC authentication on the Kubernetes Dashboard; remove public NodePort exposure and use kubectl proxy/RBAC.`
+      },
+      {
+        step: `06 · Extracting Database Credentials`,
+        mitre: `Credential Access`,
+        layer: `Code / Cluster Layer`,
+        summary: `Inspecting the db Deployment in the unsecured Dashboard reveals plaintext POSTGRES_USER and POSTGRES_PASSWORD environment variables, allowing a direct exec shell into Postgres.`,
+        cmd: `docker exec -it c0cd577317f2 bash
+export PGPASSWORD=$POSTGRES_PASSWORD
+psql --username=$POSTGRES_USER --dbname=$POSTGRES_DB`,
+        mitigation: `Store secrets in encrypted Kubernetes Secrets (EncryptionConfiguration) or Vault; mount via tmpfs volumes instead of env vars; restrict pods/exec RBAC.`
+      },
+      {
+        step: `07 · Data Tampering (Flipping Election Votes)`,
+        mitre: `Impact`,
+        layer: `Code / Data Layer`,
+        summary: `Inside PostgreSQL, a single SQL UPDATE flips every ballot from dogs to cats, reversing the public election outcome without triggering alarms.`,
+        cmd: `UPDATE votes
+SET candidate = 'cats'
+WHERE candidate = 'dogs';`,
+        mitigation: `Enforce database least privilege, enable database activity monitoring and Kubernetes audit logging, and isolate DB pods with strict NetworkPolicies.`
+      }
+    ];
+
+    const DECODER_ITEMS = [
+      { prompt: `Restrict system calls a container can make`, answer: `seccomp (RuntimeDefault or custom profile)`, cat: `flags-paths`, badge: `Kernel Control` },
+      { prompt: `Prevent privilege gain inside an already-running container`, answer: `allowPrivilegeEscalation: false`, cat: `flags-paths`, badge: `SecurityContext` },
+      { prompt: `Prevent container breakout to the host`, answer: `Disallow privileged: true, drop capabilities, block hostPath`, cat: `flags-paths`, badge: `Pod Hardening` },
+      { prompt: `Determine WHO performed a Kubernetes API request`, answer: `API Server Audit Logs (--audit-policy-file)`, cat: `preventive-detective`, badge: `Detective` },
+      { prompt: `Detect suspicious processes or syscalls INSIDE a container`, answer: `Falco (kernel/eBPF behavioral rules — detective by default)`, cat: `preventive-detective`, badge: `Detective` },
+      { prompt: `Block non-compliant Pods BEFORE they are scheduled`, answer: `Admission Control (PSA, OPA Gatekeeper, Kyverno)`, cat: `preventive-detective`, badge: `Preventive` },
+      { prompt: `Encrypt Kubernetes Secrets stored in etcd on disk`, answer: `EncryptionConfiguration (--encryption-provider-config)`, cat: `flags-paths`, badge: `Control Plane` },
+      { prompt: `Disable unauthenticated HTTP metrics on worker nodes`, answer: `Set readOnlyPort: 0 (disables kubelet port 10255)`, cat: `flags-paths`, badge: `Kubelet Flag` },
+      { prompt: `Lock down kubelet port 10250 authentication & authorization`, answer: `--anonymous-auth=false and --authorization-mode=Webhook`, cat: `flags-paths`, badge: `Kubelet Flag` },
+      { prompt: `Policy engine using Rego ConstraintTemplates`, answer: `OPA / Gatekeeper (CNCF add-on)`, cat: `native-cncf`, badge: `CNCF Add-on` },
+      { prompt: `Policy engine using native Kubernetes YAML without Rego`, answer: `Kyverno (CNCF add-on)`, cat: `native-cncf`, badge: `CNCF Add-on` },
+      { prompt: `Built-in namespace pod hardening replacing PSP in v1.25`, answer: `Pod Security Admission (PSA) & Pod Security Standards (PSS)`, cat: `native-cncf`, badge: `Built-in K8s` },
+      { prompt: `Audit a cluster against the CIS Kubernetes Benchmark`, answer: `kube-bench (automated CIS assessment tool)`, cat: `native-cncf`, badge: `Ecosystem Tool` },
+      { prompt: `Primary NIST guide specifically for container security`, answer: `NIST SP 800-190 (Application Container Security Guide)`, cat: `native-cncf`, badge: `Standard` },
+      { prompt: `Verify image signatures cryptographically at admission`, answer: `Cosign / Sigstore (+ Kyverno/Gatekeeper policy)`, cat: `native-cncf`, badge: `Supply Chain` },
+      { prompt: `Prevent a pod from exhausting node CPU/RAM or starving peers`, answer: `Container limits, LimitRange, and ResourceQuota`, cat: `preventive-detective`, badge: `Preventive` }
+    ];
+
+    const CHECKLIST_GROUPS = [
+      {
+        domain: `Domain 01 · Cloud Native Security (14%)`,
+        items: [
+          { id: `d1_1`, text: `Explain the 4Cs (Cloud, Cluster, Container, Code) and why outer layers govern inner layers` },
+          { id: `d1_2`, text: `Contrast Shared Responsibility in managed K8s vs IaaS and guard cloud metadata (169.254.169.254)` },
+          { id: `d1_3`, text: `Apply image hygiene (no :latest, minimal bases, Trivy/Clair, Cosign) and SAST/SCA (SonarQube, Snyk)` }
+        ]
+      },
+      {
+        domain: `Domain 02 · Cluster Component Security (22%)`,
+        items: [
+          { id: `d2_1`, text: `Harden kube-apiserver & etcd (EncryptionConfiguration, TLS, etcdctl snapshot, avoid AlwaysAllow)` },
+          { id: `d2_2`, text: `Lock down kubelet (port 10250 Webhook/no anon, disable 10255), kube-proxy, and containerd/CRI-O` },
+          { id: `d2_3`, text: `Secure kubeconfig files, PKI trust roots (/etc/kubernetes/pki), static pods, and CSI/StorageClasses` }
+        ]
+      },
+      {
+        domain: `Domain 03 · Security Fundamentals (22%)`,
+        items: [
+          { id: `d3_1`, text: `Configure PSS profiles (Privileged/Baseline/Restricted) via PSA enforce/audit/warn labels` },
+          { id: `d3_2`, text: `Distinguish AuthN methods, AuthZ order (Node,RBAC,Webhook), and Role/ClusterRole scoping` },
+          { id: `d3_3`, text: `Secure Secrets (tmpfs mounts vs env vars), Linux namespaces/cgroups, Audit logs, and deny-all NetworkPolicy` }
+        ]
+      },
+      {
+        domain: `Domain 04 · Kubernetes Threat Model (16%)`,
+        items: [
+          { id: `d4_1`, text: `Map STRIDE threats and MITRE ATT&CK Kubernetes tactics to concrete cluster attack vectors` },
+          { id: `d4_2`, text: `Trace multi-step cluster compromises (exposed 2375 -> privileged escape -> dashboard -> DB creds)` },
+          { id: `d4_3`, text: `Differentiate Cluster, Node, and Pod trust boundaries plus persistence/lateral movement paths` }
+        ]
+      },
+      {
+        domain: `Domain 05 · Platform Security (16%)`,
+        items: [
+          { id: `d5_1`, text: `Compare OPA Gatekeeper (Rego) vs Kyverno (YAML) and explain supply chain tools (SBOM, Cosign, TUF, in-toto)` },
+          { id: `d5_2`, text: `Configure Istio security CRDs (PeerAuthentication mTLS, RequestAuthentication JWT, AuthorizationPolicy)` },
+          { id: `d5_3`, text: `Contrast Falco (detective eBPF), GitOps repo blast radius, and soft vs hard multi-tenancy (gVisor/Kata)` }
+        ]
+      },
+      {
+        domain: `Domain 06 · Compliance & Frameworks (10%)`,
+        items: [
+          { id: `d6_1`, text: `Run/interpret CIS Kubernetes Benchmark via kube-bench and map NIST SP 800-190 & NIST CSF` },
+          { id: `d6_2`, text: `Recognize GDPR, HIPAA, PCI DSS, SOC 2, ISO 27001, and SLSA supply-chain maturity levels` },
+          { id: `d6_3`, text: `Distinguish regulatory compliance from organizational policy and verify audit evidence trails` }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        domain: `D1 · 14%`,
+        q: `In a managed Kubernetes service (EKS, GKE, or AKS), which security responsibility remains with your engineering team under the Shared Responsibility Model?`,
+        options: [
+          `Patching the underlying cloud hypervisor and physical host hardware`,
+          `Configuring RBAC least privilege, NetworkPolicies, Pod Security Admission, and scanning container images`,
+          `Securing the managed cloud provider's control-plane etcd disk encryption hardware`,
+          `Operating physical data center perimeter access controls`
+        ],
+        correct: 1,
+        rationale: `Cloud providers secure the infrastructure "of" the cloud (and managed control planes), while you remain responsible for security "in" the cloud: RBAC, NetworkPolicies, Secrets, workloads, and images.`
+      },
+      {
+        id: `q2`,
+        domain: `D1 · 14%`,
+        q: `Why did Log4Shell (Log4j JNDI lookup) highlight a limitation of relying solely on Static Application Security Testing (SAST) or naive build-time checks?`,
+        options: [
+          `SAST tools can only scan Go and Python binaries, not Java source code`,
+          `The vulnerability was triggered dynamically at runtime via user-controlled log input, requiring runtime monitoring and dependency inventory/patching`,
+          `Log4j was automatically patched by the kube-scheduler during pod placement`,
+          `Static analysis automatically blocks outbound LDAP connections at the Linux kernel level`
+        ],
+        correct: 1,
+        rationale: `Because Log4Shell leveraged a runtime JNDI lookup triggered by logged strings, early static checks often missed it—demonstrating why SCA dependency inventories, timely patching, and runtime behavioral detection are all needed.`
+      },
+      {
+        id: `q3`,
+        domain: `D2 · 22%`,
+        q: `On a worker node, an unauthenticated HTTP endpoint on port 10255 exposes sensitive pod and node metrics. Which kubelet configuration setting disables it?`,
+        options: [
+          `--anonymous-auth=false`,
+          `--authorization-mode=Webhook`,
+          `readOnlyPort: 0 (or --read-only-port=0)`,
+          `rotateCertificates: true`
+        ],
+        correct: 2,
+        rationale: `Port 10255 is the kubelet's unauthenticated read-only metrics port. Setting readOnlyPort: 0 disables it completely, while port 10250 should remain secured with TLS, --anonymous-auth=false, and --authorization-mode=Webhook.`
+      },
+      {
+        id: `q4`,
+        domain: `D2 · 22%`,
+        q: `Which statement accurately describes kube-proxy and Kubernetes Service networking security?`,
+        options: [
+          `kube-proxy enforces NetworkPolicy ingress and egress rules across namespaces`,
+          `kube-proxy implements Service routing (iptables/IPVS) and is NOT a security boundary; CNI plugins like Calico or Cilium enforce NetworkPolicies`,
+          `kube-proxy signs TLS certificates for all Pods in kube-system`,
+          `kube-proxy stores encrypted Secrets inside /var/lib/kube-proxy/secrets`
+        ],
+        correct: 1,
+        rationale: `kube-proxy programs Service VIP routing rules and does not enforce NetworkPolicies. Keep /var/lib/kube-proxy/kubeconfig.conf locked to 600 root:root and use a policy-capable CNI such as Calico or Cilium.`
+      },
+      {
+        id: `q5`,
+        domain: `D2 · 22%`,
+        q: `When configuring EncryptionConfiguration for etcd at rest, why must a cipher provider such as aescbc appear BEFORE identity: {} in the providers list?`,
+        options: [
+          `Kubernetes uses the first provider in the list to encrypt new writes, while identity: {} remains as a fallback to read previously unencrypted objects`,
+          `identity: {} triggers automatic rotation of the cluster CA certificate`,
+          `aescbc only works for ConfigMaps when listed second`,
+          `Putting identity: {} first enables hardware KMS acceleration`
+        ],
+        correct: 0,
+        rationale: `The API server encrypts newly written Secrets using the first provider listed in EncryptionConfiguration and tries providers in order when reading existing data.`
+      },
+      {
+        id: `q6`,
+        domain: `D3 · 22%`,
+        q: `Following the removal of Pod Security Policy (PSP) in Kubernetes v1.25, how do you reject any Pod violating strict non-root and capability-drop rules in the "payroll" namespace?`,
+        options: [
+          `Create a PodSecurityPolicy named restricted and bind it to the default ServiceAccount`,
+          `Label the payroll namespace with pod-security.kubernetes.io/enforce=restricted`,
+          `Annotate the kube-scheduler deployment with psp.kubernetes.io/strict=true`,
+          `Set --authorization-mode=AlwaysDeny on the kubelet`
+        ],
+        correct: 1,
+        rationale: `Pod Security Admission (PSA) is configured per namespace via labels: pod-security.kubernetes.io/<mode>=<profile>, where enforce rejects violating Pod creation requests.`
+      },
+      {
+        id: `q7`,
+        domain: `D3 · 22%`,
+        q: `The kube-apiserver starts with --authorization-mode=Node,RBAC,Webhook. How does Kubernetes evaluate an incoming authenticated request?`,
+        options: [
+          `All three modules must return Allow before the request succeeds`,
+          `Only Webhook is used unless it times out`,
+          `Modules are evaluated in order (Node, then RBAC, then Webhook), stopping immediately at the first explicit Allow or Deny decision`,
+          `RBAC always runs first because it is the default fallback`
+        ],
+        correct: 2,
+        rationale: `Kubernetes evaluates authorization modes in the configured order and stops as soon as any module makes a deterministic allow or deny decision (omitting the flag defaults to AlwaysAllow).`
+      },
+      {
+        id: `q8`,
+        domain: `D3 · 22%`,
+        q: `Why is mounting a Kubernetes Secret as a volume preferred over injecting it as an environment variable?`,
+        options: [
+          `Volume-mounted Secrets are automatically signed by Cosign`,
+          `Volume-mounted Secrets live on a tmpfs (RAM-backed) filesystem inside the Pod and avoid leaking via crash dumps, /proc, or child process inheritance`,
+          `Environment variables are stored in ConfigMaps rather than etcd`,
+          `Volume-mounted Secrets bypass RBAC checks for read-only users`
+        ],
+        correct: 1,
+        rationale: `Secrets mounted as files use tmpfs (not written to node disk) and reduce accidental leakage through process listings, debug dumps, and inherited child environments.`
+      },
+      {
+        id: `q9`,
+        domain: `D4 · 16%`,
+        q: `An attacker compromises a node and drops a YAML manifest into /etc/kubernetes/manifests/ so the kubelet automatically recreates their backdoor container even if deleted via kubectl. Which MITRE ATT&CK tactic does this illustrate?`,
+        options: [
+          `Initial Access`,
+          `Persistence`,
+          `Information Disclosure`,
+          `Denial of Service`
+        ],
+        correct: 1,
+        rationale: `Static pod manifests watched by the kubelet in /etc/kubernetes/manifests/ recreate pods outside API server scheduling—a classic Persistence mechanism.`
+      },
+      {
+        id: `q10`,
+        domain: `D4 · 16%`,
+        q: `Under the STRIDE threat model, failing to enable kube-apiserver Audit Logging primarily undermines your defense against which threat category?`,
+        options: [
+          `Spoofing`,
+          `Repudiation`,
+          `Denial of Service`,
+          `Tampering`
+        ],
+        correct: 1,
+        rationale: `Repudiation is the ability to deny having performed an action when no trustworthy audit trail exists. Kubernetes Audit Logging mitigates repudiation.`
+      },
+      {
+        id: `q11`,
+        domain: `D5 · 16%`,
+        q: `Which CNCF tool monitors kernel system calls via eBPF to detect anomalous behavior inside a running container—such as an interactive shell spawn or reading /etc/shadow?`,
+        options: [
+          `Trivy`,
+          `Falco`,
+          `kube-bench`,
+          `Istio PeerAuthentication`
+        ],
+        correct: 1,
+        rationale: `Falco is the CNCF runtime security detector using syscalls/eBPF. It is detective by default (alerts on runtime anomalies), unlike Trivy (image scanning) or admission controllers (preventive).`
+      },
+      {
+        id: `q12`,
+        domain: `D6 · 10%`,
+        q: `Which automated tool evaluates a live Kubernetes cluster's configuration flags and file permissions directly against the CIS Kubernetes Benchmark?`,
+        options: [
+          `SonarQube`,
+          `Velero`,
+          `kube-bench`,
+          `Cosign`
+        ],
+        correct: 2,
+        rationale: `kube-bench automates CIS Kubernetes Benchmark checks across control-plane components, etcd, worker nodes, and cluster policies.`
+      }
+    ];
+
+    /* ================================================================
+       PERSISTENT STATE (notebookAppApi)
+       ================================================================ */
+    let appState = {
+      active4C: `cloud`,
+      activeComp: `apiserver`,
+      activePSS: `baseline`,
+      activeStep: 0,
+      checkedItems: {},
+      quizAnswers: {}
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Fail softly in standalone preview */
+      }
+    }
+
+    /* ================================================================
+       INTERACTIVE RENDERERS (Hoisted function declarations)
+       ================================================================ */
+    function select4CLayer(layerKey) {
+      const data = FOUR_CS_DATA[layerKey];
+      if (!data) return;
+      appState.active4C = layerKey;
+
+      const btns = document.querySelectorAll(`[data-c-layer]`);
+      btns.forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.cLayer === layerKey ? `true` : `false`);
+      });
+
+      const target = document.getElementById(`four-c-detail`);
+      if (!target) return;
+      target.innerHTML = `
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-sm);">
+            <h3 class="sub-heading">${data.title}</h3>
+            <span class="tag">${data.badge}</span>
+          </div>
+          <p style="font-size:0.9375rem;">${data.focus}</p>
+          <div class="detail-block">
+            <div class="detail-label">Common Attack Vectors</div>
+            <ul style="font-size:0.9rem;">
+              ${data.vectors.map(function(v) { return `<li>${v}</li>`; }).join(``)}
+            </ul>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Required Best Practices</div>
+            <ul style="font-size:0.9rem;">
+              ${data.mitigations.map(function(m) { return `<li>${m}</li>`; }).join(``)}
+            </ul>
+          </div>
+        </div>
+      `;
+      persistState();
+    }
+
+    function selectComponent(compKey) {
+      const data = COMPONENTS_DATA[compKey];
+      if (!data) return;
+      appState.activeComp = compKey;
+
+      const btns = document.querySelectorAll(`[data-comp]`);
+      btns.forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.comp === compKey ? `true` : `false`);
+      });
+
+      const target = document.getElementById(`component-detail`);
+      if (!target) return;
+      target.innerHTML = `
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-sm);">
+            <h3 class="sub-heading">${data.name}</h3>
+            <span class="tag tag--slate">${data.port}</span>
+          </div>
+          <p style="font-size:0.9375rem;">${data.role}</p>
+          <div class="detail-block">
+            <div class="detail-label">Primary Threat Surface</div>
+            <p style="font-size:0.9rem;">${data.risks}</p>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Exam Key Takeaway</div>
+            <p style="font-size:0.9rem; color:var(--secondary); font-weight:600;">${data.note}</p>
+          </div>
+        </div>
+        <div>
+          <div class="detail-label">Hardening Flags, Paths &amp; Manifests</div>
+          <pre><code>${data.flags}</code></pre>
+        </div>
+      `;
+      persistState();
+    }
+
+    function selectPSS(profileKey) {
+      const data = PSS_DATA[profileKey];
+      if (!data) return;
+      appState.activePSS = profileKey;
+
+      const btns = document.querySelectorAll(`[data-pss]`);
+      btns.forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.pss === profileKey ? `true` : `false`);
+      });
+
+      const target = document.getElementById(`pss-detail`);
+      if (!target) return;
+      target.innerHTML = `
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-sm);">
+            <h3 class="sub-heading">${data.title}</h3>
+            <span class="tag">${data.tag}</span>
+          </div>
+          <p style="font-size:0.9375rem;">${data.summary}</p>
+          <div class="detail-block">
+            <div class="detail-label">Policy Rules</div>
+            <ul style="font-size:0.9rem;">
+              ${data.rules.map(function(r) { return `<li>${r}</li>`; }).join(``)}
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="detail-label">Namespace Enforcement Command</div>
+          <pre><code>${data.yaml}</code></pre>
+          <p style="font-size:0.85rem; margin-top:var(--space-sm); color:var(--on-surface-variant);">
+            Note: PSA does not mutate incoming Pods (unlike legacy PSP). Combine <code>warn</code> and <code>audit</code> in staging before switching to <code>enforce</code>.
+          </p>
+        </div>
+      `;
+      persistState();
+    }
+
+    function selectAttackStep(idx) {
+      const clamped = Math.max(0, Math.min(ATTACK_STEPS.length - 1, idx));
+      appState.activeStep = clamped;
+      const s = ATTACK_STEPS[clamped];
+
+      const dots = document.querySelectorAll(`[data-step]`);
+      dots.forEach(function(dot) {
+        dot.setAttribute(`aria-pressed`, Number(dot.dataset.step) === clamped ? `true` : `false`);
+      });
+
+      const prevBtn = document.getElementById(`prev-step-btn`);
+      const nextBtn = document.getElementById(`next-step-btn`);
+      if (prevBtn) prevBtn.disabled = clamped === 0;
+      if (nextBtn) nextBtn.disabled = clamped === ATTACK_STEPS.length - 1;
+
+      const target = document.getElementById(`attack-step-detail`);
+      if (!target) return;
+      target.innerHTML = `
+        <div>
+          <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-sm);">
+            <h3 class="sub-heading">${s.step}</h3>
+            <span class="tag tag--error">${s.mitre}</span>
+            <span class="tag tag--slate">${s.layer}</span>
+          </div>
+          <p style="font-size:0.9375rem;">${s.summary}</p>
+          <div class="detail-block">
+            <div class="detail-label">Preventive Control</div>
+            <p style="font-size:0.9rem; color:var(--positive); font-weight:600;">${s.mitigation}</p>
+          </div>
+        </div>
+        <div>
+          <div class="detail-label">Observed Attacker Command</div>
+          <pre><code>${s.cmd}</code></pre>
+        </div>
+      `;
+      persistState();
+    }
+
+    function stepAttack(delta) {
+      selectAttackStep((appState.activeStep || 0) + delta);
+    }
+
+    function renderDecoder() {
+      const searchEl = document.getElementById(`decoder-search`);
+      const catEl = document.getElementById(`decoder-cat`);
+      const tbody = document.getElementById(`decoder-tbody`);
+      const countEl = document.getElementById(`decoder-count`);
+      if (!tbody) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = catEl ? catEl.value : `all`;
+
+      const filtered = DECODER_ITEMS.filter(function(item) {
+        const matchCat = cat === `all` || item.cat === cat;
+        const matchQuery = !query ||
+          item.prompt.toLowerCase().includes(query) ||
+          item.answer.toLowerCase().includes(query) ||
+          item.badge.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${filtered.length} of ${DECODER_ITEMS.length} triggers`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" style="color:var(--on-surface-variant);">No matching exam triggers found. Clear the search box or switch the category filter to view all 16 triggers.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function(item) {
+        return `
+          <tr>
+            <td>${item.prompt}</td>
+            <td><strong><code>${item.answer}</code></strong></td>
+            <td><span class="tag tag--slate">${item.badge}</span></td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      if (!container) return;
+
+      let total = 0;
+      let checkedCount = 0;
+
+      container.innerHTML = CHECKLIST_GROUPS.map(function(group) {
+        const rows = group.items.map(function(item) {
+          total += 1;
+          const isChecked = Boolean(appState.checkedItems[item.id]);
+          if (isChecked) checkedCount += 1;
+          return `
+            <label class="check-item" for="chk-${item.id}">
+              <input type="checkbox" id="chk-${item.id}" ${isChecked ? `checked` : ``} onchange="toggleCheckItem('${item.id}', this.checked)">
+              <span style="font-size:0.9rem;">${item.text}</span>
+            </label>
+          `;
+        }).join(``);
+
+        return `
+          <div class="checklist-domain">
+            <div class="detail-label">${group.domain}</div>
+            ${rows}
+          </div>
+        `;
+      }).join(``);
+
+      const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+      const label = document.getElementById(`checklist-score-label`);
+      const bar = document.getElementById(`checklist-progress-bar`);
+      const headerMeta = document.getElementById(`header-readiness-meta`);
+      if (label) label.textContent = `${checkedCount} / ${total} Mastered (${pct}%)`;
+      if (bar) bar.style.width = `${pct}%`;
+      if (headerMeta) headerMeta.textContent = `Readiness: ${pct}% Checked`;
+    }
+
+    function toggleCheckItem(itemId, checked) {
+      appState.checkedItems[itemId] = Boolean(checked);
+      renderChecklist();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let answered = 0;
+      let correctCount = 0;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function(qObj, qIdx) {
+        const picked = appState.quizAnswers[qObj.id];
+        const hasPicked = typeof picked === `number`;
+        if (hasPicked) {
+          answered += 1;
+          if (picked === qObj.correct) correctCount += 1;
+        }
+
+        const optsHtml = qObj.options.map(function(optText, optIdx) {
+          let cls = `quiz-opt`;
+          if (hasPicked) {
+            if (optIdx === qObj.correct) cls += ` quiz-opt--correct`;
+            else if (optIdx === picked) cls += ` quiz-opt--wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="answerQuiz('${qObj.id}', ${optIdx})" ${hasPicked ? `disabled` : ``}>
+              <span class="index-num" style="flex-shrink:0;">${String.fromCharCode(65 + optIdx)}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const rationaleHtml = hasPicked ? `
+          <div class="quiz-rationale">
+            <strong>${picked === qObj.correct ? `Correct.` : `Review:`}</strong> ${qObj.rationale}
+          </div>
+        ` : ``;
+
+        return `
+          <div class="quiz-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+              <span class="detail-label" style="margin:0;">Question ${qIdx + 1} of ${QUIZ_QUESTIONS.length}</span>
+              <span class="tag">${qObj.domain}</span>
+            </div>
+            <div style="font-weight:600; font-size:0.95rem;">${qObj.q}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${rationaleHtml}
+          </div>
+        `;
+      }).join(``);
+
+      const scoreLabel = document.getElementById(`quiz-score-label`);
+      if (scoreLabel) {
+        scoreLabel.textContent = answered === 0
+          ? `0 / ${QUIZ_QUESTIONS.length} Answered`
+          : `${correctCount} / ${answered} Correct (${QUIZ_QUESTIONS.length} Total)`;
+      }
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn--danger`);
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn--danger`);
+      btn.textContent = `Reset All Progress`;
+      appState.checkedItems = {};
+      appState.quizAnswers = {};
+      renderChecklist();
+      renderQuiz();
+      const statusEl = document.getElementById(`export-status`);
+      if (statusEl) statusEl.textContent = `Checklist and quiz answers reset.`;
+      persistState();
+    }
+
+    function exportStudyReport() {
+      const statusEl = document.getElementById(`export-status`);
+      const lines = [
+        `KCSA EXAM READINESS & REVISION SUMMARY`,
+        `======================================`,
+        ``
+      ];
+
+      let checked = 0;
+      let total = 0;
+      CHECKLIST_GROUPS.forEach(function(g) {
+        lines.push(g.domain);
+        g.items.forEach(function(it) {
+          total += 1;
+          const ok = Boolean(appState.checkedItems[it.id]);
+          if (ok) checked += 1;
+          lines.push(`  [${ok ? `DONE` : `TODO`}] ${it.text}`);
+        });
+        lines.push(``);
+      });
+
+      let qAns = 0;
+      let qRight = 0;
+      lines.push(`DIAGNOSTIC QUIZ SUMMARY`);
+      QUIZ_QUESTIONS.forEach(function(qObj, i) {
+        const p = appState.quizAnswers[qObj.id];
+        if (typeof p === `number`) {
+          qAns += 1;
+          const ok = p === qObj.correct;
+          if (ok) qRight += 1;
+          lines.push(`  Q${i + 1} (${qObj.domain}): ${ok ? `CORRECT` : `MISSED`} — ${qObj.rationale}`);
+        } else {
+          lines.push(`  Q${i + 1} (${qObj.domain}): NOT ATTEMPTED`);
+        }
+      });
+
+      lines.unshift(`Checklist: ${checked}/${total} | Diagnostic: ${qRight}/${qAns} correct (${QUIZ_QUESTIONS.length} total)`);
+      const reportText = lines.join(`\n`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: reportText,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `kcsa-readiness-summary.txt`
+          });
+          if (statusEl) statusEl.textContent = `Downloaded kcsa-readiness-summary.txt.`;
+          return;
+        }
+      } catch (err) {
+        /* Fallback below */
+      }
+
+      if (statusEl) statusEl.textContent = `Readiness summary prepared (${checked}/${total} mastered, ${qRight}/${qAns} quiz correct).`;
+    }
+
+    /* ================================================================
+       CHART.JS INITIALIZATION (CSS Tokens Only — Zero Hardcoded Colors)
+       ================================================================ */
+    function initDomainChart() {
+      const canvas = document.getElementById(`domainWeightChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const data1 = styles.getPropertyValue(`--data-1`).trim();
+      const data2 = styles.getPropertyValue(`--data-2`).trim();
+      const data3 = styles.getPropertyValue(`--data-3`).trim();
+      const data4 = styles.getPropertyValue(`--data-4`).trim();
+      const data5 = styles.getPropertyValue(`--data-5`).trim();
+      const ink = styles.getPropertyValue(`--on-surface`).trim();
+      const muted = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const gridColor = styles.getPropertyValue(`--outline-variant`).trim();
+      const fontLabel = styles.getPropertyValue(`--font-label`).trim();
+
+      new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [
+            `01 Cloud Native Security`,
+            `02 Cluster Component Security`,
+            `03 K8s Security Fundamentals`,
+            `04 K8s Threat Model`,
+            `05 Platform Security`,
+            `06 Compliance & Frameworks`
+          ],
+          datasets: [{
+            label: `Official Exam Weight (%)`,
+            data: [14, 22, 22, 16, 16, 10],
+            backgroundColor: [data5, data1, data1, data2, data3, data4],
+            borderWidth: 0,
+            borderRadius: 2
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ` ${ctx.raw}% of KCSA exam`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 26,
+              grid: { color: gridColor },
+              ticks: {
+                color: muted,
+                font: { family: fontLabel, size: 11 },
+                callback: function(val) { return `${val}%`; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: ink,
+                font: { family: fontLabel, size: 11, weight: `500` }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* ================================================================
+       BOOTSTRAP & STATE RESTORE
+       ================================================================ */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.active4C && FOUR_CS_DATA[saved.active4C]) appState.active4C = saved.active4C;
+            if (saved.activeComp && COMPONENTS_DATA[saved.activeComp]) appState.activeComp = saved.activeComp;
+            if (saved.activePSS && PSS_DATA[saved.activePSS]) appState.activePSS = saved.activePSS;
+            if (typeof saved.activeStep === `number`) appState.activeStep = saved.activeStep;
+            if (saved.checkedItems && typeof saved.checkedItems === `object`) appState.checkedItems = saved.checkedItems;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (err) {
+        /* Proceed with defaults */
+      }
+
+      initDomainChart();
+      select4CLayer(appState.active4C);
+      selectComponent(appState.activeComp);
+      selectPSS(appState.activePSS);
+      selectAttackStep(appState.activeStep);
+      renderDecoder();
+      renderChecklist();
+      renderQuiz();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        /* Ignore in standalone preview */
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

